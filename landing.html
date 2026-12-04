@@ -1865,6 +1865,13 @@ html { scroll-behavior: smooth; }
 .x-svc-view, .s-acc > li, .qt figure.t-stone { background: #F4F4F2; }
 .s-acc > li:hover { background-color: #EAEAE7; } .s-acc > li.on, .s-acc > li.on:hover { background-color: #14284B; }
 @media (max-width: 1100px) { .s-acc > li, .s-acc > li:hover, .s-acc > li.on, .s-acc > li.on:hover { background-color: #F4F4F2; } }
+/* process steps: lay the open text out at its final width, then fade it in */
+@media (min-width: 1101px) {
+  .s-grid.s-acc { container-type: inline-size; }
+  .s-acc > li.on > h3, .s-acc > li.on > p { width: calc((100cqw - 298px) * 3.6 / 8.6); flex-shrink: 0; animation: acc-in 0.3s ease 0.45s both; }
+}
+@keyframes acc-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .s-acc > li, .s-acc > li.on > h3, .s-acc > li.on > p { animation: none !important; transition: none !important; } }
 </style>
 
 <script type="application/ld+json">
