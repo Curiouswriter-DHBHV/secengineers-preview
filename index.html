@@ -1980,23 +1980,14 @@ body section#services, body section#process, body section#projects, body section
   body section.hp-logos h2 { padding-top: 32px; }
   body section#services, body section#process, body section#projects, body section#proof, body section#next { padding-top: 56px; padding-bottom: 56px; }
 }
-/* closing section: project details and tagline over one video */
-body section#next.x-next { position: relative; overflow: hidden; background: #16181D; color: #fff; }
-body section#next > .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-body section#next.x-next::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.62); }
-body section#next > .container, body section#next > .film-line { position: relative; z-index: 1; }
-body section#next .x-next-card.nx { background: transparent; box-shadow: none; padding-left: 0; padding-right: 0; border-left: 0; border-right: 0; }
-body section#next .x-next-card.nx h2, body section#next .x-next-card.nx > p, body section#next .x-faq h3, body section#next .x-faq summary, body section#next .x-faq summary i, body section#next .x-faq details p { color: #fff; }
-body section#next .x-next-card.nx ol li { background: rgba(22,24,29,0.46); -webkit-backdrop-filter: blur(16px) saturate(110%); backdrop-filter: blur(16px) saturate(110%); border: 1px solid rgba(255,255,255,0.24); }
-body section#next .x-next-card.nx ol li b, body section#next .x-next-card.nx ol li h3, body section#next .x-next-card.nx ol li p { color: #fff; }
-body section#next .x-next-card.nx .hp-btn.nx-mail { background: #fff; border: 1px solid #fff; color: #16181D; }
-body section#next .x-next-card.nx .hp-btn.x-btn-line { background: transparent; border: 1px solid rgba(255,255,255,0.8); color: #fff; }
-body section#next .x-next-card.nx .hp-btn:hover { background: #14284B; border-color: #14284B; color: #fff; }
-body section#next .x-faq details { background: transparent; border-color: rgba(255,255,255,0.28); }
-body section#next .film-line { margin: 72px auto 0; padding: 72px 24px 0; max-width: 1200px; border-top: 1px solid rgba(255,255,255,0.28); text-align: center; color: #fff; font: 400 clamp(30px, 3.6vw, 52px)/1.28 "Libre Caslon Display", "Libre Caslon Text", Georgia, serif; text-wrap: balance; }
-body section#next .film-line span { display: block; max-width: 24ch; margin: 0 auto; }
-@media (max-width: 767px) { body section#next .film-line { margin: 48px 24px 0; padding: 48px 0 0; } }
-body section#next .x-next-card.nx > p { border-bottom-color: rgba(255,255,255,0.28); }
+/* tagline and footer share one video */
+.film-foot { position: relative; overflow: hidden; background: #16181D; }
+.film-foot > .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-foot::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.70); pointer-events: none; }
+.film-foot > .film-line, .film-foot > footer { position: relative; z-index: 1; }
+.film-foot > .film-line { margin: 0 auto; padding: 120px 24px 56px; max-width: 24ch; box-sizing: content-box; text-align: center; color: #fff; font: 400 clamp(30px, 3.6vw, 52px)/1.28 "Libre Caslon Display", "Libre Caslon Text", Georgia, serif; text-wrap: balance; }
+body .film-foot > footer { background: transparent !important; border-top: 0; }
+@media (max-width: 767px) { .film-foot > .film-line { margin: 0 24px; padding: 72px 0 24px; } }
 </style>
 
 <script type="application/ld+json">
@@ -2376,7 +2367,6 @@ body section#next .x-next-card.nx > p { border-bottom-color: rgba(255,255,255,0.
 </section>
 
 <section class="x-next" id="next" aria-labelledby="next-h">
-  <video class="bg-video" muted loop playsinline preload="none" aria-hidden="true" data-src="videos/hero-3-720.mp4" data-src-small="videos/hero-3-720.mp4"></video>
 
   <div class="container">
     <div class="x-next-card nx">
@@ -2396,7 +2386,6 @@ body section#next .x-next-card.nx > p { border-bottom-color: rgba(255,255,255,0.
 <details name="hp-faq"><summary>What software does your team use?<i class="fas fa-plus"></i></summary><p>Tekla Structures, Advance Steel, Revit, AutoCAD, Navisworks, RebarCAD, SolidWorks, Autodesk Inventor and STAAD Pro are among them. If you rely on a particular tool, tell us early.</p></details>
 <details name="hp-faq"><summary>Can you support our in-house drawing office?<i class="fas fa-plus"></i></summary><p>Yes. You set the scope, standards and review points, and our detailers prepare and check drawings alongside your team.</p></details></div></div>
   </div>
-  <h2 class="film-line"><span>Your end-to-end designing and detailing partner for your infrastructure needs</span></h2>
 </section>
 <script type="application/ld+json">{"@context":"https://schema.org","mainEntity":[{"acceptedAnswer":{"text":"Your design drawings, specifications and the standards you work to are the best starting point. For scan to BIM, please include the point cloud. We will look through everything and agree scope, level of detail and file formats with you before modelling begins.","@type":"Answer"},"name":"What do you need from us to get started?","@type":"Question"},{"acceptedAnswer":{"text":"We can issue DWG, DXF, PDF, IFC, Revit and Navisworks files, along with NC, DSTV or CNC data, bills of material and takeoff reports. We agree which ones you need at the start.","@type":"Answer"},"name":"Which file formats can you send?","@type":"Question"},{"acceptedAnswer":{"text":"We work with AISC, AS/NZS, BS, Eurocode, ACI, ASTM, CISC, RCSC, CRSI, ISO and ANSI references, depending on where your project is and what your specification asks for.","@type":"Answer"},"name":"Which standards do you work to?","@type":"Question"},{"acceptedAnswer":{"text":"Tekla Structures, Advance Steel, Revit, AutoCAD, Navisworks, RebarCAD, SolidWorks, Autodesk Inventor and STAAD Pro are among them. If you rely on a particular tool, tell us early.","@type":"Answer"},"name":"What software does your team use?","@type":"Question"},{"acceptedAnswer":{"text":"Yes. You set the scope, standards and review points, and our detailers prepare and check drawings alongside your team.","@type":"Answer"},"name":"Can you support our in-house drawing office?","@type":"Question"}],"@type":"FAQPage"}</script>
 <script>
@@ -2497,6 +2486,9 @@ body section#next .x-next-card.nx > p { border-bottom-color: rgba(255,255,255,0.
 })();
 </script>
 <!-- FOOTER -->
+<div class="film-foot">
+<video class="bg-video" muted loop playsinline preload="none" aria-hidden="true" data-src="videos/hero-3-720.mp4" data-src-small="videos/hero-3-720.mp4"></video>
+<h2 class="film-line">Your end-to-end designing and detailing partner for your infrastructure needs</h2>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -2542,6 +2534,7 @@ body section#next .x-next-card.nx > p { border-bottom-color: rgba(255,255,255,0.
     </div>
   </div>
 </footer>
+</div>
 
 <script>
 // Header turns white only once the hero headline has scrolled up past it
@@ -2673,7 +2666,7 @@ updateHeader();
 <script>
 // closing video: loads and plays only when it is on screen
 (function () {
-  var v = document.querySelector('#next .bg-video');
+  var v = document.querySelector('.film-foot .bg-video');
   if (!v) return;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = matchMedia('(max-width: 767px), (max-height: 500px) and (pointer: coarse)').matches;
