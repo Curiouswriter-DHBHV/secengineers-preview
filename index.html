@@ -2225,26 +2225,7 @@ body { font-synthesis: none; } p, li, summary, .x-nav a { -webkit-text-stroke: 0
 <li aria-hidden="true"><img src="images/home/logos/brands-img-23.webp" alt="" width="162" height="84" loading="lazy"></li>
   </ul></div>
 </section>
-<nav class="x-nav" aria-label="On this page">
-  <div class="container">
-    <a href="#outcome">Overview</a><a href="#problems">Common problems</a><a href="#services">Services</a><a href="#process">Process</a><a href="#projects">Projects</a><a href="#proof">Drawings and standards</a>
-  </div>
-</nav>
 <div class="story x">
-
-<section class="x-out" id="outcome">
-  <div class="container">
-    <h2>Detailing and BIM your project teams can build from</h2>
-    <p>SEC Global Engineering delivers CAD drafting, BIM coordination and engineering detailing across steel, concrete, facade and timber for architects, engineers, contractors, fabricators and developers.</p>
-    <div class="x-out-go"><a class="hp-btn x-btn-white" href="#next">Get a Free Consultation</a><a class="hp-btn x-btn-ghost" href="#services">View our services</a></div>
-    <div class="x-out-cols">
-      <div><h3>Detailed for the field</h3><p>Dimensions, connections and schedules set out for the people who fabricate, install and build.</p></div>
-      <div><h3>Coordinated before issue</h3><p>Structural and services models checked for clashes before material is ordered.</p></div>
-      <div><h3>Capacity when you need it</h3><p>Detailers who work to your standards alongside your own drawing office.</p></div>
-    </div>
-    
-  </div>
-</section>
 
 <section class="x-sec x-grey" id="problems">
   <div class="container">
@@ -2466,7 +2447,7 @@ body { font-synthesis: none; } p, li, summary, .x-nav a { -webkit-text-stroke: 0
   boxes.forEach(function (b) { b.addEventListener('change', function () { count.textContent = document.querySelectorAll('.pb input:checked').length; }); });
   var nav = document.querySelectorAll('.x-nav a'), bar = document.querySelector('.x-nav'), head = document.querySelector('header');
   function mark() {
-    bar.style.top = innerWidth > 767 ? head.offsetHeight + 'px' : '';
+    if (bar) bar.style.top = innerWidth > 767 ? head.offsetHeight + 'px' : '';
     var now = '';
     ['outcome', 'problems', 'services', 'process', 'projects', 'proof', 'next'].forEach(function (id) {
       var el = document.getElementById(id);
