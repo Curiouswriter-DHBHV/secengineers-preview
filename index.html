@@ -1969,6 +1969,17 @@ body { font-synthesis: none; } p, li, summary, .x-nav a { -webkit-text-stroke: 0
 }
 /* logo sits straight on the glass */
 .site-header .logo-link, .site-header.scrolled .logo-link, .site-header.menu-open .logo-link { background: transparent; }
+/* even section spacing */
+body section.key-facts, body .hero + section.key-facts { padding-top: 88px; padding-bottom: 88px; }
+body section.hp-logos { padding-bottom: 0; }
+body section.hp-logos h2 { padding-top: 56px; }
+body section#services, body section#process, body section#projects, body section#proof, body section#next { padding-top: 88px; padding-bottom: 88px; }
+@media (max-width: 767px) {
+  body section.key-facts, body .hero + section.key-facts { padding-top: 56px; padding-bottom: 56px; }
+  body section.hp-logos { padding-bottom: 0; }
+  body section.hp-logos h2 { padding-top: 32px; }
+  body section#services, body section#process, body section#projects, body section#proof, body section#next { padding-top: 56px; padding-bottom: 56px; }
+}
 </style>
 
 <script type="application/ld+json">
@@ -2226,22 +2237,6 @@ body { font-synthesis: none; } p, li, summary, .x-nav a { -webkit-text-stroke: 0
   </ul></div>
 </section>
 <div class="story x">
-
-<section class="x-sec x-grey" id="problems">
-  <div class="container">
-    <h2>Common drawing problems we help solve</h2>
-    <p class="x-lead">Select the ones affecting your project. Each is added to an email you can review before sending.</p>
-    <div class="pb p-grid">
-<label class="p-card"><input type="checkbox" value="Drawings are late for a booked fabrication slot"><span class="p-body"><strong>Fabrication slot at risk</strong><span>The workshop is booked but the shop drawings are still in review.</span><em>We agree an issue sequence that follows your fabrication programme.</em></span><span class="p-add" aria-hidden="true"><i class="fas fa-plus"></i><b class="off">Add to my enquiry</b><b class="on">Added to my enquiry</b></span></label>
-<label class="p-card"><input type="checkbox" value="Repeated RFIs from missing dimensions or marks"><span class="p-body"><strong>Repeated RFIs</strong><span>Missing dimensions or unclear marks keep coming back as queries.</span><em>We check marks, dimensions and connections before each issue.</em></span><span class="p-add" aria-hidden="true"><i class="fas fa-plus"></i><b class="off">Add to my enquiry</b><b class="on">Added to my enquiry</b></span></label>
-<label class="p-card"><input type="checkbox" value="Early clash detection between structure and services"><span class="p-body"><strong>Early clash detection</strong><span>Steel and services need to be checked against each other before installation starts.</span><em>We coordinate the models and raise clashes while they can still be moved.</em></span><span class="p-add" aria-hidden="true"><i class="fas fa-plus"></i><b class="off">Add to my enquiry</b><b class="on">Added to my enquiry</b></span></label>
-<label class="p-card"><input type="checkbox" value="Not enough detailing capacity when work peaks"><span class="p-body"><strong>Overloaded drawing office</strong><span>Several packages are due together and hiring would take too long.</span><em>Our detailers take on agreed packages to your standards.</em></span><span class="p-add" aria-hidden="true"><i class="fas fa-plus"></i><b class="off">Add to my enquiry</b><b class="on">Added to my enquiry</b></span></label>
-<label class="p-card"><input type="checkbox" value="Revisions are hard to track"><span class="p-body"><strong>Revision confusion</strong><span>Older sheets stay in circulation after the design has changed.</span><em>Revisions are marked and issued so the current sheet is clear.</em></span><span class="p-add" aria-hidden="true"><i class="fas fa-plus"></i><b class="off">Add to my enquiry</b><b class="on">Added to my enquiry</b></span></label>
-<label class="p-card"><input type="checkbox" value="Existing building does not match the record drawings"><span class="p-body"><strong>Unreliable record drawings</strong><span>A refit is being designed around information that does not match the building.</span><em>We build a Revit model from your point cloud, from LOD 200 to 500.</em></span><span class="p-add" aria-hidden="true"><i class="fas fa-plus"></i><b class="off">Add to my enquiry</b><b class="on">Added to my enquiry</b></span></label>
-    </div>
-    <div class="p-bar"><p class="x-count" aria-live="polite"><b>0</b> selected</p><a class="hp-btn hp-btn-dark nx-mail" href="mailto:info@secengineers.com?subject=Project%20inquiry">Email us about your project</a></div>
-  </div>
-</section>
 
 <section class="x-sec x-grey" id="services">
   <div class="container">
