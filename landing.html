@@ -615,112 +615,7 @@ html { scrollbar-gutter: stable; }
   border-color: rgba(255,255,255,0.6);
 }
 
-/* ========================================
-   KEY FACTS SECTION (matches T&T stat cards)
-   ======================================== */
-.key-facts {
-  padding: 80px 0;
-}
 
-.section-label {
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 40px;
-}
-
-.stat-cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-}
-
-.stat-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 200px;
-}
-
-.stat-heading {
-  font-family: 'Libre Caslon Display', 'Libre Caslon Text', serif;
-  font-size: 44px;
-  font-weight: 700;
-  line-height: 1.15;
-  margin-bottom: 4px;
-}
-
-.stat-heading span:first-child {
-  display: block;
-}
-
-.stat-heading span:last-child {
-  display: block;
-  font-family: 'Inter', sans-serif;
-  font-size: 20px;
-  font-weight: 600;
-  margin-top: 2px;
-}
-
-.stat-card p {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-  line-height: 1.45;
-  margin-top: 16px;
-}
-
-.stat-card .stat-link {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  margin-top: auto;
-  padding-top: 20px;
-}
-
-.stat-card .stat-link i {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  color: var(--text-muted);
-  transition: all 0.2s;
-}
-
-.stat-card:hover .stat-link i {
-  border-color: var(--navy);
-  color: var(--navy);
-}
-
-/* Thin dividers between stat columns, label 1.5x larger */
-.key-facts .section-label { font-size: 21px; margin-bottom: 48px; }
-.key-facts .stat-cards { gap: 0; }
-.key-facts .stat-card { padding: 0 32px; border-left: 1px solid var(--border); }
-.key-facts .stat-card:first-child { padding-left: 0; border-left: none; }
-.key-facts .stat-card:last-child { padding-right: 0; }
-
-@media (max-width: 768px) {
-  .key-facts .stat-cards { row-gap: 40px; }
-  .key-facts .stat-card { padding: 0 20px; }
-  .key-facts .stat-card:nth-child(odd) { padding-left: 0; border-left: none; }
-  .key-facts .stat-card:nth-child(even) { padding-right: 0; }
-}
-
-@media (max-width: 480px) {
-  .key-facts .stat-card,
-  .key-facts .stat-card:nth-child(n) { padding: 0; border-left: none; }
-}
-
-/* Color-coded stat headings like T&T */
-.stat-card:nth-child(1) .stat-heading { color: var(--cyan); }
-.stat-card:nth-child(2) .stat-heading { color: var(--green); }
-.stat-card:nth-child(3) .stat-heading { color: var(--grey); }
-.stat-card:nth-child(4) .stat-heading { color: var(--orange); }
 
 /* ========================================
    BENTO GRID (matches T&T editorial mosaic)
@@ -974,11 +869,6 @@ html { scrollbar-gutter: stable; }
     font-size: 16px;
   }
 
-  .stat-cards {
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-
   .bento-grid {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -1001,13 +891,10 @@ html { scrollbar-gutter: stable; }
   .footer-brand {
     grid-column: span 2;
   }
-
-  .key-facts { padding: 48px 0; }
   .bento-section { padding-bottom: 48px; }
 }
 
 @media (max-width: 480px) {
-  .stat-cards { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-brand { grid-column: span 1; }
   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
@@ -1056,7 +943,7 @@ html { scrollbar-gutter: stable; }
 :root { --ink: #0A0D12; --midnight: #0D1420; --ivory: #F5F2EB; --brass: #C2A267; --brass-deep: #7A5E2E; --navy: #0D1420; --navy-deep: #0A0D12; --cyan: #C2A267; --surface: #F5F2EB; --text: #0A0D12; --text-muted: #4A4F58; --border: #D9D3C6; }
 body { background: var(--ivory); }
 
-.hero h1, .stat-heading, .bento-title, .hero-card-title, .header-right .wwd-panel .wwd-title a, .header-right .wwd-panel .wwd-sub a { font-family: 'Libre Caslon Display', 'Libre Caslon Text', serif; font-weight: 400; letter-spacing: -0.005em; }
+.hero h1, .bento-title, .hero-card-title, .header-right .wwd-panel .wwd-title a, .header-right .wwd-panel .wwd-sub a { font-family: 'Libre Caslon Display', 'Libre Caslon Text', serif; font-weight: 400; letter-spacing: -0.005em; }
 .hero h1 { font-size: clamp(36px, 4.6vw, 68px); max-width: 960px; }
 .hero-word { color: var(--brass); font-style: italic; }
 .hero-text { font-weight: 300; }
@@ -1070,16 +957,8 @@ body { background: var(--ivory); }
 .hero-cta:hover { background: var(--brass); color: var(--ink); }
 .hero-card { background: rgba(10,13,18,0.62); border: none; border-top: 1px solid var(--brass); }
 .hero-card:hover { background: rgba(10,13,18,0.85); }
-.hero-card-arrow, .stat-card .stat-link i, .bento-meta .arrow-link, .wwd-arrow { border-radius: 0 !important; }
+.hero-card-arrow, .bento-meta .arrow-link, .wwd-arrow { border-radius: 0 !important; }
 .hero-card-arrow { border-color: rgba(194,162,103,0.6); color: var(--brass); }
-
-/* key facts */
-.key-facts { background: var(--ivory); padding: 104px 0; }
-.key-facts .section-label { font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--brass-deep); }
-.stat-card:nth-child(n) .stat-heading { color: var(--ink); font-size: 52px; }
-.key-facts .stat-heading span:last-child { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass-deep); margin-top: 8px; }
-.stat-card p { font-weight: 400; color: var(--text-muted); }
-.stat-card:hover .stat-link i { border-color: var(--brass-deep); color: var(--brass-deep); }
 
 /* service grid on midnight */
 .bento-section { background: var(--midnight); padding: 104px 0; }
@@ -1109,11 +988,8 @@ body { background: var(--ivory); }
 .footer-brand p { color: rgba(255,255,255,0.62); }
 /* Libre Caslon Text: sturdy lining figures and a slightly tighter headline */
 .hero h1 { letter-spacing: -0.015em; }
-.stat-card:nth-child(n) .stat-heading span:first-child { font-variant-numeric: lining-nums; }
-/* Caslon runs wide and has no medium weight: use regular, a little smaller */
-.hero h1, .stat-heading, .bento-title, .hero-card-title, .header-right .wwd-panel .wwd-title a, .header-right .wwd-panel .wwd-sub a, .bento-section .card-green .bento-title { font-weight: 400 !important; }
+.hero h1, .bento-title, .hero-card-title, .header-right .wwd-panel .wwd-title a, .header-right .wwd-panel .wwd-sub a, .bento-section .card-green .bento-title { font-weight: 400 !important; }
 .hero h1 { font-size: clamp(32px, 4.1vw, 60px); }
-.stat-card:nth-child(n) .stat-heading span:first-child { font-weight: 400; font-size: 46px; }
 .bento-section .bento-title { font-size: 23px; }
 /* still frame shown until the first video starts */
 .hero-bg { background: #0b0e13 url('videos/poster-2.jpg') center / cover; }
@@ -1177,12 +1053,6 @@ body { background: #fff; }
 .hero-card:hover .hero-card-arrow { transform: translateX(6px); }
 .hero-cta { background: #fff; color: var(--graphite); border: 1px solid #fff; }
 .hero-cta:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-/* key figures */
-.key-facts { background: #fff; }
-.key-facts .section-label, .key-facts .stat-heading span:last-child { color: var(--muted); }
-.stat-card:nth-child(n) .stat-heading { color: var(--accent); }
-.stat-card .stat-link:hover i { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* services */
 .bento-section { background: var(--grey); }
@@ -1415,7 +1285,7 @@ body { background: #fff; }
   .hp-marquee { -webkit-mask-image: none; mask-image: none; }
 }
 
-/* ===== STORY ORDER: one typeface below key facts ===== */
+/* ===== STORY ORDER: one typeface ===== */
 .story *:not(i):not(.hp-btn) { font-family: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif !important; }
 .story { --stone: #EDE9E1; --line: #D8D2C6; --navy2: #14284B; --green: #1E4D3C; --ink: #16181D; }
 .story p, .story li, .story td { line-height: 1.75; }
@@ -1507,8 +1377,6 @@ body { background: #fff; }
   .cm td:nth-of-type(2)::before { content: "One freelancer"; }
   .cm td:nth-of-type(3)::before { content: "SEC Global Engineering"; }
 }
-
-.key-facts .stat-card p { font-family: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif; line-height: 1.75; }
 
 /* ===== SPIN-OFF: layered and compact ===== */
 html { scroll-behavior: smooth; }
@@ -1665,7 +1533,6 @@ html { scroll-behavior: smooth; }
   .x-next-card li b { grid-row: span 2; margin: 0; font-size: 28px; } .x-next-card li h3 { font-size: 17px; }
   .x-out { padding: 64px 0 80px; } .x-out-cols > div { padding: 16px; }
 }
-/* original key facts above the layered sections */
 .x-nav { --ink: #16181D; --green: #1E4D3C; font-family: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif; }
 .x-strip { position: relative; z-index: 3; background: linear-gradient(#fff 50%, var(--stone) 50%); }
 .x-strip .x-logos { margin: 0 0 -36px; }
@@ -1890,13 +1757,6 @@ html { scroll-behavior: smooth; }
   .site-header.menu-open .menu-btn, .site-header.menu-open .logo-link { z-index: 20; } .site-header.menu-open .nav-pill > a, .site-header.menu-open .nav-item-wrap > a { visibility: hidden; position: static; }
   .site-header .header-right .wwd-panel { padding-top: 96px; }
 
-  .hero + .key-facts, .key-facts { padding-top: 48px; padding-bottom: 40px; }
-  .key-facts .stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .key-facts .stat-card { min-width: 0; min-height: 0; padding: 16px 14px; margin: 0; border: 1px solid #DEDEDA; }
-  .key-facts .stat-heading span:first-child { font-size: 34px; }
-  .key-facts .stat-card p { font-size: 13px; line-height: 1.55; margin: 8px 0 0; }
-  .key-facts .stat-link { display: none; }
-
   .s-acc > li { display: grid !important; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; align-content: start; }
   .s-acc > li > b { grid-column: 1; grid-row: 1 / span 3; font-size: 32px !important; line-height: 1; }
   .s-acc > li > h3 { grid-column: 2; margin: 0 0 6px !important; }
@@ -1911,14 +1771,11 @@ html { scroll-behavior: smooth; }
   .site-footer h4 { font-size: 12px !important; }
   .site-footer a { display: inline-block; padding-top: 6px; padding-bottom: 6px; }
 }
-/* companies strip: aligned with the page headings, 1.3x larger */
-.key-facts { padding-bottom: 64px; }
 .hp-logos { padding: 0 0 72px; }
 .hp-logos h2 { font: 400 29px/1.3 "Libre Caslon Display", "Libre Caslon Text", Georgia, serif; text-align: left; margin: 0 0 32px; padding-top: 40px; border-top: 1px solid #DEDEDA; color: #16181D; }
 .hp-logos .hp-track img { width: 182px; }
 .hp-logos .hp-track li { padding: 0 34px; }
 @media (max-width: 767px) {
-  .key-facts { padding-bottom: 36px; }
   .hp-logos { padding-bottom: 48px; }
   .hp-logos h2 { font-size: 24px; margin-bottom: 22px; padding-top: 28px; }
   .hp-logos .hp-track img { width: 143px; }
@@ -1969,13 +1826,10 @@ body { font-synthesis: none; } p, li, summary, .x-nav a { -webkit-text-stroke: 0
 }
 /* logo sits straight on the glass */
 .site-header .logo-link, .site-header.scrolled .logo-link, .site-header.menu-open .logo-link { background: transparent; }
-/* even section spacing */
-body section.key-facts, body .hero + section.key-facts { padding-top: 88px; padding-bottom: 88px; }
 body section.hp-logos { padding-bottom: 0; }
 body section.hp-logos h2 { padding-top: 56px; }
 body section#services, body section#process, body section#projects, body section#proof, body section#next { padding-top: 88px; padding-bottom: 88px; }
 @media (max-width: 767px) {
-  body section.key-facts, body .hero + section.key-facts { padding-top: 56px; padding-bottom: 56px; }
   body section.hp-logos { padding-bottom: 0; }
   body section.hp-logos h2 { padding-top: 32px; }
   body section#services, body section#process, body section#projects, body section#proof, body section#next { padding-top: 56px; padding-bottom: 56px; }
@@ -1993,8 +1847,6 @@ html body, html body *:not(i):not(.hero-word):not([class*="fa-"]) { font-family:
 html body .nav-pill > a, html body .nav-item-wrap > a { font-size: 15px !important; }
 html body .hero p.hero-text { font-size: 19px; line-height: 1.6; }
 html body .hero a.hero-cta, html body .story.x a.hp-btn, html body a.hp-btn, html body .story.x .x-svc-list a.x-more { font-size: 14px !important; font-weight: 400 !important; }
-html body .section-label { font-size: 15px; }
-html body .stat-card p { font-size: 16px; }
 html body .site-footer h4 { font-size: 15px !important; font-weight: 400; letter-spacing: 0.14em; color: #fff; margin: 0 0 16px; }
 html body .site-footer .footer-brand p { font-size: 18px; line-height: 1.65; font-weight: 400; color: #ECEDEF; max-width: 36ch; -webkit-text-stroke: 0.2px currentColor; }
 html body .site-footer .footer-col a { display: block; width: fit-content; margin: 0; padding: 6px 0; font-size: 18px; line-height: 1.4; color: #E2E3E6; -webkit-text-stroke: 0.2px currentColor; }
@@ -2010,6 +1862,26 @@ html body .site-footer .footer-bottom { border-top: 1px solid rgba(255,255,255,0
 @media (min-width: 1025px) and (max-width: 1180px) { html body .nav-pill > a, html body .nav-item-wrap > a { padding-left: 10px; padding-right: 10px; font-size: 14px !important; } }
 html body .story.x .x-svc-list a.x-more { font-family: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif !important; }
 @media (min-width: 1025px) and (max-width: 1300px) { html body .hero p.hero-text { max-width: calc(100vw - 580px); font-size: 17px; } }
+/* process cards: drawings, models and site photo under a neutral black shade, heavier where text sits */
+body section.hp-logos h2 { border-top: 0; }
+#process .s-acc > li:nth-child(1) { --photo: url("images/process/step-1.jpg"); }
+#process .s-acc > li:nth-child(2) { --photo: url("images/process/step-2.jpg"); }
+#process .s-acc > li:nth-child(3) { --photo: url("images/process/step-3.jpg"); }
+#process .s-acc > li:nth-child(4) { --photo: url("images/process/step-4.jpg"); }
+#process .s-acc > li:nth-child(5) { --photo: url("images/process/step-5.jpg"); }
+#process .s-acc > li:nth-child(6) { --photo: url("images/process/step-6.jpg"); }
+#process .s-acc > li { --shade: linear-gradient(rgba(0,0,0,0.72) 0, rgba(0,0,0,0.08) 34%, rgba(0,0,0,0.12) 56%, rgba(0,0,0,0.90) 88%); }
+#process .s-acc > li:hover { --shade: linear-gradient(rgba(0,0,0,0.60) 0, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 56%, rgba(0,0,0,0.86) 90%); }
+#process .s-acc > li.on, #process .s-acc > li.on:hover { --shade: linear-gradient(rgba(0,0,0,0.65) 0, rgba(0,0,0,0.18) 26%, rgba(0,0,0,0.80) 48%, rgba(0,0,0,0.94)); }
+#process .s-acc > li, #process .s-acc > li:hover, #process .s-acc > li.on, #process .s-acc > li.on:hover { background-color: #16181D; background-image: var(--shade), var(--photo); background-position: center; background-size: cover; background-repeat: no-repeat; border-color: transparent; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+@media (max-width: 1100px) { #process .s-acc > li, #process .s-acc > li:hover, #process .s-acc > li.on, #process .s-acc > li.on:hover { --shade: linear-gradient(rgba(0,0,0,0.50), rgba(0,0,0,0.72)); } }
+@media (min-width: 1101px) {
+  #process .s-acc > li:nth-child(1), #process .s-acc > li:nth-child(2), #process .s-acc > li:nth-child(5) { --shade: linear-gradient(rgba(0,0,0,0.30) 0, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.82) 90%); }
+  #process .s-acc > li.on:nth-child(1), #process .s-acc > li.on:nth-child(2), #process .s-acc > li.on:nth-child(5) { --shade: linear-gradient(rgba(0,0,0,0.30) 0, rgba(0,0,0,0) 28%, rgba(0,0,0,0.70) 48%, rgba(0,0,0,0.88)); }
+}
+#process .s-acc > li > b, #process .s-acc > li h3, #process .s-acc > li p, #process .s-acc > li > i { color: #fff; }
+#process .s-acc > li .from strong { color: #fff; border-top-color: rgba(255,255,255,0.35); }
+#process .s-acc > li:focus-visible { outline: 2px solid #14284B; outline-offset: 3px; }
 </style>
 
 <script type="application/ld+json">
@@ -2161,61 +2033,8 @@ html body .story.x .x-svc-list a.x-more { font-family: "Libre Caslon Display", "
   </div>
 </section>
 
-<!-- KEY FACTS -->
-<section class="key-facts">
-  <div class="container">
-    <div class="section-label">Key facts</div>
-    <div class="stat-cards">
-
-      <div class="stat-card">
-        <div>
-          <div class="stat-heading">
-            <span>11,000+</span>
-            <span>projects</span>
-          </div>
-          <p>Experience across commercial, industrial and infrastructure work that we can bring to your job.</p>
-        </div>
-        <div class="stat-link"><a href="#"><i class="fas fa-chevron-right"></i></a></div>
-      </div>
-
-      <div class="stat-card">
-        <div>
-          <div class="stat-heading">
-            <span>2,100+</span>
-            <span>clients</span>
-          </div>
-          <p>Fabricators, contractors and engineers who have trusted us with their drawings.</p>
-        </div>
-        <div class="stat-link"><a href="#"><i class="fas fa-chevron-right"></i></a></div>
-      </div>
-
-      <div class="stat-card">
-        <div>
-          <div class="stat-heading">
-            <span>250+</span>
-            <span>staff</span>
-          </div>
-          <p>Detailers, modellers and checkers who can support your drawing office when work piles up.</p>
-        </div>
-        <div class="stat-link"><a href="#"><i class="fas fa-chevron-right"></i></a></div>
-      </div>
-
-      <div class="stat-card">
-        <div>
-          <div class="stat-heading">
-            <span>17+</span>
-            <span>years</span>
-          </div>
-          <p>Time spent preparing documentation to AISC, BS and AS/NZS standards, ready to work to yours.</p>
-        </div>
-        <div class="stat-link"><a href="#"><i class="fas fa-chevron-right"></i></a></div>
-      </div>
-
-    </div>
-  </div>
-</section>
 <section class="hp-logos" aria-labelledby="hp-logos-h">
-  <div class="container"><h2 id="hp-logos-h">Clientele</h2></div>
+  <div class="container"><h2 id="hp-logos-h">Clientele of our strategic partner</h2></div>
   <div class="hp-marquee"><ul class="hp-track">
 <li><img src="images/home/logos/brands-img-3.webp" alt="AECOM" width="162" height="84" loading="lazy"></li>
 <li><img src="images/home/logos/brands-img-2.webp" alt="Habtoor Leighton Group" width="162" height="84" loading="lazy"></li>
