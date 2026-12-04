@@ -90,10 +90,10 @@ Rules:
 - Keep contrast at WCAG AA or better.
 
 ### Typography (approved 2026-12-03)
-- **Headings:** Libre Caslon Text, regular 400 (italic for the one highlighted word).
+- **Headings and serif text:** Libre Caslon Display, regular 400 (approved 2026-12-04). The one highlighted hero word uses Libre Caslon Text italic, because Display has no italic.
 - **Body and UI:** Inter (300, 400, 500, 600). Loaded from Google Fonts.
 - **Menus, labels and buttons:** Inter, uppercase with wide letter spacing, small sizes.
-- Fallbacks: `"Libre Caslon Text", Georgia, serif` and `Inter, system-ui, sans-serif`.
+- Fallbacks: `"Libre Caslon Display", "Libre Caslon Text", Georgia, serif` and `Inter, system-ui, sans-serif`.
 - **Shape:** square corners, 1px hairlines.
 
 ### Iconography and imagery
@@ -233,7 +233,7 @@ Flagged claims in the current site copy:
 6. **Cards:** Square corners with 1px hairline borders; graphite on dark sections, white or light grey on light.
 7. **Motion:** Subtle fade-in only (animate.css or equivalent). No parallax or autoplay video on service pages.
 8. **Diagrams:** For process flows and drawing examples, use the palette above. Label dimensions in a monospace or the body font, not decorative type.
-9. **Print and PDF:** Proposals and capability statements use the same palette, Inter (headings in Libre Caslon Text) for body, and the logo in the top left.
+9. **Print and PDF:** Proposals and capability statements use the same palette, Inter (headings in Libre Caslon Display) for body, and the logo in the top left.
 
 ---
 
