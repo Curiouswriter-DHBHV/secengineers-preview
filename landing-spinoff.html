@@ -1935,6 +1935,13 @@ html { scroll-behavior: smooth; }
 .hero h1 .hero-word { font-family: "Libre Caslon Text", Georgia, serif; }
 body { font-synthesis: none; } p, li, summary, .x-nav a { -webkit-text-stroke: 0.2px currentColor; } .hero p { -webkit-text-stroke: 0; }
 .hero h1 .hero-word { font-synthesis: none; font-style: italic; }
+/* hero cards 1.5x: stacked so the hero text keeps its room */
+@media (min-width: 1101px) {
+  .hero .hero-cards { flex-direction: column; gap: 16px; }
+  .hero .hero-cards .hero-card { box-sizing: border-box; flex: none; width: min(406px, calc(100vw - 880px)); min-width: 0; height: 210px; min-height: 0; padding: 30px; }
+  .hero .hero-card .hero-card-title { font-size: 33px; line-height: 1.3; }
+  .hero .hero-card .hero-card-arrow, .hero .hero-card .hero-card-arrow i { font-size: 21px; }
+}
 </style>
 
 <script type="application/ld+json">
@@ -2077,11 +2084,11 @@ body { font-synthesis: none; } p, li, summary, .x-nav a { -webkit-text-stroke: 0
     <a href="#" class="hero-cta">What we do</a>
   </div>
   <div class="hero-cards">
-    <a href="#" class="hero-card">
+    <a href="#services" class="hero-card">
       <span class="hero-card-title">Our services</span>
       <span class="hero-card-arrow"><i class="fas fa-chevron-right"></i></span>
     </a>
-    <a href="#" class="hero-card">
+    <a href="#next" class="hero-card">
       <span class="hero-card-title">Get a quote</span>
       <span class="hero-card-arrow"><i class="fas fa-chevron-right"></i></span>
     </a>
