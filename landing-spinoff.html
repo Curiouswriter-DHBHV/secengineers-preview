@@ -1947,6 +1947,26 @@ body { font-synthesis: none; } p, li, summary, .x-nav a { -webkit-text-stroke: 0
   .site-header:not(.menu-open) .header-right::before { border-radius: 34px !important; corner-shape: squircle; }
   .site-header .menu-btn { border-radius: 22px; corner-shape: squircle; }
 }
+/* one glass frame around the logo and the main bar */
+.site-header .header-inner { position: relative; padding: 6px calc(var(--gutter) + 6px); }
+.site-header .header-inner::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--gutter); right: var(--gutter); z-index: -1; background: rgba(22,24,29,0.36); -webkit-backdrop-filter: blur(22px) saturate(110%); backdrop-filter: blur(22px) saturate(110%); border: 1px solid rgba(255,255,255,0.24); border-radius: 22px; transition: opacity 0.45s ease; }
+.site-header:not(.menu-open) .header-right::before { display: none; }
+.site-header.scrolled .header-inner::before, .site-header.menu-open .header-inner::before, .site-header.nav-open .header-inner::before { opacity: 0; }
+.site-header .logo-link { box-sizing: border-box; height: 56px; padding: 0 10px; overflow: hidden; align-items: center; border-radius: 17px !important; }
+.site-header .logo-link img { height: 72px; width: auto; max-width: none; top: 2px; }
+@supports (corner-shape: squircle) {
+  .site-header .header-inner::before { border-radius: 34px; corner-shape: squircle; }
+  .site-header .logo-link { border-radius: 28px !important; corner-shape: squircle; }
+}
+@media (max-width: 1024px) {
+  .site-header .header-inner { padding: 8px calc(var(--gutter) + 8px); }
+  .site-header .header-inner::before { left: calc(var(--gutter) - 4px); right: calc(var(--gutter) - 4px); }
+}
+@media (max-width: 767px) {
+  .site-header .header-inner { padding: 6px calc(var(--gutter) + 2px); }
+  .site-header .logo-link { height: 46px; padding: 0 8px; }
+  .site-header .logo-link img { height: 56px; top: 1px; }
+}
 </style>
 
 <script type="application/ld+json">
@@ -1978,7 +1998,7 @@ body { font-synthesis: none; } p, li, summary, .x-nav a { -webkit-text-stroke: 0
 <header class="site-header">
   <div class="header-inner">
     <a href="/" class="logo-link">
-      <img src="new_logo.png" alt="SEC Global Engineering LLC">
+      <img src="images/logo-sec.webp" alt="SEC Global Engineering LLC">
     </a>
 
     <div class="header-right">

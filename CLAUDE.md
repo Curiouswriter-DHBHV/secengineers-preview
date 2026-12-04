@@ -65,7 +65,7 @@ Most pages describe a 5–6 step workflow. Use this sequence unless a specific s
 ## 2. Brand identity
 
 ### Logo and favicon
-- Primary logo: `images/logo.jpg` (alt text: "SEC Global Engineering LLC"). Always use the full name in alt text.
+- Primary logo: `images/logo-sec.webp` (added 2026-12-04; sits inside the main glass bar in a white box) (alt text: "SEC Global Engineering LLC"). Always use the full name in alt text.
 - Favicon: `images/favicon.png`.
 - Do not redraw, recolour, or stretch the logo.
 
