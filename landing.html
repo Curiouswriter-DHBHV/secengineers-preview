@@ -1942,6 +1942,13 @@ body { font-synthesis: none; } p, li, summary, .x-nav a { -webkit-text-stroke: 0
   .hero .hero-card .hero-card-title { font-size: 33px; line-height: 1.3; }
   .hero .hero-card .hero-card-arrow, .hero .hero-card .hero-card-arrow i { font-size: 21px; }
 }
+/* squircle main bar over the hero */
+.site-header:not(.menu-open) .header-right::before { border-radius: 22px !important; }
+.site-header .menu-btn { border-radius: 16px; }
+@supports (corner-shape: squircle) {
+  .site-header:not(.menu-open) .header-right::before { border-radius: 34px !important; corner-shape: squircle; }
+  .site-header .menu-btn { border-radius: 22px; corner-shape: squircle; }
+}
 </style>
 
 <script type="application/ld+json">
@@ -2149,7 +2156,7 @@ body { font-synthesis: none; } p, li, summary, .x-nav a { -webkit-text-stroke: 0
   </div>
 </section>
 <section class="hp-logos" aria-labelledby="hp-logos-h">
-  <div class="container"><h2 id="hp-logos-h">Companies we have worked with</h2></div>
+  <div class="container"><h2 id="hp-logos-h">Clientele</h2></div>
   <div class="hp-marquee"><ul class="hp-track">
 <li><img src="images/home/logos/brands-img-3.webp" alt="AECOM" width="162" height="84" loading="lazy"></li>
 <li><img src="images/home/logos/brands-img-2.webp" alt="Habtoor Leighton Group" width="162" height="84" loading="lazy"></li>

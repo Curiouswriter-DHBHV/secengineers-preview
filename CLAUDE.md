@@ -94,7 +94,7 @@ Rules:
 - **Body and UI:** Inter (300, 400, 500, 600). Loaded from Google Fonts.
 - **Menus, labels and buttons:** Inter, uppercase with wide letter spacing, small sizes.
 - Fallbacks: `"Libre Caslon Display", "Libre Caslon Text", Georgia, serif` and `Inter, system-ui, sans-serif`.
-- **Shape:** square corners, 1px hairlines.
+- **Shape:** square corners, 1px hairlines. Exception (2026-12-04): the main bar over the hero, and the phone Menu button, use squircle corners.
 
 ### Iconography and imagery
 - Icons: Font Awesome 6.5.1 (solid style, e.g. `fas fa-drafting-compass`). Do not mix icon sets.
