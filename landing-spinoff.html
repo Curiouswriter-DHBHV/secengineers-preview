@@ -1872,6 +1872,44 @@ html { scroll-behavior: smooth; }
 }
 @keyframes acc-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .s-acc > li, .s-acc > li.on > h3, .s-acc > li.on > p { animation: none !important; transition: none !important; } }
+/* ===== phone fixes ===== */
+.menu-btn { display: none; }
+@media (max-width: 767px) {
+  .site-header .header-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+  .site-header .logo-link img { height: 46px; }
+  .site-header .header-right { width: auto; padding: 0; gap: 8px; position: static; }
+  .site-header .header-right::before { display: none; }
+  .site-header .menu-btn { display: inline-flex; order: 2; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; background: rgba(22,24,29,0.55); border: 1px solid rgba(255,255,255,0.55); color: #fff; font: 500 12px Inter, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; position: relative; z-index: 3; }
+  .site-header.scrolled .menu-btn, .site-header.nav-open .menu-btn { background: #fff; border-color: #16181D; color: #16181D; }
+  .site-header .header-actions { order: 1; display: none; }
+  .site-header .nav-pill { display: none; }
+  .site-header.nav-open .nav-pill { display: flex; flex-direction: column; align-items: stretch; position: absolute; left: 0; right: 0; top: 100%; gap: 0; padding: 0 16px 8px; overflow: visible; background: #16181D; }
+  .site-header.nav-open .nav-pill > a, .site-header.nav-open .nav-item-wrap > a { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 4px; color: #fff !important; border-bottom: 1px solid rgba(255,255,255,0.14); }
+  .site-header.nav-open .nav-pill > a:last-child { border-bottom: 0; }
+  .site-header.menu-open .menu-btn, .site-header.menu-open .logo-link { z-index: 20; } .site-header.menu-open .nav-pill > a, .site-header.menu-open .nav-item-wrap > a { visibility: hidden; position: static; }
+  .site-header .header-right .wwd-panel { padding-top: 96px; }
+
+  .hero + .key-facts, .key-facts { padding-top: 48px; padding-bottom: 40px; }
+  .key-facts .stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .key-facts .stat-card { min-width: 0; min-height: 0; padding: 16px 14px; margin: 0; border: 1px solid #DEDEDA; }
+  .key-facts .stat-heading span:first-child { font-size: 34px; }
+  .key-facts .stat-card p { font-size: 13px; line-height: 1.55; margin: 8px 0 0; }
+  .key-facts .stat-link { display: none; }
+
+  .s-acc > li { display: grid !important; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; align-content: start; }
+  .s-acc > li > b { grid-column: 1; grid-row: 1 / span 3; font-size: 32px !important; line-height: 1; }
+  .s-acc > li > h3 { grid-column: 2; margin: 0 0 6px !important; }
+  .s-acc > li > p { grid-column: 2; margin: 0; }
+  .s-acc > li > p.from { margin-top: 10px !important; }
+
+  #proof .x-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+  #proof .x-tabs button { min-width: 0; min-height: 52px; padding: 8px 6px; white-space: normal; font-size: 13px; line-height: 1.35; }
+  #proof .sv-list { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; }
+  #proof .sv-list button { min-width: 0; min-height: 46px; padding: 8px; white-space: normal; font-size: 13px; }
+
+  .site-footer h4 { font-size: 12px !important; }
+  .site-footer a { display: inline-block; padding-top: 6px; padding-bottom: 6px; }
+}
 </style>
 
 <script type="application/ld+json">
@@ -1919,44 +1957,44 @@ html { scroll-behavior: smooth; }
               <div class="wwd-group">
                 <h5 class="wwd-sub"><a href="#steel-services">Steel Services <span class="wwd-arrow"></span></a></h5>
                 <div class="wwd-list">
-                  <a href="#">Steel Detailing</a>
-                  <a href="#">Steel Fabrication Drawings</a>
-                  <a href="#">Miscellaneous Steel Detailing</a>
-                  <a href="#">Steel Staircase &amp; Handrail Detailing</a>
+                  <a href="steel-detailing-services.html">Steel Detailing</a>
+                  <a href="steel-fabrication-drawings.html">Steel Fabrication Drawings</a>
+                  <a href="miscellaneous-steel-detailing-services.html">Miscellaneous Steel Detailing</a>
+                  <a href="steel-staircase-handrail-detailing.html">Steel Staircase &amp; Handrail Detailing</a>
                   <a href="#">Joist Detailing</a>
                 </div>
               </div>
               <div class="wwd-group">
                 <h5 class="wwd-sub"><a href="#concrete-and-structural">Concrete &amp; Structural <span class="wwd-arrow"></span></a></h5>
                 <div class="wwd-list">
-                  <a href="#">Rebar Detailing</a>
-                  <a href="#">Rebar Shop Drawings</a>
-                  <a href="#">Precast Panel Detailing</a>
-                  <a href="#">Structural Engineering</a>
+                  <a href="rebar-detailing.html">Rebar Detailing</a>
+                  <a href="rebar-shop-drawing-services.html">Rebar Shop Drawings</a>
+                  <a href="precast-panel-detailing.html">Precast Panel Detailing</a>
+                  <a href="structural-engineering.html">Structural Engineering</a>
                   <a href="#">Structural Drafting</a>
-                  <a href="#">Construction Documentation</a>
+                  <a href="construction-documentations.html">Construction Documentation</a>
                 </div>
               </div>
               <div class="wwd-group">
                 <h5 class="wwd-sub"><a href="#bim-and-facade">BIM &amp; Facade <span class="wwd-arrow"></span></a></h5>
                 <div class="wwd-list">
-                  <a href="#">BIM &amp; MEP Coordination</a>
-                  <a href="#">Scan to BIM</a>
-                  <a href="#">Facade Detailing</a>
-                  <a href="#">Curtain Wall Detailing</a>
-                  <a href="#">Cladding Detailing</a>
-                  <a href="#">Sheet Metal Detailing</a>
+                  <a href="bim-mep.html">BIM &amp; MEP Coordination</a>
+                  <a href="scan-to-bim.html">Scan to BIM</a>
+                  <a href="facade-detailing-services.html">Facade Detailing</a>
+                  <a href="curtain-wall-detailing-services.html">Curtain Wall Detailing</a>
+                  <a href="cladding-detailing-service.html">Cladding Detailing</a>
+                  <a href="sheet-metal-detailing-services.html">Sheet Metal Detailing</a>
                 </div>
               </div>
               <div class="wwd-group">
                 <h5 class="wwd-sub"><a href="#drafting-and-modelling">Drafting &amp; Modelling <span class="wwd-arrow"></span></a></h5>
                 <div class="wwd-list">
-                  <a href="#">CAD Drafting</a>
-                  <a href="#">CAD Shop Drawings</a>
-                  <a href="#">Shop Drawings</a>
+                  <a href="cad-drafting-services.html">CAD Drafting</a>
+                  <a href="shop-drawing-services.html">CAD Shop Drawings</a>
+                  <a href="shop-drawing-services.html">Shop Drawings</a>
                   <a href="#">3D Modelling</a>
-                  <a href="#">Architectural Interior Detailing</a>
-                  <a href="#">Mass Timber</a>
+                  <a href="architectural-interior-detailing.html">Architectural Interior Detailing</a>
+                  <a href="mass-timber-building-services.html">Mass Timber</a>
                 </div>
               </div>
             </div>
@@ -1988,7 +2026,7 @@ html { scroll-behavior: smooth; }
         </div>
 
         <a href="#locations">Locations</a>
-        <a href="#">Contact</a>
+        <a href="contact-us.html">Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -2414,30 +2452,30 @@ html { scroll-behavior: smooth; }
       </div>
       <div class="footer-col">
         <h4>Steel &amp; Concrete</h4>
-        <a href="#">Steel Detailing</a>
-        <a href="#">Steel Fabrication Drawings</a>
-        <a href="#">Miscellaneous Steel</a>
-        <a href="#">Rebar Detailing</a>
-        <a href="#">Precast Detailing</a>
-        <a href="#">Structural Engineering</a>
+        <a href="steel-detailing-services.html">Steel Detailing</a>
+        <a href="steel-fabrication-drawings.html">Steel Fabrication Drawings</a>
+        <a href="miscellaneous-steel-detailing-services.html">Miscellaneous Steel</a>
+        <a href="rebar-detailing.html">Rebar Detailing</a>
+        <a href="precast-panel-detailing.html">Precast Detailing</a>
+        <a href="structural-engineering.html">Structural Engineering</a>
       </div>
       <div class="footer-col">
         <h4>BIM &amp; Facade</h4>
-        <a href="#">BIM &amp; MEP Coordination</a>
-        <a href="#">Scan to BIM</a>
-        <a href="#">Facade Detailing</a>
-        <a href="#">Curtain Wall Detailing</a>
-        <a href="#">Cladding Detailing</a>
-        <a href="#">Sheet Metal Detailing</a>
+        <a href="bim-mep.html">BIM &amp; MEP Coordination</a>
+        <a href="scan-to-bim.html">Scan to BIM</a>
+        <a href="facade-detailing-services.html">Facade Detailing</a>
+        <a href="curtain-wall-detailing-services.html">Curtain Wall Detailing</a>
+        <a href="cladding-detailing-service.html">Cladding Detailing</a>
+        <a href="sheet-metal-detailing-services.html">Sheet Metal Detailing</a>
       </div>
       <div class="footer-col">
         <h4>Company</h4>
         <a href="#">About Us</a>
-        <a href="#">Contact</a>
+        <a href="contact-us.html">Contact</a>
         <a href="#">Project Inquiry</a>
-        <a href="#">CAD Drafting</a>
-        <a href="#">Shop Drawings</a>
-        <a href="#">Mass Timber</a>
+        <a href="cad-drafting-services.html">CAD Drafting</a>
+        <a href="shop-drawing-services.html">Shop Drawings</a>
+        <a href="mass-timber-building-services.html">Mass Timber</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -2557,5 +2595,26 @@ updateHeader();
 })();
 </script>
 
+<script>
+// phone menu
+(function () {
+  var header = document.querySelector('.site-header'), nav = header && header.querySelector('.nav-pill');
+  if (!nav) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'menu-btn'; b.setAttribute('aria-expanded', 'false');
+  b.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i><span>Menu</span>';
+  header.querySelector('.header-right').appendChild(b);
+  function set(open) {
+    header.classList.toggle('nav-open', open); b.setAttribute('aria-expanded', open);
+    b.querySelector('i').className = open ? 'fas fa-xmark' : 'fas fa-bars';
+    b.querySelector('span').textContent = open ? 'Close' : 'Menu';
+  }
+  b.addEventListener('click', function () { if (header.classList.contains('menu-open')) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); set(false); } else set(!header.classList.contains('nav-open')); });
+  nav.querySelectorAll(':scope > a, .wwd-panel a[href]').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  var lead = document.querySelector('#services .x-lead');
+  if (lead && matchMedia('(hover: none), (max-width: 767px)').matches) lead.textContent = 'Tap a service to see its scope and deliverables.';
+})();
+</script>
 </body>
 </html>
