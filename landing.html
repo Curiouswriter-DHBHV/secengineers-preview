@@ -1924,6 +1924,12 @@ html { scroll-behavior: smooth; }
   .hp-logos .hp-track li { padding: 0 20px; }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 767px) { .hp-logos .hp-track img { width: 130px; } }
+/* closing video band */
+.end-film { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 520px; background: #16181D; }
+.end-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.end-film::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.58); }
+.end-film h2 { position: relative; z-index: 1; margin: 0; padding: 64px 24px; max-width: 22ch; box-sizing: content-box; text-align: center; color: #fff; font: 400 clamp(30px, 3.6vw, 52px)/1.28 "Libre Caslon Text", Georgia, serif; text-wrap: balance; text-shadow: 0 2px 18px rgba(0,0,0,0.45); }
+@media (max-width: 767px) { .end-film { min-height: 380px; } .end-film h2 { padding: 48px 0; margin: 0 24px; } }
 </style>
 
 <script type="application/ld+json">
@@ -2456,6 +2462,10 @@ html { scroll-behavior: smooth; }
   });
 })();
 </script>
+<section class="end-film" aria-labelledby="end-film-h">
+  <video muted loop playsinline preload="none" aria-hidden="true" data-src="videos/hero-1.mp4" data-src-small="videos/hero-1-720.mp4"></video>
+  <h2 id="end-film-h">Your end-to-end designing and detailing partner for your infrastructure needs</h2>
+</section>
 <!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
@@ -2628,6 +2638,20 @@ updateHeader();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   var lead = document.querySelector('#services .x-lead');
   if (lead && matchMedia('(hover: none), (max-width: 767px)').matches) lead.textContent = 'Tap a service to see its scope and deliverables.';
+})();
+</script>
+<script>
+// closing video: loads and plays only when it is on screen
+(function () {
+  var v = document.querySelector('.end-film video');
+  if (!v) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = matchMedia('(max-width: 767px), (max-height: 500px) and (pointer: coarse)').matches;
+  function load() { if (!v.getAttribute('src')) { v.muted = true; v.preload = 'auto'; v.src = (small ? v.dataset.srcSmall : v.dataset.src) + (still ? '#t=1' : ''); v.load(); } }
+  if (!window.IntersectionObserver) { load(); return; }
+  new IntersectionObserver(function (list) {
+    if (list[0].isIntersecting) { load(); if (!still) { var p = v.play(); if (p) p.catch(function () {}); } } else v.pause();
+  }, { rootMargin: '200px 0px' }).observe(v.parentNode);
 })();
 </script>
 </body>
