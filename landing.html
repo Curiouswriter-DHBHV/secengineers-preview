@@ -1988,6 +1988,28 @@ body section#services, body section#process, body section#projects, body section
 .film-foot > .film-line { margin: 0 auto; padding: 120px 24px 56px; max-width: 24ch; box-sizing: content-box; text-align: center; color: #fff; font: 400 clamp(30px, 3.6vw, 52px)/1.28 "Libre Caslon Display", "Libre Caslon Text", Georgia, serif; text-wrap: balance; }
 body .film-foot > footer { background: transparent !important; border-top: 0; }
 @media (max-width: 767px) { .film-foot > .film-line { margin: 0 24px; padding: 72px 0 24px; } }
+/* one typeface: Libre Caslon Display everywhere (icons keep Font Awesome) */
+html body, html body *:not(i):not(.hero-word):not([class*="fa-"]) { font-family: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif !important; }
+html body .nav-pill > a, html body .nav-item-wrap > a { font-size: 15px !important; }
+html body .hero p.hero-text { font-size: 19px; line-height: 1.6; }
+html body .hero a.hero-cta, html body .story.x a.hp-btn, html body a.hp-btn, html body .story.x .x-svc-list a.x-more { font-size: 14px !important; font-weight: 400 !important; }
+html body .section-label { font-size: 15px; }
+html body .stat-card p { font-size: 16px; }
+html body .site-footer h4 { font-size: 15px !important; font-weight: 400; letter-spacing: 0.14em; color: #fff; margin: 0 0 16px; }
+html body .site-footer .footer-brand p { font-size: 18px; line-height: 1.65; font-weight: 400; color: #ECEDEF; max-width: 36ch; -webkit-text-stroke: 0.2px currentColor; }
+html body .site-footer .footer-col a { display: block; width: fit-content; margin: 0; padding: 6px 0; font-size: 18px; line-height: 1.4; color: #E2E3E6; -webkit-text-stroke: 0.2px currentColor; }
+html body .site-footer .footer-col a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+html body .site-footer .footer-bottom, html body .site-footer .footer-bottom span, html body .site-footer .footer-bottom a { font-size: 15px; color: #CFD1D5; }
+html body .site-footer .footer-bottom { border-top: 1px solid rgba(255,255,255,0.24); }
+@media (max-width: 767px) {
+  html body .site-footer .footer-col a { min-height: 44px; box-sizing: border-box; padding: 10px 0; }
+  html body .site-footer .footer-col { margin-bottom: 8px; }
+  html body .site-footer .footer-bottom span { display: block; margin-bottom: 8px; }
+  html body .site-footer .footer-bottom a { margin-right: 16px; }
+}
+@media (min-width: 1025px) and (max-width: 1180px) { html body .nav-pill > a, html body .nav-item-wrap > a { padding-left: 10px; padding-right: 10px; font-size: 14px !important; } }
+html body .story.x .x-svc-list a.x-more { font-family: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif !important; }
+@media (min-width: 1025px) and (max-width: 1300px) { html body .hero p.hero-text { max-width: calc(100vw - 580px); font-size: 17px; } }
 </style>
 
 <script type="application/ld+json">

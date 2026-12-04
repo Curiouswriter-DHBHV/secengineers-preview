@@ -91,8 +91,8 @@ Rules:
 
 ### Typography (approved 2026-12-03)
 - **Headings and serif text:** Libre Caslon Display, regular 400 (approved 2026-12-04). The one highlighted hero word uses Libre Caslon Text italic, because Display has no italic.
-- **Body and UI:** Inter (300, 400, 500, 600). Loaded from Google Fonts.
-- **Menus, labels and buttons:** Inter, uppercase with wide letter spacing, small sizes.
+- **Body and UI:** Libre Caslon Display too (approved 2026-12-04: one typeface across the landing page). Icons stay Font Awesome.
+- **Menus, labels and buttons:** Libre Caslon Display, uppercase with wide letter spacing, small sizes.
 - Fallbacks: `"Libre Caslon Display", "Libre Caslon Text", Georgia, serif` and `Inter, system-ui, sans-serif`.
 - **Shape:** square corners, 1px hairlines. Exception (2026-12-04): the main bar over the hero, and the phone Menu button, use squircle corners.
 
