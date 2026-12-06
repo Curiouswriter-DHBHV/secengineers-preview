@@ -730,7 +730,7 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
   --sv-on-ink: #FFFFFF;
   --sv-on-ink-2: #C9CBD0;
   --sv-on-ink-rule: rgba(255, 255, 255, 0.22);
-  --sv-shade: rgba(0, 0, 0, 0.62);
+  --sv-shade: rgba(0, 0, 0, 0.42);
   --sv-display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
   --sv-text: "Libre Caslon Text", Georgia, serif;
   --sv-gut: 32px;
@@ -790,7 +790,7 @@ html body { background: var(--sv-paper); color: var(--sv-ink); }
 /* hero: the homepage film still, full bleed, under the glass bar */
 .sv-hero { position: relative; isolation: isolate; min-height: min(100svh, 980px); display: flex; align-items: flex-end; color: var(--sv-on-ink); background: var(--sv-ink); overflow: hidden; }
 .sv-hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100% !important; object-fit: cover; object-position: 50% 40%; }
-.sv-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,0.82), rgba(0,0,0,0.38) 60%, rgba(0,0,0,0.5)); }
+.sv-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,0.66), rgba(0,0,0,0.2) 55%, rgba(0,0,0,0.36)); }
 .sv-hero-in { padding: calc(var(--sv-hdr) + 64px) 0 48px; }
 .sv-crumb ol { list-style: none; display: flex; flex-wrap: wrap; margin: 0 0 24px; padding: 0; font-size: 15px; color: var(--sv-on-ink-2); }
 .sv-crumb li + li::before { content: "/"; margin: 0 12px; opacity: 0.5; }
