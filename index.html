@@ -1251,6 +1251,12 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 .mid .nx .btn-line { color: var(--ink); border-color: var(--ink); background: transparent; }
 @media (hover: hover) and (pointer: fine) { .mid .nx .btn-solid:hover, .mid .nx .btn-line:hover { color: #fff; } }
 
+/* phone: step numbers sit above their headings, no process image */
+@media (max-width: 767px) {
+  html body .nx li, html body .nx li + li { display: block; padding: 24px 0; }
+  html body .nx li h3 span { position: static; display: block; margin: 0 0 8px; font-size: 40px; line-height: 1; transform: none; }
+  html body .bl-fig { display: none; }
+}
 </style>
 
 <main class="mid">
