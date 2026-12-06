@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Global Presence | SEC Global Engineering LLC</title>
+<meta name="description" content="Where SEC Global Engineering LLC has prepared steel, rebar, facade and BIM drawings: an interactive 3D globe and a register of selected projects in Australia, New Zealand, Hong Kong and the Gulf.">
+<link rel="canonical" href="https://www.secengineers.com/global-presence.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Global Presence | SEC Global Engineering LLC"><meta property="og:description" content="Where SEC Global Engineering LLC has prepared steel, rebar, facade and BIM drawings: an interactive 3D globe and a register of selected projects in Australia, New Zealand, Hong Kong and the Gulf."><meta property="og:url" content="https://www.secengineers.com/global-presence.html">
 
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -756,6 +759,7 @@ html body .hero p.hero-text { max-width: calc(100vw - 580px); font-size: 17px; }
   "areaServed": "Worldwide"
 }
 </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.secengineers.com/"},{"@type":"ListItem","position":2,"name":"Global Presence","item":"https://www.secengineers.com/global-presence.html"}]}</script>
 </head>
 
 <body>
@@ -1015,11 +1019,6 @@ html body .hero p.hero-text { max-width: calc(100vw - 580px); font-size: 17px; }
 .fq .qs li { border-top: 1px solid var(--ink); padding-top: 16px; }
 .fq .qs h3 { font-size: 21px; line-height: 1.25; margin-bottom: 8px; }
 .fq .qs p { font-size: 16px; line-height: 1.6; color: #3B3F46; }
-.cl { margin-top: 36px; }
-.cl h3 { font-size: 20px; margin-bottom: 16px; }
-.cl ul { display: grid; grid-template-columns: repeat(9, 1fr); gap: 12px 28px; align-items: center; }
-.cl img { width: 100%; max-width: 112px; height: auto; display: block; filter: grayscale(1); opacity: 0.7; transition: filter 150ms var(--ease), opacity 150ms var(--ease); }
-@media (hover: hover) and (pointer: fine) { .cl img:hover { filter: none; opacity: 1; } }
 
 /* ---------- one entrance per container (projects wall, services register), desktop only, once ---------- */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
@@ -1103,7 +1102,6 @@ html body .hero p.hero-text { max-width: calc(100vw - 580px); font-size: 17px; }
 .fq .hd { grid-column: 1; grid-row: 1; flex-direction: column; align-items: flex-start; margin: 0; gap: 0; }
 .fq .hd h2 { max-width: 12ch; }
 .fq .qs { display: contents; }
-.fq .cl { grid-column: 1 / -1; margin-top: 8px; }
 .hero .hero-text { font-family: "Libre Caslon Text", Georgia, serif; font-size: 19px; line-height: 1.6; }
 .hero .hero-cta { position: relative; isolation: isolate; overflow: hidden; border-radius: 0; background: #fff; color: #16181D; font: 400 17px/1 "Libre Caslon Display", Georgia, serif; min-height: 52px; padding: 0 30px; transform: none; }
 .hero .hero-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #16181D; transform: translateY(101%); transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -1157,13 +1155,6 @@ html body .site-footer .footer-bottom, html body .site-footer .footer-bottom spa
   .mid .live ol { top: 224px; }
 }
 /* ---------- kinetic band, spotlight edges, drifting photographs, a slow breath on the lead sheet ---------- */
-.mq { overflow: hidden; background: var(--ink); color: #fff; padding: 12px 0 14px; }
-.mq-t { display: flex; width: max-content; will-change: transform; }
-.mq-t span { flex: none; padding: 0 36px; font: 400 clamp(48px, 7.2vw, 120px)/0.86 var(--serif); letter-spacing: -0.02em; white-space: nowrap; }
-.mq-t.l { animation: mq-l 30s linear infinite; } .mq-t.r { animation: mq-r 38s linear infinite; }
-.mq-t.r span { color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.85); } .mq-t.r span::after { -webkit-text-stroke: 0; }
-@keyframes mq-l { to { transform: translateX(-50%); } } @keyframes mq-r { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-.mq-t span::after { content: "/"; margin-left: 72px; font-family: var(--text); font-style: normal; color: rgba(255,255,255,0.45); }
 .wl li { transform: translateZ(0); }
 .wl img[data-px] { scale: 1.1; }
 @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
@@ -1173,13 +1164,6 @@ html body .site-footer .footer-bottom, html body .site-footer .footer-bottom spa
 @media (prefers-reduced-motion: reduce) { .wl img[data-px] { scale: 1; } }
 
 /* ---------- clientele: one line of logos in full colour, sliding sideways ---------- */
-.fq .cl { margin-top: 40px; }
-.cl-v { overflow: hidden; width: 100%; }
-.cl .cl-t { display: flex; align-items: center; width: max-content; gap: 0; animation: mq-l 70s linear infinite; }
-.cl .cl-t li { flex: none; padding-right: 64px; }
-.cl .cl-t img { width: auto; height: 56px; max-width: 150px; object-fit: contain; filter: none; opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .cl-v:hover .cl-t { animation-play-state: paused; } }
-@keyframes mq-l { to { transform: translateX(-50%); } }
 
 @media (max-width: 1099px) { .mid { --gut: 48px; } .cl ul { grid-template-columns: repeat(6, 1fr); } }
 @media (max-width: 999px) {
@@ -1283,7 +1267,8 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
   .gp-row { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
   .gp-fc > div { grid-template-columns: 8rem minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .gp-hero h1, .gp-lede, .gp-reg-line { animation: none; } .gp-ph img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gp-hero h1, .gp-lede, .gp-reg-line { animation: none; } .gp-ph img { transition: none; } }.gp .lnk { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; border-bottom: 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 100% 1px no-repeat; }
+.gp-fb { margin: 0; padding: 56px 32px; border: 1px solid #DEDEDA; background: #F4F4F2; font: 400 19px/1.5 "Libre Caslon Display", Georgia, serif; color: #16181D; }
 </style>
 <main class="mid gp">
 <section class="gp-map" id="map" aria-labelledby="gp-mh"><div class="wrap">
@@ -1303,6 +1288,8 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 {"city":"Auckland","country":"New Zealand","region":"Oceania","lat":-36.86,"lon":174.72,"group":"Drafting","service":"Shop drawings","year":"xyz","name":"Auckland Zoo","img":"images/home/projects/auckland-zoo.jpg","facts":[["Client","xyz"],["Sector","xyz"],["Software","xyz"],["Model","xyz"],["Deliverables","xyz",true]],"desc":"Shop drawings for Auckland Zoo, Auckland."}]
   </script>
   </sec-project-globe>
+<p class="gp-fb" hidden>The interactive globe could not load. Every project is listed in the register below.</p><noscript><p class="gp-fb">The interactive globe needs JavaScript. Every project is listed in the register below.</p></noscript>
+<script>setTimeout(function () { if (!customElements.get("sec-project-globe")) { var g = document.querySelector("sec-project-globe"); g.hidden = true; document.querySelector(".gp-fb").hidden = false; } }, 8000);</script>
 </div></section>
 <section class="gp-list" id="register" aria-labelledby="gp-lh"><div class="wrap">
   <div class="hd"><h2 id="gp-lh">Selected projects</h2></div>
