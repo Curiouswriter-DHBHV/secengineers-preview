@@ -1257,6 +1257,11 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
   html body .nx li h3 span { position: static; display: block; margin: 0 0 8px; font-size: 40px; line-height: 1; transform: none; }
   html body .bl-fig { display: none; }
 }
+/* What we do panel: Drafting & Modelling sits beside the third column */
+@media (min-width: 1280px) {
+  html body .header-right .wwd-panel:has(.wwd-cols) { width: min(100vw, calc(1020px + 40px + var(--edge))); }
+  html body .wwd-panel .wwd-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 </style>
 
 <main class="mid">
