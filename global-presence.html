@@ -1241,7 +1241,7 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 .gp .gp-map { background: #fff; padding: 88px 0 72px; }
 .gp .gp-list { background: #F3F1EC; padding: 88px 0 104px; }
 .gp .hd h2 { font-size: clamp(34px, 4vw, 58px); line-height: 1.04; letter-spacing: -0.02em; max-width: none; }
-.gp .lnk { font-family: "Libre Caslon Display", Georgia, serif; font-size: 17px; border-bottom: 1px solid currentColor; padding-bottom: 3px; white-space: nowrap; }
+.gp .lnk { font-family: "Libre Caslon Display", Georgia, serif; }
 .gp sec-project-globe { border: 1px solid #DEDEDA; }
 .gp-rows { display: block; }
 .gp-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: 40px; padding: 40px 0; border-top: 1px solid #DEDAD2; align-items: start; }
@@ -1267,7 +1267,7 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
   .gp-row { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
   .gp-fc > div { grid-template-columns: 8rem minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .gp-hero h1, .gp-lede, .gp-reg-line { animation: none; } .gp-ph img { transition: none; } }.gp .lnk { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; border-bottom: 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 100% 1px no-repeat; }
+@media (prefers-reduced-motion: reduce) { .gp-hero h1, .gp-lede, .gp-reg-line { animation: none; } .gp-ph img { transition: none; } }.gp .lnk::before { content: ""; position: absolute; inset: -14px -6px -8px; }
 .gp-fb { margin: 0; padding: 56px 32px; border: 1px solid #DEDEDA; background: #F4F4F2; font: 400 19px/1.5 "Libre Caslon Display", Georgia, serif; color: #16181D; }
 </style>
 <main class="mid gp">
