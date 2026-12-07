@@ -765,9 +765,14 @@ html body .hero p.hero-text { max-width: calc(100vw - 580px); font-size: 17px; }
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Steel detailing", "url": "https://www.secengineers.com/steel-detailing-services.html" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rebar detailing", "url": "https://www.secengineers.com/rebar-detailing.html" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Precast panel detailing", "url": "https://www.secengineers.com/precast-panel-detailing.html" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "BIM coordination", "url": "https://www.secengineers.com/bim-mep.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Steel fabrication drawings", "url": "https://www.secengineers.com/steel-fabrication-drawings.html" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CAD drafting", "url": "https://www.secengineers.com/cad-drafting-services.html" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Shop drawings", "url": "https://www.secengineers.com/shop-drawing-services.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Structural engineering", "url": "https://www.secengineers.com/structural-engineering.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Architectural interior detailing", "url": "https://www.secengineers.com/architectural-interior-detailing.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "BIM and MEP coordination", "url": "https://www.secengineers.com/bim-mep.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Scan to BIM", "url": "https://www.secengineers.com/scan-to-bim.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mass timber", "url": "https://www.secengineers.com/mass-timber-building-services.html" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sheet metal detailing", "url": "https://www.secengineers.com/sheet-metal-detailing-services.html" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Curtain wall detailing", "url": "https://www.secengineers.com/curtain-wall-detailing-services.html" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Facade detailing", "url": "https://www.secengineers.com/facade-detailing-services.html" } }
@@ -1250,7 +1255,7 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 .ab-view { position: relative; overflow: hidden; }
 .ab-view img { display: block; width: 100%; height: auto; }
 @media (max-width: 999px) { .mid .ab-g { grid-template-columns: 1fr; gap: 40px; } .mid .ab { padding: 56px 0 64px; } }
-/* entrance: the drawing is plotted left to right, then the building goes up from the ground; dimension lines frame it. Replays after the section leaves the screen */
+/* entrance: the drawing is plotted left to right, then the building goes up from the ground. Replays after the section leaves the screen */
 .ab-view { touch-action: pan-y; }
 .ab-view .ab-lines { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0); transition: clip-path 900ms var(--io), transform 2600ms var(--ease); }
 .ab-view .ab-photo { position: relative; clip-path: inset(0); transition: clip-path 1500ms var(--io) 900ms, transform 2600ms var(--ease); }
@@ -1265,37 +1270,18 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 /* pointer or finger over the picture: photo on one side of the line, drawing on the other */
 .ab.ab-peek .ab-photo { transition: none; }
 .ab.ab-peek .ab-scan { opacity: 1; transition: none; }
-.ab-dim { position: absolute; pointer-events: none; }
-.ab-dim::before, .ab-dim::after { content: ""; position: absolute; }
-.ab-dim.x { left: 0; right: 0; bottom: -22px; height: 11px; }
-.ab-dim.x::before { left: 0; right: 0; top: 5px; height: 1px; background: var(--ink); opacity: 0.45; transform-origin: 0 50%; transition: transform 1100ms var(--io) 200ms; }
-.ab-dim.x::after { inset: 0; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); transition: opacity 300ms ease 1200ms; }
-.ab-dim.y { top: 0; bottom: 0; left: -22px; width: 11px; }
-.ab-dim.y::before { top: 0; bottom: 0; left: 5px; width: 1px; background: var(--ink); opacity: 0.45; transform-origin: 50% 100%; transition: transform 1500ms var(--io) 900ms; }
-.ab-dim.y::after { inset: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transition: opacity 300ms ease 2200ms; }
-@media (max-width: 999px) { .ab-dim.y { left: -16px; } }
-.ab.ab-draw .ab-dim.x::before { transform: scaleX(0); transition: none; }
-.ab.ab-draw .ab-dim.y::before { transform: scaleY(0); transition: none; }
-.ab.ab-draw .ab-dim::after { opacity: 0; transition: none; }
 .abw { display: inline-block; transition: transform 700ms var(--ease) calc(150ms + var(--i) * 22ms), opacity 500ms ease calc(150ms + var(--i) * 22ms); }
 .ab.ab-text .abw { transform: translateY(0.7em); opacity: 0; transition: none; }
 .ab .hd .lnk { translate: 0 0; transition: translate 700ms var(--ease) 500ms, opacity 500ms ease 500ms; }
 .ab.ab-text .hd .lnk { translate: -24px 0; opacity: 0; transition: none; }
-@media (prefers-reduced-motion: reduce) { .ab-view img, .ab-scan, .ab-dim::before, .ab-dim::after, .abw { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ab-view img, .ab-scan, .abw { transition: none; } }
 /* underline drawn under the company name */
 .ab h2 em { background: linear-gradient(var(--warm), var(--warm)) 0 94% / 100% 2px no-repeat; transition: background-size 1000ms var(--io) 900ms; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .ab.ab-text h2 em { background-size: 0 2px; transition: none; }
 @media (prefers-reduced-motion: reduce) { .ab h2 em { transition: none; } }
 /* intro and service list on one row, the building full width under them */
-.mid .ab-g { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; margin-bottom: 56px; }
-.mid .ab-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
-.ab-list a { display: block; position: relative; padding: 18px 0 16px; border-bottom: 1px solid var(--hair); font: 400 21px/1.3 var(--serif); color: var(--ink); text-decoration: none; }
-.ab-list a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--warm); transform: scaleX(0); transform-origin: 0 50%; transition: transform 260ms var(--ease); }
-.ab-list a:focus-visible, .ab-co a:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
-.ab-list a:focus-visible::after { transform: scaleX(1); }
-.ab-list li { transition: transform 700ms var(--ease) calc(400ms + var(--r) * 80ms), opacity 500ms ease calc(400ms + var(--r) * 80ms); }
-.ab-list li:nth-child(1) { --r: 0; } .ab-list li:nth-child(2) { --r: 1; } .ab-list li:nth-child(3) { --r: 2; } .ab-list li:nth-child(4) { --r: 3; } .ab-list li:nth-child(5) { --r: 4; } .ab-list li:nth-child(6) { --r: 5; }
-.ab.ab-text .ab-list li { transform: translateY(18px); opacity: 0; transition: none; }
+.mid .ab-g { grid-template-columns: minmax(0, 920px); margin-bottom: 56px; }
+.ab-co a:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
 /* callouts: a leader is drawn from the part of the building to its label */
 .ab-leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .ab-leads path { fill: none; stroke: var(--warm); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 600ms var(--io) calc(2300ms + var(--c) * 140ms); }
@@ -1305,19 +1291,47 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 .ab.ab-draw .ab-leads circle { opacity: 0; transition: none; }
 .ab.ab-draw .ab-co a { opacity: 0; transform: translateY(10px); transition: none; }
 @media (hover: hover) and (pointer: fine) {
-  .ab-list a:hover::after { transform: scaleX(1); }
   .ab .ab-co a:hover { background: var(--ink); color: #fff; transition-delay: 0s; }
-  .ab:has(.ab-list [data-k="steel"]:hover) .ab-co .co-steel, .ab:has(.ab-list [data-k="rebar"]:hover) .ab-co .co-rebar { background: var(--ink); color: #fff; transition-delay: 0s; }
 }
 @media (max-width: 999px) { .mid .ab-g { grid-template-columns: minmax(0, 1fr); margin-bottom: 40px; } .ab-co a { font-size: 14px; padding: 6px 9px; } }
 @media (max-width: 760px) {
-  .ab-leads, .ab-dim.x { display: none; }
-  .ab-dim.y { display: none; }
+  .ab-leads { display: none; }
   .ab-co { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
   .ab-co a { position: static; translate: none; font-size: 16px; padding: 11px 14px; }
 }
-@media (max-width: 480px) { .mid .ab-list { grid-template-columns: minmax(0, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .ab-list li, .ab-list a::after, .ab-leads path, .ab-leads circle, .ab-co a { transition: none; } }</style>
+@media (prefers-reduced-motion: reduce) { .ab-leads path, .ab-leads circle, .ab-co a { transition: none; } }
+/* engineering services: three groups from the main menu. The graphite ground is the separator between the welcome block and the projects */
+.mid .sg { min-height: 0; padding: 96px 0 104px; background: var(--ink); color: #fff; }
+.mid .sg h2, .mid .sg .hd .lnk { color: #fff; }
+.sg-tabs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid rgba(255,255,255,0.18); margin-top: 8px; }
+.sg-tabs[hidden] { display: none; }
+.sg-tabs button { background: none; border: 0; padding: 20px 8px 22px; font: 400 clamp(19px, 2vw, 28px)/1.2 var(--serif); color: rgba(255,255,255,0.66); cursor: pointer; transition: color 150ms ease; }
+.sg-tabs button[aria-selected="true"] { color: #fff; }
+.sg-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.sg-bar { position: absolute; left: 0; bottom: -2px; width: 33.3333%; height: 3px; background: var(--warm); transition: transform 260ms var(--io); }
+.mid .sg-panel h3 { margin: 40px 0 0; font: 400 28px/1.2 var(--serif); }
+.mid .sg.sg-on .sg-panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+.mid .sg-panel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; }
+.sg-panel li { position: relative; padding: 36px 0 32px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+.mid .sg-panel h4 { margin: 0 0 12px; font: 400 clamp(25px, 2.4vw, 34px)/1.18 var(--serif); }
+.sg-panel h4 a { color: #fff; text-decoration: none; background: linear-gradient(var(--warm), var(--warm)) 0 100% / 0 2px no-repeat; transition: background-size 260ms var(--ease); }
+.sg-panel h4 a::after { content: ""; position: absolute; inset: 0; }
+.sg-panel h4 a:focus-visible { outline: none; }
+.sg-panel h4 a:focus-visible::after { outline: 2px solid #fff; outline-offset: -2px; }
+.mid .sg-panel p { margin: 0 0 18px; max-width: 52ch; font: 400 18px/1.6 var(--text); color: rgba(255,255,255,0.76); }
+.sg-panel li > span { display: inline-block; padding-bottom: 3px; border-bottom: 1px solid rgba(255,255,255,0.5); font: 400 17px/1.3 var(--serif); }
+.sg.sg-move .sg-panel li { animation: sg-in 420ms var(--ease) calc(var(--k) * 60ms) backwards; }
+@keyframes sg-in { from { opacity: 0; transform: translateY(16px); } }
+@media (hover: hover) and (pointer: fine) {
+  .sg-tabs button:hover { color: #fff; }
+  .sg-panel li:hover h4 a { background-size: 100% 2px; }
+}
+@media (max-width: 760px) {
+  .mid .sg { padding: 56px 0 64px; }
+  .mid .sg-panel ul { grid-template-columns: minmax(0, 1fr); }
+  .sg-panel li { padding: 28px 0 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .sg-bar, .sg-panel h4 a { transition: none; } .sg.sg-move .sg-panel li { animation: none; } }</style>
 
 <main class="mid">
 <section class="ab" id="welcome" aria-labelledby="ab-h">
@@ -1329,18 +1343,9 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
     <div class="ab-tx">
       <p class="ab-lead">We provide steel, rebar and precast detailing, BIM coordination, CAD drafting and shop drawings for architects, engineers, contractors and fabricators. Our team prepares each package to your standards and supports you from the first review through to site.</p>
     </div>
-    <ul class="ab-list">
-      <li><a href="steel-detailing-services.html" data-k="steel">Steel detailing</a></li>
-      <li><a href="rebar-detailing.html" data-k="rebar">Rebar detailing</a></li>
-      <li><a href="precast-panel-detailing.html">Precast panel detailing</a></li>
-      <li><a href="bim-mep.html">BIM coordination</a></li>
-      <li><a href="cad-drafting-services.html">CAD drafting</a></li>
-      <li><a href="shop-drawing-services.html">Shop drawings</a></li>
-    </ul>
   </div>
   <div class="wrap">
     <figure class="ab-fig">
-      <span class="ab-dim x" aria-hidden="true"></span><span class="ab-dim y" aria-hidden="true"></span>
       <div class="ab-view">
         <img class="ab-lines" src="images/welcome-building-lines.jpg" alt="" width="1600" height="743">
         <img class="ab-photo" src="images/slider-img-4.jpg" alt="Long brick and glass building seen from the street" width="1920" height="892">
@@ -1409,6 +1414,67 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
   view.addEventListener('pointermove', peek);
   view.addEventListener('pointerdown', peek);
   ['pointerleave', 'pointerup', 'pointercancel'].forEach(function (n) { view.addEventListener(n, function (e) { if (n !== 'pointerup' || e.pointerType !== 'mouse') back(); }); });
+})();
+</script>
+<section class="sg" id="service-groups" aria-labelledby="sg-h"><div class="wrap">
+  <div class="hd"><h2 id="sg-h">Engineering <em>services</em></h2><a class="lnk" href="contact-us.html">Discuss your scope</a></div>
+  <div class="sg-tabs" role="tablist" aria-label="Service groups" hidden>
+    <button type="button" role="tab" id="sg-t-det" aria-controls="sg-p-det" aria-selected="true">Detailing</button>
+    <button type="button" role="tab" id="sg-t-cad" aria-controls="sg-p-cad" aria-selected="false" tabindex="-1">CAD services</button>
+    <button type="button" role="tab" id="sg-t-bim" aria-controls="sg-p-bim" aria-selected="false" tabindex="-1">BIM</button>
+    <span class="sg-bar" aria-hidden="true"></span>
+  </div>
+  <div class="sg-panel" id="sg-p-det">
+    <h3>Detailing</h3>
+    <ul>
+      <li style="--k:0"><h4><a href="steel-detailing-services.html">Steel detailing</a></h4><p>Models and shop drawings for steel frames and connections, with piece marks the workshop and erector can follow.</p><span aria-hidden="true">Read more</span></li>
+      <li style="--k:1"><h4><a href="rebar-detailing.html">Rebar detailing</a></h4><p>Placing drawings and bar schedules for foundations, slabs, walls and columns, checked against the structural drawings.</p><span aria-hidden="true">Read more</span></li>
+      <li style="--k:2"><h4><a href="precast-panel-detailing.html">Precast panel detailing</a></h4><p>Panel drawings with dimensions, reinforcement, lifting points and fixings for the casting yard.</p><span aria-hidden="true">Read more</span></li>
+      <li style="--k:3"><h4><a href="steel-fabrication-drawings.html">Steel fabrication drawings</a></h4><p>Part, assembly and erection drawings, plus NC files for your cutting and drilling machines.</p><span aria-hidden="true">Read more</span></li>
+    </ul>
+  </div>
+  <div class="sg-panel" id="sg-p-cad">
+    <h3>CAD services</h3>
+    <ul>
+      <li style="--k:0"><h4><a href="cad-drafting-services.html">CAD drafting</a></h4><p>Drawing sets prepared from your sketches, markups or PDFs, to your layers, title blocks and standards.</p><span aria-hidden="true">Read more</span></li>
+      <li style="--k:1"><h4><a href="shop-drawing-services.html">Shop drawings</a></h4><p>Architectural, structural and MEP shop drawings, coordinated before they go out for approval.</p><span aria-hidden="true">Read more</span></li>
+      <li style="--k:2"><h4><a href="structural-engineering.html">Structural engineering</a></h4><p>Analysis, design support and connection coordination, working alongside your engineer.</p><span aria-hidden="true">Read more</span></li>
+      <li style="--k:3"><h4><a href="architectural-interior-detailing.html">Architectural interior detailing</a></h4><p>Joinery, millwork and room drawings, with 3D renders when you want to see the finish first.</p><span aria-hidden="true">Read more</span></li>
+    </ul>
+  </div>
+  <div class="sg-panel" id="sg-p-bim">
+    <h3>BIM</h3>
+    <ul>
+      <li style="--k:0"><h4><a href="bim-mep.html">BIM and MEP coordination</a></h4><p>One coordinated model of structure and services, clash checked before issue.</p><span aria-hidden="true">Read more</span></li>
+      <li style="--k:1"><h4><a href="scan-to-bim.html">Scan to BIM</a></h4><p>Revit models built from point cloud data, at LOD 200 to 500.</p><span aria-hidden="true">Read more</span></li>
+      <li style="--k:2"><h4><a href="mass-timber-building-services.html">Mass timber</a></h4><p>Drafting and modelling for CLT, glulam and LVL buildings.</p><span aria-hidden="true">Read more</span></li>
+    </ul>
+  </div>
+</div></section>
+<script>
+(function () {
+  var s = document.getElementById('service-groups');
+  if (!s) return;
+  var list = s.querySelector('[role="tablist"]'), tabs = [].slice.call(list.querySelectorAll('[role="tab"]')), bar = list.querySelector('.sg-bar');
+  var panels = tabs.map(function (b) { var p = document.getElementById(b.getAttribute('aria-controls')); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); return p; });
+  function show(n, move) {
+    s.classList.toggle('sg-move', move);
+    tabs.forEach(function (b, i) { var on = i === n; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; panels[i].hidden = !on; });
+    bar.style.transform = 'translateX(' + n * 100 + '%)';
+  }
+  s.classList.add('sg-on'); list.hidden = false; show(0, false);
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function (e) { if (b.getAttribute('aria-selected') !== 'true') show(i, e.detail > 0); });
+    b.addEventListener('keydown', function (e) {
+      var to = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (to === null) return;
+      e.preventDefault(); to = (to + tabs.length) % tabs.length; show(to, false); tabs[to].focus();
+    });
+  });
+  if ('IntersectionObserver' in window && s.getBoundingClientRect().top > innerHeight) {
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { s.classList.add('sg-move'); io.disconnect(); } }, { rootMargin: '0px 0px -20% 0px' });
+    io.observe(s);
+  }
 })();
 </script>
 <section class="pj" id="projects" aria-labelledby="pj-h">
