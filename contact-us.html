@@ -1008,53 +1008,17 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 
 
 /* ---- contact page ---- */
-.ct-hero { min-height: min(62svh, 620px); }
-.ct-hero .sv-hero-in { padding-bottom: 56px; }
-.ct-hero h1 { max-width: 20ch; font-size: clamp(38.5px, 5.33vw, 86px); }
-.ct-main { padding-block: var(--sv-gap); background: var(--sv-paper); }
-.ct-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
-.ct-side h2 { margin: 0 0 24px; font-size: clamp(30px, 3vw, 44px); line-height: 1.08; letter-spacing: -0.01em; }
-.ct-rows { margin: 0; padding: 0; border-top: 1px solid var(--sv-rule); }
-.ct-rows > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--sv-rule); }
-.ct-rows dt { font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sv-muted); padding-top: 4px; }
-.ct-rows dd { margin: 0; font-size: 19px; line-height: 1.5; }
-.ct-rows a { color: var(--sv-ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
-.ct-help { margin: 40px 0 0; }
-.ct-help h3 { margin: 0 0 12px; font-size: 24px; font-weight: 400; }
-.ct-help ul { margin: 0; padding-left: 20px; font-size: 18px; line-height: 1.6; color: var(--sv-muted); }
-.ct-help li + li { margin-top: 6px; }
-.ct-form { background: var(--sv-paper-2); border: 1px solid var(--sv-rule); padding: 48px; }
-.ct-form h2 { margin: 0 0 8px; font-size: clamp(30px, 3vw, 44px); line-height: 1.08; letter-spacing: -0.01em; }
-.ct-form > p { margin: 0 0 32px; font-size: 18px; color: var(--sv-muted); max-width: 46ch; }
-.ct-f { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.ct-f label { display: grid; gap: 8px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sv-muted); }
-.ct-f .full { grid-column: 1 / -1; }
-.ct-f input, .ct-f select, .ct-f textarea { width: 100%; font: inherit; font-family: var(--sv-text); font-size: 18px; letter-spacing: 0; text-transform: none; color: var(--sv-ink); background: var(--sv-paper); border: 1px solid #8A8E96; border-radius: 0; padding: 14px 16px; min-height: 52px; transition: border-color 160ms ease, box-shadow 160ms ease; }
-.ct-f textarea { min-height: 150px; resize: vertical; }
-.ct-f input:focus-visible, .ct-f select:focus-visible, .ct-f textarea:focus-visible { outline: none; border-color: var(--sv-focus); box-shadow: 0 0 0 1px var(--sv-focus); }
-.ct-f [aria-invalid="true"] { border-color: #8F1D1D; box-shadow: 0 0 0 1px #8F1D1D; }
-.ct-err { display: none; font-size: 15px; letter-spacing: 0; text-transform: none; color: #8F1D1D; }
-.ct-f [aria-invalid="true"] ~ .ct-err { display: block; }
-.ct-act { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 8px; }
-.ct-note { margin: 0; font-size: 15px; color: var(--sv-muted); max-width: 40ch; }
-.ct-sum { grid-column: 1 / -1; display: none; margin: 0; padding: 14px 16px; border: 1px solid #8F1D1D; color: #8F1D1D; font-size: 16px; background: var(--sv-paper); }
+.ct-hero { min-height: min(100svh, 980px); }
+.ct-hero h1 { max-width: 16ch; }
+.sv-facts a { color: inherit; text-decoration: none; }
+.ct-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sv-hd-h2 { margin: 0; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.06; letter-spacing: -0.01em; }
+.sv-cards li { min-height: 220px; }
+.ct-sum { display: none; margin: 0; padding: 12px 14px; border: 1px solid #8F1D1D; color: #8F1D1D; font-size: 15px; }
 .ct-sum.on { display: block; }
-.ct-in { animation: sv-rise 600ms var(--sv-ease) 200ms both; }
-@media (hover: hover) and (pointer: fine) {
-  .ct-rows a { transition: background-size 260ms var(--sv-ease); }
-  .ct-rows a:hover { background-size: 0 1px; background-position: 100% 100%; }
-  .ct-f input:hover, .ct-f select:hover, .ct-f textarea:hover { border-color: var(--sv-ink); }
-}
-@media (max-width: 960px) {
-  .ct-grid { grid-template-columns: 1fr; gap: 56px; }
-  .ct-form { padding: 32px 24px; }
-}
-@media (max-width: 560px) {
-  .ct-f { grid-template-columns: 1fr; }
-  .ct-rows > div { grid-template-columns: 1fr; gap: 4px; }
-}
-@media (prefers-reduced-motion: reduce) { .ct-in { animation-name: sv-fade; } .ct-f input, .ct-f select, .ct-f textarea { transition: none; } }
-.header-right .wwd-panel .wwd-title.wwd-plain { font-family: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif !important; font-weight: 400 !important; font-size: 24px !important; line-height: 1.2; letter-spacing: -0.005em; color: #fff !important; margin: 0 0 24px; text-transform: none; }
+.sv-form [aria-invalid="true"] { border-bottom-color: #8F1D1D; }
+@media (max-width: 1080px) { .ct-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .ct-steps { grid-template-columns: minmax(0, 1fr); } }.header-right .wwd-panel .wwd-title.wwd-plain { font-family: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif !important; font-weight: 400 !important; font-size: 24px !important; line-height: 1.2; letter-spacing: -0.005em; color: #fff !important; margin: 0 0 24px; text-transform: none; }
 /* What we do panel: larger type and wider columns */
 @media (min-width: 768px) {
   .header-right .wwd-panel { --edge: max(var(--gutter), calc((100vw - var(--container-width)) / 2 + var(--gutter))); width: min(100vw, calc(1020px + 40px + var(--edge))); }
@@ -1156,70 +1120,81 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
         <li><span aria-current="page">Contact us</span></li>
       </ol>
     </nav>
-    <h1 id="sv-h1">Tell us about your project</h1>
-    <p class="sv-lead">Send drawings, a specification and your dates. We reply with what we will deliver and anything still missing.</p>
-  </div>
-</section>
-
-<section class="ct-main" aria-labelledby="ct-side-h">
-  <div class="sv-wrap ct-grid">
-    <div class="ct-side">
-      <h2 id="ct-side-h">Reach us directly</h2>
-      <dl class="ct-rows">
-        <div><dt>Email</dt><dd><a href="mailto:info@secengineers.com">info@secengineers.com</a></dd></div>
-        <div><dt>Phone</dt><dd><a href="tel:+14158432344">+1 (415) 843 2344</a></dd></div>
-        <div><dt>Office</dt><dd>5900 Balcones Drive STE 100<br>Austin, TX 78731, USA</dd></div>
-      </dl>
+    <h1 id="sv-h1">Start your project with SEC Global Engineering</h1>
+    <p class="sv-lead">Architects, engineers, fabricators and contractors send us their drawings. A detailer reads each inquiry and replies with a scope.</p>
+    <div class="sv-acts">
+      <a class="sv-btn sv-btn-inv" href="#inquiry">Submit your project inquiry</a>
+      <a class="sv-lnk sv-lnk-inv" href="mailto:info@secengineers.com">info@secengineers.com</a>
     </div>
-
-    <form class="ct-form ct-in" id="ct-form" action="Send_Contact_Information_To_Us.php" method="post" enctype="multipart/form-data" novalidate>
-      <h2>Project inquiry</h2>
-      <p>Tell us what you are building and what you need detailed. A detailer reads every inquiry.</p>
-      <div class="ct-f">
-        <p class="ct-sum" id="ct-sum" role="alert" tabindex="-1"></p>
-        <label for="ct-name">Name
-          <input type="text" id="ct-name" name="Name1" autocomplete="name" required aria-describedby="ct-name-e">
-          <span class="ct-err" id="ct-name-e">Enter your name.</span>
-        </label>
-        <label for="ct-email">Email
-          <input type="email" id="ct-email" name="Company1" autocomplete="email" required aria-describedby="ct-email-e">
-          <span class="ct-err" id="ct-email-e">Enter an email address we can reply to.</span>
-        </label>
-        <label for="ct-phone">Phone (optional)
-          <input type="tel" id="ct-phone" name="PhoneNo" autocomplete="tel">
-        </label>
-        <label for="ct-nature">Nature of project
-          <select id="ct-nature" name="project_nature_bim" required aria-describedby="ct-nature-e">
-            <option value="">Select</option>
-            <option>Steel detailing</option>
-            <option>Rebar detailing</option>
-            <option>Precast panel detailing</option>
-            <option>Facade, curtain wall or cladding</option>
-            <option>BIM and MEP coordination</option>
-            <option>CAD drafting or shop drawings</option>
-            <option>Structural engineering</option>
-            <option>Other</option>
-          </select>
-          <span class="ct-err" id="ct-nature-e">Choose the nearest match.</span>
-        </label>
-        <label class="full" for="ct-details">Project details (optional)
-          <textarea id="ct-details" name="ProjectDescription"></textarea>
-        </label>
-        <label class="full" for="ct-file">Drawings (optional)
-          <input type="file" id="ct-file" name="attachment">
-        </label>
-        <div class="ct-act">
-          <button class="sv-btn" type="submit">Submit your project inquiry</button>
-          <p class="ct-note">We use your details only to reply to this inquiry.</p>
-        </div>
-      </div>
-    </form>
+    <dl class="sv-facts">
+      <div><dt>Email</dt><dd><a href="mailto:info@secengineers.com">info@secengineers.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+14158432344">+1 (415) 843 2344</a></dd></div>
+      <div><dt>Office</dt><dd>5900 Balcones Drive STE 100, Austin, TX 78731</dd></div>
+      <div><dt>Send</dt><dd>PDF, DWG, IFC or Revit files</dd></div>
+    </dl>
   </div>
 </section>
+
+<section class="sv-sec" aria-labelledby="ct-next-h">
+  <div class="sv-wrap">
+    <div class="sv-hd" style="margin-bottom:56px">
+      <h2 id="ct-next-h">How your inquiry is handled</h2>
+    </div>
+    <ol class="sv-steps ct-steps">
+      <li><h3>Input review</h3><p>A detailer reads your drawings, specification and the standards they cite.</p></li>
+      <li><h3>Scope reply</h3><p>You receive the deliverables, software, model detail and exclusions in writing, plus a list of anything missing.</p></li>
+      <li><h3>Start</h3><p>Once you agree the scope, we model and draft from your inputs.</p></li>
+      <li><h3>Check</h3><p>A second detailer checks the package against your drawings before it leaves us.</p></li>
+      <li><h3>Issue</h3><p>We send the files in the formats you named and log each revision.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sv-sec sv-faq" aria-labelledby="ct-faq-h">
+  <div class="sv-wrap sv-side">
+    <h2 id="ct-faq-h" class="sv-hd-h2">Questions before you write</h2>
+    <div class="sv-rows">
+      <details open><summary><h3>What should I include in my inquiry?</h3></summary><p>Include your drawings or model, the specification and the date you need the package. If something is missing, we list it in our reply.</p></details>
+      <details><summary><h3>Which services can I ask about?</h3></summary><p>Steel, rebar and precast detailing, facade, curtain wall and cladding, BIM and MEP coordination, scan to BIM, CAD drafting, shop drawings and structural engineering support. Choose the closest match in the form and add detail in the message.</p></details>
+      <details><summary><h3>Which file formats can you work from?</h3></summary><p>We work from PDF and DWG sets, Revit and IFC models, and Tekla files. Tell us the formats you want back and we will deliver in those.</p></details>
+      <details><summary><h3>How do I get a quote?</h3></summary><p>Quotes are set by scope and deliverables. Send the inquiry and we reply with a written scope and price.</p></details>
+      <details><summary><h3>Will you sign an NDA?</h3></summary><p>Mention it in your inquiry if you need one, and we will confirm how to proceed before you share files.</p></details>
+    </div>
+  </div></section>
 
 </main>
 
 <div class="film-foot sv-foot" id="contact">
+  <div class="sv-foot-close" id="inquiry">
+    <h2 class="sv-close-h">Send your project inquiry</h2>
+    <div class="sv-close-txt">
+      <p>Send drawings, a specification and your dates. We reply with what we will deliver and what we still need.</p>
+      <a class="sv-lnk sv-lnk-inv" href="tel:+14158432344">+1 (415) 843 2344</a>
+    </div>
+    <form class="sv-form" id="ct-form" action="Send_Contact_Information_To_Us.php" method="post" enctype="multipart/form-data" novalidate>
+      <h3>Project Inquiry</h3>
+      <p class="ct-sum" id="ct-sum" role="alert" tabindex="-1"></p>
+      <label>Name<input type="text" name="Name1" autocomplete="name" required></label>
+      <label>Email<input type="email" name="Company1" autocomplete="email" required></label>
+      <label>Phone (optional)<input type="tel" name="PhoneNo" autocomplete="tel"></label>
+      <label>Nature of Project
+        <select name="project_nature_bim" required>
+          <option value="">Select</option>
+          <option>Steel detailing</option>
+          <option>Rebar detailing</option>
+          <option>Precast panel detailing</option>
+          <option>Facade, curtain wall or cladding</option>
+          <option>BIM and MEP coordination</option>
+          <option>CAD drafting or shop drawings</option>
+          <option>Structural engineering</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Project Details (optional)<textarea name="ProjectDescription" rows="3"></textarea></label>
+      <label>Drawings (optional)<input type="file" name="attachment"></label>
+      <button class="sv-btn" type="submit">Submit Your Project Inquiry</button>
+    </form>
+  </div>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
