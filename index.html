@@ -757,7 +757,22 @@ html body .hero p.hero-text { max-width: calc(100vw - 580px); font-size: 17px; }
   },
   "telephone": "+1-415-843-2344",
   "email": "info@secengineers.com",
-  "areaServed": "Worldwide"
+  "areaServed": "Worldwide",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Engineering services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Steel detailing", "url": "https://www.secengineers.com/steel-detailing-services.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rebar detailing", "url": "https://www.secengineers.com/rebar-detailing.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Precast panel detailing", "url": "https://www.secengineers.com/precast-panel-detailing.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "BIM coordination", "url": "https://www.secengineers.com/bim-mep.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CAD drafting", "url": "https://www.secengineers.com/cad-drafting-services.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Shop drawings", "url": "https://www.secengineers.com/shop-drawing-services.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sheet metal detailing", "url": "https://www.secengineers.com/sheet-metal-detailing-services.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Curtain wall detailing", "url": "https://www.secengineers.com/curtain-wall-detailing-services.html" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Facade detailing", "url": "https://www.secengineers.com/facade-detailing-services.html" } }
+    ]
+  }
 }
 </script>
 <link rel="stylesheet" href="assets/sec-bar.css?v=4">
@@ -1235,18 +1250,87 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 .ab-view { position: relative; overflow: hidden; }
 .ab-view img { display: block; width: 100%; height: auto; }
 @media (max-width: 999px) { .mid .ab-g { grid-template-columns: 1fr; gap: 40px; } .mid .ab { padding: 56px 0 64px; } }
-/* one entrance, once: the building starts as its drawing; a datum line crosses the sheet and leaves it built */
-.ab-view .ab-lines { position: absolute; inset: 0; height: 100%; object-fit: cover; }
-.ab-view .ab-photo { position: relative; clip-path: inset(0); transition: clip-path 2000ms var(--io) 600ms; }
-.ab-scan { position: absolute; inset: 0; border-right: 3px solid var(--warm); opacity: 0; pointer-events: none; transition: transform 2000ms var(--io) 600ms, opacity 300ms ease 2600ms; }
-.ab-tx > p { transition: transform 900ms var(--ease) 250ms, opacity 600ms ease 250ms; }
-.ab.ab-text .ab-tx > p { transform: translateY(32px); opacity: 0; transition: none; }
-.ab.ab-draw .ab-photo { clip-path: inset(0 100% 0 0); transition: none; }
+/* entrance: the drawing is plotted left to right, then the building goes up from the ground; dimension lines frame it. Replays after the section leaves the screen */
+.ab-view { touch-action: pan-y; }
+.ab-view .ab-lines { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0); transition: clip-path 900ms var(--io), transform 2600ms var(--ease); }
+.ab-view .ab-photo { position: relative; clip-path: inset(0); transition: clip-path 1500ms var(--io) 900ms, transform 2600ms var(--ease); }
+.ab-scan, .ab-rise { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.ab-scan { border-right: 3px solid var(--warm); transition: transform 900ms var(--io), opacity 150ms ease 900ms; }
+.ab-rise { border-top: 3px solid var(--warm); }
+.ab.ab-go:not(.ab-draw) .ab-rise { animation: ab-rise 1500ms var(--io) 900ms both; }
+@keyframes ab-rise { 0% { transform: translateY(100%); opacity: 1; } 92% { opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
+.ab.ab-draw .ab-lines { clip-path: inset(0 100% 0 0); transform: scale(1.08); transition: none; }
+.ab.ab-draw .ab-photo { clip-path: inset(100% 0 0 0); transform: scale(1.08); transition: none; }
 .ab.ab-draw .ab-scan { transform: translateX(-100%); opacity: 1; transition: none; }
-@media (prefers-reduced-motion: reduce) { .ab-view .ab-photo, .ab-scan, .ab-tx > p { transition: none; } }</style>
+/* pointer or finger over the picture: photo on one side of the line, drawing on the other */
+.ab.ab-peek .ab-photo { transition: none; }
+.ab.ab-peek .ab-scan { opacity: 1; transition: none; }
+.ab-dim { position: absolute; pointer-events: none; }
+.ab-dim::before, .ab-dim::after { content: ""; position: absolute; }
+.ab-dim.x { left: 0; right: 0; bottom: -22px; height: 11px; }
+.ab-dim.x::before { left: 0; right: 0; top: 5px; height: 1px; background: var(--ink); opacity: 0.45; transform-origin: 0 50%; transition: transform 1100ms var(--io) 200ms; }
+.ab-dim.x::after { inset: 0; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); transition: opacity 300ms ease 1200ms; }
+.ab-dim.y { top: 0; bottom: 0; left: -22px; width: 11px; }
+.ab-dim.y::before { top: 0; bottom: 0; left: 5px; width: 1px; background: var(--ink); opacity: 0.45; transform-origin: 50% 100%; transition: transform 1500ms var(--io) 900ms; }
+.ab-dim.y::after { inset: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transition: opacity 300ms ease 2200ms; }
+@media (max-width: 999px) { .ab-dim.y { left: -16px; } }
+.ab.ab-draw .ab-dim.x::before { transform: scaleX(0); transition: none; }
+.ab.ab-draw .ab-dim.y::before { transform: scaleY(0); transition: none; }
+.ab.ab-draw .ab-dim::after { opacity: 0; transition: none; }
+.abw { display: inline-block; transition: transform 700ms var(--ease) calc(150ms + var(--i) * 22ms), opacity 500ms ease calc(150ms + var(--i) * 22ms); }
+.ab.ab-text .abw { transform: translateY(0.7em); opacity: 0; transition: none; }
+.ab .hd .lnk { translate: 0 0; transition: translate 700ms var(--ease) 500ms, opacity 500ms ease 500ms; }
+.ab.ab-text .hd .lnk { translate: -24px 0; opacity: 0; transition: none; }
+@media (prefers-reduced-motion: reduce) { .ab-view img, .ab-scan, .ab-dim::before, .ab-dim::after, .abw { transition: none; } }
+/* drafting grid behind the section, drawn line by line */
+.mid .ab { position: relative; overflow: hidden; }
+.mid .ab > .wrap { position: relative; z-index: 1; }
+.ab-grid { position: absolute; inset: 0; pointer-events: none; }
+.ab-grid i { position: absolute; background: var(--ink); opacity: 0.07; transition: transform 1400ms var(--io) calc(var(--n) * 110ms); }
+.ab-grid i.v { top: 0; bottom: 0; width: 1px; transform-origin: 50% 0; }
+.ab-grid i.h { left: 0; right: 0; height: 1px; transform-origin: 0 50%; }
+.ab.ab-text .ab-grid i.v { transform: scaleY(0); transition: none; }
+.ab.ab-text .ab-grid i.h { transform: scaleX(0); transition: none; }
+/* underline drawn under the company name */
+.ab h2 em { background: linear-gradient(var(--warm), var(--warm)) 0 94% / 100% 2px no-repeat; transition: background-size 1000ms var(--io) 900ms; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ab.ab-text h2 em { background-size: 0 2px; transition: none; }
+@media (prefers-reduced-motion: reduce) { .ab-grid i, .ab h2 em { transition: none; } }
+/* intro and service list on one row, the building full width under them */
+.mid .ab-g { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; margin-bottom: 56px; }
+.mid .ab-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
+.ab-list a { display: block; position: relative; padding: 18px 0 16px; border-bottom: 1px solid var(--hair); font: 400 21px/1.3 var(--serif); color: var(--ink); text-decoration: none; }
+.ab-list a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--warm); transform: scaleX(0); transform-origin: 0 50%; transition: transform 260ms var(--ease); }
+.ab-list a:focus-visible, .ab-co a:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
+.ab-list a:focus-visible::after { transform: scaleX(1); }
+.ab-list li { transition: transform 700ms var(--ease) calc(400ms + var(--r) * 80ms), opacity 500ms ease calc(400ms + var(--r) * 80ms); }
+.ab-list li:nth-child(1) { --r: 0; } .ab-list li:nth-child(2) { --r: 1; } .ab-list li:nth-child(3) { --r: 2; } .ab-list li:nth-child(4) { --r: 3; } .ab-list li:nth-child(5) { --r: 4; } .ab-list li:nth-child(6) { --r: 5; }
+.ab.ab-text .ab-list li { transform: translateY(18px); opacity: 0; transition: none; }
+/* callouts: a leader is drawn from the part of the building to its label */
+.ab-leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.ab-leads path { fill: none; stroke: var(--warm); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 600ms var(--io) calc(2300ms + var(--c) * 140ms); }
+.ab-leads circle { fill: var(--warm); stroke: #fff; stroke-width: 3; transition: opacity 200ms ease calc(2300ms + var(--c) * 140ms); }
+.ab-co a { position: absolute; translate: -50% -50%; padding: 8px 14px; background: #fff; border: 1px solid var(--ink); font: 400 17px/1.2 var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap; transition: opacity 300ms ease calc(2750ms + var(--c) * 140ms), transform 500ms var(--ease) calc(2750ms + var(--c) * 140ms), background-color 150ms ease, color 150ms ease; }
+.ab.ab-draw .ab-leads path { stroke-dashoffset: 1; transition: none; }
+.ab.ab-draw .ab-leads circle { opacity: 0; transition: none; }
+.ab.ab-draw .ab-co a { opacity: 0; transform: translateY(10px); transition: none; }
+@media (hover: hover) and (pointer: fine) {
+  .ab-list a:hover::after { transform: scaleX(1); }
+  .ab .ab-co a:hover { background: var(--ink); color: #fff; transition-delay: 0s; }
+  .ab:has(.ab-list [data-k="steel"]:hover) .ab-co .co-steel, .ab:has(.ab-list [data-k="rebar"]:hover) .ab-co .co-rebar { background: var(--ink); color: #fff; transition-delay: 0s; }
+}
+@media (max-width: 999px) { .mid .ab-g { grid-template-columns: minmax(0, 1fr); margin-bottom: 40px; } .ab-co a { font-size: 14px; padding: 6px 9px; } }
+@media (max-width: 760px) {
+  .ab-leads, .ab-dim.x { display: none; }
+  .ab-dim.y { display: none; }
+  .ab-co { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .ab-co a { position: static; translate: none; font-size: 16px; padding: 11px 14px; }
+}
+@media (max-width: 480px) { .mid .ab-list { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .ab-list li, .ab-list a::after, .ab-leads path, .ab-leads circle, .ab-co a { transition: none; } }</style>
 
 <main class="mid">
 <section class="ab" id="welcome" aria-labelledby="ab-h">
+  <div class="ab-grid" aria-hidden="true"><i class="v" style="left:8%;--n:0"></i><i class="v" style="left:34%;--n:1"></i><i class="v" style="left:66%;--n:2"></i><i class="v" style="left:92%;--n:3"></i><i class="h" style="top:26%;--n:2"></i><i class="h" style="top:86%;--n:4"></i></div>
   <div class="wrap hd">
     <h2 id="ab-h">Welcome to <em>SEC Global Engineering</em></h2>
     <a class="lnk" href="aboutus.html">About us</a>
@@ -1255,12 +1339,38 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
     <div class="ab-tx">
       <p class="ab-lead">We provide steel, rebar and precast detailing, BIM coordination, CAD drafting and shop drawings for architects, engineers, contractors and fabricators. Our team prepares each package to your standards and supports you from the first review through to site.</p>
     </div>
+    <ul class="ab-list">
+      <li><a href="steel-detailing-services.html" data-k="steel">Steel detailing</a></li>
+      <li><a href="rebar-detailing.html" data-k="rebar">Rebar detailing</a></li>
+      <li><a href="precast-panel-detailing.html">Precast panel detailing</a></li>
+      <li><a href="bim-mep.html">BIM coordination</a></li>
+      <li><a href="cad-drafting-services.html">CAD drafting</a></li>
+      <li><a href="shop-drawing-services.html">Shop drawings</a></li>
+    </ul>
+  </div>
+  <div class="wrap">
     <figure class="ab-fig">
+      <span class="ab-dim x" aria-hidden="true"></span><span class="ab-dim y" aria-hidden="true"></span>
       <div class="ab-view">
         <img class="ab-lines" src="images/welcome-building-lines.jpg" alt="" width="1600" height="743">
         <img class="ab-photo" src="images/slider-img-4.jpg" alt="Long brick and glass building seen from the street" width="1920" height="892">
         <span class="ab-scan" aria-hidden="true"></span>
+        <span class="ab-rise" aria-hidden="true"></span>
       </div>
+      <svg class="ab-leads" viewBox="0 0 1920 892" aria-hidden="true">
+        <g style="--c:0"><path pathLength="1" d="M1190 150L720 80"/><circle cx="1190" cy="150" r="9"/></g>
+        <g style="--c:1"><path pathLength="1" d="M1000 370L430 200"/><circle cx="1000" cy="370" r="9"/></g>
+        <g style="--c:2"><path pathLength="1" d="M750 440L190 300"/><circle cx="750" cy="440" r="9"/></g>
+        <g style="--c:3"><path pathLength="1" d="M1170 715L880 825"/><circle cx="1170" cy="715" r="9"/></g>
+        <g style="--c:4"><path pathLength="1" d="M1535 545L1620 825"/><circle cx="1535" cy="545" r="9"/></g>
+      </svg>
+      <nav class="ab-co" aria-label="Detailing on a building">
+        <a class="co-metal" href="sheet-metal-detailing-services.html" style="left:37.5%;top:8.97%;--c:0">Sheet metal detailing</a>
+        <a class="co-wall" href="curtain-wall-detailing-services.html" style="left:22.4%;top:22.42%;--c:1">Curtain wall detailing</a>
+        <a class="co-steel" href="steel-detailing-services.html" style="left:9.9%;top:33.63%;--c:2">Steel detailing</a>
+        <a class="co-rebar" href="rebar-detailing.html" style="left:45.83%;top:92.49%;--c:3">Rebar detailing</a>
+        <a class="co-facade" href="facade-detailing-services.html" style="left:84.38%;top:92.49%;--c:4">Facade detailing</a>
+      </nav>
     </figure>
   </div>
 </section>
@@ -1268,13 +1378,47 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 (function () {
   var s = document.getElementById('welcome');
   if (!s || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  function when(el, cls, opts) {
-    s.classList.add(cls);
-    var o = new IntersectionObserver(function (l) { if (l[0].isIntersecting) { s.classList.remove(cls); o.disconnect(); } }, opts);
-    o.observe(el);
+  var p = s.querySelector('.ab-lead'), view = s.querySelector('.ab-view'), photo = s.querySelector('.ab-photo'), line = s.querySelector('.ab-scan'), h = s.querySelector('h2');
+  var words = p.textContent.trim().split(/\s+/), ready = 0, timer = 0, runs = [];
+  p.textContent = '';
+  words.forEach(function (w, i) {
+    var k = document.createElement('span'); k.className = 'abw'; k.style.setProperty('--i', i); k.textContent = w;
+    p.appendChild(k); p.appendChild(document.createTextNode(' '));
+  });
+  s.classList.add('ab-go', 'ab-text', 'ab-draw');
+  function stop() { clearTimeout(timer); runs.forEach(function (a) { a.cancel(); }); runs = []; }
+  function pass(left) {
+    if (!left || !view.animate) return;
+    var o = { duration: 3200, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' };
+    runs = [
+      photo.animate([{ clipPath: 'inset(0 0% 0 0)' }, { clipPath: 'inset(0 78% 0 0)', offset: 0.5 }, { clipPath: 'inset(0 0% 0 0)' }], o),
+      line.animate([{ transform: 'translateX(0%)', opacity: 0 }, { opacity: 1, offset: 0.08 }, { transform: 'translateX(-78%)', opacity: 1, offset: 0.5 }, { opacity: 1, offset: 0.92 }, { transform: 'translateX(0%)', opacity: 0 }], o)
+    ];
+    timer = setTimeout(function () { pass(left - 1); }, 6000);
   }
-  when(s.querySelector('.ab-tx'), 'ab-text', { rootMargin: '0px 0px -15% 0px' });
-  when(s.querySelector('.ab-view'), 'ab-draw', { threshold: 0.6 });
+  function watch(el, opts, fn) { new IntersectionObserver(function (l) { fn(l[l.length - 1].isIntersecting); }, opts).observe(el); }
+  watch(s, { rootMargin: '0px 0px -15% 0px' }, function (on) { if (on) { s.classList.remove('ab-text'); h.classList.add('in'); } });
+  watch(view, { threshold: 0.6 }, function (on) { if (on && s.classList.contains('ab-draw')) { s.classList.remove('ab-draw'); ready = Date.now() + 2600; stop(); timer = setTimeout(function () { pass(3); }, 4000); } });
+  watch(s, { threshold: 0 }, function (on) { if (!on) { stop(); rest(); s.classList.add('ab-text', 'ab-draw'); h.classList.remove('in'); } });
+  function rest() { s.classList.remove('ab-peek'); photo.style.clipPath = ''; line.style.transform = ''; }
+  function peek(e) {
+    if (s.classList.contains('ab-draw') || Date.now() < ready) return;
+    stop();
+    var r = view.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 100;
+    s.classList.add('ab-peek');
+    photo.style.clipPath = 'inset(0 ' + (100 - x) + '% 0 0)';
+    line.style.transform = 'translateX(' + (x - 100) + '%)';
+  }
+  function back() {
+    if (!s.classList.contains('ab-peek')) return;
+    s.classList.remove('ab-peek');
+    photo.style.transition = 'clip-path 600ms var(--ease)'; line.style.transition = 'transform 600ms var(--ease), opacity 200ms ease 500ms';
+    photo.style.clipPath = ''; line.style.transform = '';
+    setTimeout(function () { photo.style.transition = ''; line.style.transition = ''; }, 750);
+  }
+  view.addEventListener('pointermove', peek);
+  view.addEventListener('pointerdown', peek);
+  ['pointerleave', 'pointerup', 'pointercancel'].forEach(function (n) { view.addEventListener(n, function (e) { if (n !== 'pointerup' || e.pointerType !== 'mouse') back(); }); });
 })();
 </script>
 <section class="pj" id="projects" aria-labelledby="pj-h">
