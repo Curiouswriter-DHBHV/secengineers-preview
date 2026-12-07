@@ -1235,16 +1235,15 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 .ab-view { position: relative; overflow: hidden; }
 .ab-view img { display: block; width: 100%; height: auto; }
 @media (max-width: 999px) { .mid .ab-g { grid-template-columns: 1fr; gap: 40px; } .mid .ab { padding: 56px 0 64px; } }
-/* one entrance, once: a warm datum line crosses the sheet and leaves the photograph behind it, then the text settles */
-.ab-view img { clip-path: inset(0); transition: clip-path 1100ms var(--io); }
-.ab-scan { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; border-right: 2px solid var(--warm); transform: translateX(0); opacity: 0; pointer-events: none; }
-.ab.ab-in .ab-scan { animation: ab-scan 1100ms var(--io); }
-@keyframes ab-scan { 0% { transform: translateX(-100%); opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(0); opacity: 0; } }
-.ab-tx > p { transition: transform 600ms var(--ease) 200ms, opacity 400ms ease 200ms; }
-.ab.ab-wait .ab-view img, .ab.ab-wait .ab-tx > p { transition: none; }
-.ab.ab-wait .ab-view img { clip-path: inset(0 100% 0 0); }
-.ab.ab-wait .ab-tx > p { transform: translateY(18px); opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .ab-view img, .ab-tx > p { transition: none; } }</style>
+/* one entrance, once: the building starts as its drawing; a datum line crosses the sheet and leaves it built */
+.ab-view .ab-lines { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.ab-view .ab-photo { position: relative; clip-path: inset(0); transition: clip-path 2000ms var(--io) 600ms; }
+.ab-scan { position: absolute; inset: 0; border-right: 3px solid var(--warm); opacity: 0; pointer-events: none; transition: transform 2000ms var(--io) 600ms, opacity 300ms ease 2600ms; }
+.ab-tx > p { transition: transform 900ms var(--ease) 250ms, opacity 600ms ease 250ms; }
+.ab.ab-text .ab-tx > p { transform: translateY(32px); opacity: 0; transition: none; }
+.ab.ab-draw .ab-photo { clip-path: inset(0 100% 0 0); transition: none; }
+.ab.ab-draw .ab-scan { transform: translateX(-100%); opacity: 1; transition: none; }
+@media (prefers-reduced-motion: reduce) { .ab-view .ab-photo, .ab-scan, .ab-tx > p { transition: none; } }</style>
 
 <main class="mid">
 <section class="ab" id="welcome" aria-labelledby="ab-h">
@@ -1258,7 +1257,8 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
     </div>
     <figure class="ab-fig">
       <div class="ab-view">
-        <img src="images/slider-img-4.jpg" alt="Long brick and glass building seen from the street" width="1920" height="892">
+        <img class="ab-lines" src="images/welcome-building-lines.jpg" alt="" width="1600" height="743">
+        <img class="ab-photo" src="images/slider-img-4.jpg" alt="Long brick and glass building seen from the street" width="1920" height="892">
         <span class="ab-scan" aria-hidden="true"></span>
       </div>
     </figure>
@@ -1268,12 +1268,13 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 (function () {
   var s = document.getElementById('welcome');
   if (!s || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (s.getBoundingClientRect().top < innerHeight * 0.8) return;
-  s.classList.add('ab-wait');
-  var o = new IntersectionObserver(function (l) {
-    if (l[0].isIntersecting) { s.classList.remove('ab-wait'); s.classList.add('ab-in'); o.disconnect(); }
-  }, { rootMargin: '0px 0px -35% 0px' });
-  o.observe(s);
+  function when(el, cls, opts) {
+    s.classList.add(cls);
+    var o = new IntersectionObserver(function (l) { if (l[0].isIntersecting) { s.classList.remove(cls); o.disconnect(); } }, opts);
+    o.observe(el);
+  }
+  when(s.querySelector('.ab-tx'), 'ab-text', { rootMargin: '0px 0px -15% 0px' });
+  when(s.querySelector('.ab-view'), 'ab-draw', { threshold: 0.6 });
 })();
 </script>
 <section class="pj" id="projects" aria-labelledby="pj-h">
@@ -1434,7 +1435,7 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var root = document.documentElement, low = innerHeight * 0.92, watch = [];
     root.classList.add('rv-on');
-    function seen(el) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { el.classList.add('in'); io.disconnect(); } }, { threshold: 0.2 }); io.observe(el); setTimeout(function () { el.classList.add('in'); }, 7000); }
+    function seen(el) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { el.classList.add('in'); io.disconnect(); } }, { threshold: 0.2 }); io.observe(el); if (el.id !== 'ab-h') setTimeout(function () { el.classList.add('in'); }, 7000); }
     [].slice.call(document.querySelectorAll('.mid h2')).forEach(function (h) {
       if (h.getBoundingClientRect().top < low && h.getBoundingClientRect().bottom > 0) return;
       var n = 0;
