@@ -65,6 +65,8 @@ h3{font-size:24px;line-height:1.2;letter-spacing:-0.005em}
 .nav .item[aria-expanded="true"]{background:var(--wash)}
 .nav .btn{min-height:44px;padding:0 20px}
 .nav .burger{display:none}
+.nav .item{white-space:nowrap}
+@media (min-width:761px) and (max-width:980px){.nav .item{padding:0 9px;font-size:15px}.brand{padding:0 10px}.brand img{height:50px}}
 .prog{position:absolute;left:28px;right:28px;bottom:-1px;height:2px;background:var(--paper);transform-origin:0 50%;transform:scaleX(0);opacity:0.8}
 
 /* menu grows from its trigger and leaves the same way */
@@ -263,7 +265,7 @@ footer small{display:block;margin-top:40px;color:var(--soft);font-size:15px}
   .faq-g h2{position:static}
 }
 @media (max-width:760px){
-  .nav .item,.nav .btn{display:none}
+  .nav .item{display:none}
   .nav .burger{display:inline-flex;background:var(--wash)}
   .menu{top:auto;bottom:0;left:0;translate:none;width:100%;max-height:84dvh;border-radius:var(--r) var(--r) 0 0;padding:0 20px max(24px,env(safe-area-inset-bottom));transform:translateY(100%);opacity:1;transition:transform 380ms var(--ease-drawer),visibility 0s linear 380ms}
   .menu.open{transform:translateY(0);transition:transform 520ms var(--spring),visibility 0s}
@@ -308,7 +310,8 @@ footer small{display:block;margin-top:40px;color:var(--soft);font-size:15px}
   <a class="item" href="../aboutus.html">About us</a>
   <button class="item" type="button" data-menu="m-do" aria-expanded="false" aria-controls="m-do">What we do</button>
   <button class="item" type="button" data-menu="m-pf" aria-expanded="false" aria-controls="m-pf">Portfolio</button>
-  <a class="btn light" href="../contact-us.html">Contact</a>
+  <a class="item" href="../global-presence.html">Global presence</a>
+  <a class="item" href="../contact-us.html">Contact us</a>
   <button class="item burger" type="button" data-menu="m-do" aria-expanded="false" aria-controls="m-do">Menu</button>
   <span class="prog" id="prog" aria-hidden="true"></span>
 </nav>
@@ -488,14 +491,14 @@ onScroll.push(function(y,vh){$('prog').style.transform='scaleX('+clamp(y/(root.s
 
 /* ---------- menus ---------- */
 var DO={'Detailing':[['steel-detailing-services','Steel Detailing'],['miscellaneous-steel-detailing-services','Miscellaneous Steel'],['steel-fabrication-drawings','Steel Fabrication Drawings'],['rebar-detailing','Rebar Detailing'],['precast-panel-detailing','Precast Panel Detailing'],['cladding-detailing-service','Cladding Detailing'],['steel-staircase-handrail-detailing','Steel Staircase Detailing'],['sheet-metal-detailing-services','Sheet Metal Detailing'],['facade-detailing-services','Facade Detailing'],['curtain-wall-detailing-services','Curtain Wall Detailing']],
-'CAD Services':[['architectural-interior-detailing','Architectural Interior Detailing'],['structural-engineering','Structural Engineering'],['cad-drafting-services','CAD Drafting'],['construction-documentations','Construction Documentation'],['shop-drawing-services','Shop Drawings'],['architectural-shop-drawing-services','Architectural Shop Drawing'],['rebar-shop-drawing-services','Rebar Shop Drawing'],['cad-shop-drawing-services','CAD Shop Drawing']],
-'BIM':[['bim-mep','BIM & MEP'],['scan-to-bim','Scan to BIM'],['mass-timber-building-services','Mass Timber'],['global-presence','Global Presence'],['aboutus','About us'],['contact-us','Contact']]};
+'CAD Services':[['architectural-interior-detailing','Architectural Interior Detailing'],['structural-engineering','Structural Engineering'],['cad-drafting-services','CAD Drafting'],['shop-drawing-services','Shop Drawings'],['architectural-shop-drawing-services','Architectural Shop Drawing'],['rebar-shop-drawing-services','Rebar Shop Drawing'],['cad-shop-drawing-services','CAD Shop Drawing']],
+'BIM':[['bim-mep','BIM & MEP'],['scan-to-bim','Scan to BIM'],['mass-timber-building-services','Mass Timber']]};
 var PF={'Drawings and models':[['architectural-samples','Architectural'],['structural-samples','Structural'],['bim-samples','BIM'],['shop-drawing-samples','Shop Drawing'],['steel-fabrication-drawings-samples','Steel Fabrication Drawings'],['steel-fabrication-3dview-samples','Steel Fabrication 3D View'],['pre-cast-panel-detailing-samples','Precast Panel Detailing'],['rebar-detailing-samples','Rebar Detailing'],['pre-engineering-building-samples','Pre-Engineering Building']],
 'MEP':[['electrical-engineering-samples','Electrical Engineering'],['hvac-samples','HVAC'],['plumbing-piping-samples','Plumbing Piping'],['fire-samples','Fire']],
 'Rendering':[['exterior-3d-rendering-samples','Exterior 3D Rendering'],['interior-3d-rendering-samples','Interior 3D Rendering']]};
 function cols(data,dir){return Object.keys(data).map(function(k){return '<div><h3>'+k+'</h3><ul>'+data[k].map(function(i){return '<li><a href="'+S+dir+i[0]+'.html">'+i[1]+'</a></li>'}).join('')+'</ul></div>'}).join('')}
 function fillMenus(){
-  $('m-do').innerHTML='<span class="handle" aria-hidden="true"></span><div class="cols">'+cols(DO,'')+'</div>'+(phone.matches?'<div class="cols" style="margin-top:24px">'+cols(PF,'portfolio/')+'</div>':'');
+  $('m-do').innerHTML='<span class="handle" aria-hidden="true"></span><div class="cols">'+cols(DO,'')+'</div>'+(phone.matches?'<ul style="margin-top:20px"><li><a href="'+S+'aboutus.html">About us</a></li><li><a href="'+S+'global-presence.html">Global presence</a></li><li><a href="'+S+'contact-us.html">Contact us</a></li></ul><div class="cols" style="margin-top:24px">'+cols(PF,'portfolio/')+'</div>':'');
   $('m-pf').innerHTML='<span class="handle" aria-hidden="true"></span><div class="cols">'+cols(PF,'portfolio/')+'</div>';
 }
 fillMenus();phone.addEventListener('change',function(){closeMenu();fillMenus()});
@@ -646,7 +649,7 @@ document.querySelectorAll('.menu').forEach(function(m){
 ['scan-to-bim','model-scan','Scan to BIM','Point cloud to Revit model.'],
 ['structural-engineering','model-section','Structural support','Analysis and connection coordination support.']
 ].forEach(function(s){$('track').appendChild(el('a',{class:'card',href:S+s[0]+'.html',draggable:'false'},'<div class="pic"><img src="'+S+'images/spinoff/'+s[1]+'.webp" alt="" loading="lazy"></div><div class="txt"><h3>'+s[2]+'</h3><p>'+s[3]+'</p></div>'))});
-[['miscellaneous-steel-detailing-services','Miscellaneous steel'],['steel-staircase-handrail-detailing','Stairs and handrails'],['rebar-shop-drawing-services','Rebar shop drawings'],['curtain-wall-detailing-services','Curtain wall'],['cladding-detailing-service','Cladding'],['sheet-metal-detailing-services','Sheet metal'],['cad-drafting-services','CAD drafting'],['shop-drawing-services','Shop drawings'],['construction-documentations','Construction documentation'],['architectural-interior-detailing','Interior detailing'],['mass-timber-building-services','Mass timber']].forEach(function(a){$('also').appendChild(el('li',{},'<a href="'+S+a[0]+'.html">'+a[1]+'</a>'))});
+[['miscellaneous-steel-detailing-services','Miscellaneous steel'],['steel-staircase-handrail-detailing','Stairs and handrails'],['rebar-shop-drawing-services','Rebar shop drawings'],['curtain-wall-detailing-services','Curtain wall'],['cladding-detailing-service','Cladding'],['sheet-metal-detailing-services','Sheet metal'],['cad-drafting-services','CAD drafting'],['shop-drawing-services','Shop drawings'],['architectural-interior-detailing','Interior detailing'],['mass-timber-building-services','Mass timber']].forEach(function(a){$('also').appendChild(el('li',{},'<a href="'+S+a[0]+'.html">'+a[1]+'</a>'))});
 (function(){
   var sec=$('services'),run=$('svc-run'),stick=$('svc-stick'),t=$('track'),prev=$('prev'),next=$('next-s'),cards=[].slice.call(t.children);
   var pinned=false,start=0,over=0,x=0,stop=null,down=false,moved=false,x0=0,y0=0,h=[];
@@ -866,7 +869,8 @@ var P=[['lachlan-bridge','Lachlan Bridge','Steel fabrication drawings','steel-fa
   });
 })();
 
-$('fg').innerHTML=Object.keys(DO).map(function(k){return '<div><h3>'+k+'</h3><ul>'+DO[k].map(function(i){return '<li><a href="'+S+i[0]+'.html">'+i[1]+'</a></li>'}).join('')+'</ul></div>'}).join('');
+var FD=Object.assign({},DO,{BIM:DO.BIM.concat([['global-presence','Global Presence'],['aboutus','About us'],['contact-us','Contact us']])});
+$('fg').innerHTML=Object.keys(FD).map(function(k){return '<div><h3>'+k+'</h3><ul>'+FD[k].map(function(i){return '<li><a href="'+S+i[0]+'.html">'+i[1]+'</a></li>'}).join('')+'</ul></div>'}).join('');
 
 /* ---------- headings and close ---------- */
 (function(){
