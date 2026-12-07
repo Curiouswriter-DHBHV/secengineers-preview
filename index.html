@@ -809,7 +809,6 @@ html body .hero p.hero-text { max-width: calc(100vw - 580px); font-size: 17px; }
   </div>
   <div class="hero-content">
     <h1>We <span class="hero-word">detail</span><br class="hero-break"> what gets built.</h1>
-    <p class="hero-text">We provide steel, rebar and precast detailing, BIM coordination, CAD drafting and shop drawings for architects, engineers, contractors and fabricators. Our team prepares each package to your standards and supports you from the first review through to site.</p>
     <a href="#services" class="hero-cta">What we do</a>
   </div>
   <div class="hero-cards">
@@ -1226,9 +1225,65 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 }
 @media (max-width: 420px) {
   .wwd-cols, .wwd-sectors { grid-template-columns: minmax(0, 1fr); }
-}</style>
+}
+/* welcome section: framed picture on the left, introduction on the right; the warm rule at the top separates it from the hero */
+.mid .ab { min-height: 0; padding: 96px 0; background: var(--stone); border-top: 6px solid var(--warm); border-bottom: 1px solid var(--hair); overflow: hidden; }
+.mid .ab-g { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.ab-pic { position: relative; padding: 48px 0 48px 48px; }
+.ab-block { position: absolute; left: 0; top: 0; bottom: 0; width: 38%; background: var(--warm); }
+.mid .ab figure { position: relative; margin: 0; }
+.mid .ab figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.ab-c { position: absolute; width: 40px; height: 40px; border: 0 solid #fff; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5)); }
+.ab-tl { left: 24px; top: 24px; border-top-width: 3px; border-left-width: 3px; }
+.ab-br { right: 24px; bottom: 24px; border-right-width: 3px; border-bottom-width: 3px; }
+.mid .ab h2 { margin: 0 0 24px; font-size: clamp(38px, 4.2vw, 62px); line-height: 1.06; letter-spacing: -0.02em; }
+.mid .ab h2 .ab-wel { display: block; margin-bottom: 8px; font-size: 0.56em; color: var(--warm); letter-spacing: 0; }
+.mid .ab-tx p { max-width: 54ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.7; color: #33373E; }
+.mid .ab-tx p + p { margin-top: 20px; }
+@media (max-width: 999px) { .mid .ab-g { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 639px) { .mid .ab { padding: 56px 0 64px; } .ab-pic { padding: 24px 0 24px 20px; } .ab-c { width: 28px; height: 28px; } .ab-tl { left: 14px; top: 14px; } .ab-br { right: 14px; bottom: 14px; } }
+/* one entrance, once: the block slides out from behind the picture, the corners close in, then the text follows */
+.mid .ab figure img { transition: clip-path 800ms var(--ease), opacity 400ms ease; clip-path: inset(0); }
+.ab-block { transition: transform 700ms var(--ease) 150ms, opacity 300ms ease 150ms; }
+.ab-c { transition: transform 500ms var(--ease) 450ms, opacity 300ms ease 450ms; }
+.ab-tx > p { transition: transform 600ms var(--ease), opacity 400ms ease; }
+.ab-tx > :nth-child(2) { transition-delay: 70ms; }
+.ab-tx > :nth-child(3) { transition-delay: 140ms; }
+.ab.ab-wait figure img, .ab.ab-wait .ab-block, .ab.ab-wait .ab-c, .ab.ab-wait .ab-tx > p { transition: none; }
+.ab.ab-wait figure img { clip-path: inset(0 100% 0 0); }
+.ab.ab-wait .ab-block { transform: translateX(48px); opacity: 0; }
+.ab.ab-wait .ab-tl { transform: translate(-14px, -14px); opacity: 0; }
+.ab.ab-wait .ab-br { transform: translate(14px, 14px); opacity: 0; }
+.ab.ab-wait .ab-tx > p { transform: translateY(18px); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .mid .ab figure img, .ab-block, .ab-c, .ab-tx > p { transition: none; } }</style>
 
 <main class="mid">
+<section class="ab" id="welcome" aria-labelledby="ab-h"><div class="wrap ab-g">
+  <div class="ab-pic">
+    <span class="ab-block" aria-hidden="true"></span>
+    <figure>
+      <img src="images/home/hero-atrium.jpg" alt="Rendering of a station concourse with branching white steel columns under a glazed roof" width="1960" height="1516" loading="lazy">
+      <span class="ab-c ab-tl" aria-hidden="true"></span><span class="ab-c ab-br" aria-hidden="true"></span>
+    </figure>
+  </div>
+  <div class="ab-tx">
+    <h2 id="ab-h"><em class="ab-wel">Welcome to</em> SEC Global Engineering</h2>
+    <p>We provide steel, rebar and precast detailing, BIM coordination, CAD drafting and shop drawings for architects, engineers, contractors and fabricators. Our team prepares each package to your standards and supports you from the first review through to site.</p>
+    <p>Detailers work in Tekla Structures, Revit and AutoCAD. Files go out as DWG, PDF, IFC or NC, depending on what your workshop uses.</p>
+  </div>
+</div></section>
+<script>
+(function () {
+  var s = document.getElementById('welcome');
+  if (!s || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (s.getBoundingClientRect().top < innerHeight * 0.8) return;
+  s.classList.add('ab-wait');
+  var o = new IntersectionObserver(function (l) {
+    if (l[0].isIntersecting) { s.classList.remove('ab-wait'); o.disconnect(); }
+  }, { rootMargin: '0px 0px -25% 0px' });
+  o.observe(s);
+})();
+</script>
 <section class="pj" id="projects" aria-labelledby="pj-h">
   <div class="wrap hd"><div><h2 id="pj-h">Projects we have <em>worked on</em></h2></div><a class="lnk" href="contact-us.html">Start a project</a></div>
   <ul class="wl">
