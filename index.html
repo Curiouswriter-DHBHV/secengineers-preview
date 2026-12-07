@@ -1245,6 +1245,14 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
   html body .header-right .wwd-panel:has(.wwd-cols) { width: min(100vw, calc(1020px + 40px + var(--edge))); }
   html body .wwd-panel .wwd-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* What we do panel: larger type and wider columns */
+@media (min-width: 768px) {
+  .header-right .wwd-panel { width: min(100%, calc(1000px + 40px + var(--edge))); }
+  .wwd-cols { column-gap: 40px; row-gap: 32px; }
+  .wwd-sub { margin-bottom: 14px; }
+  .header-right .wwd-panel .wwd-sub a { font-size: 20px; }
+  .header-right .wwd-panel .wwd-list a { font-size: 17px; line-height: 1.35; padding: 8px 0; gap: 14px; }
+}
 </style>
 
 <main class="mid">

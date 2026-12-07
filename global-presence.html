@@ -1256,6 +1256,14 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 }
 @media (prefers-reduced-motion: reduce) { .gp-hero h1, .gp-lede, .gp-reg-line { animation: none; } .gp-ph img { transition: none; } }.gp .lnk::before { content: ""; position: absolute; inset: -14px -6px -8px; }
 .gp-fb { margin: 0; padding: 56px 32px; border: 1px solid #DEDEDA; background: #F4F4F2; font: 400 19px/1.5 "Libre Caslon Display", Georgia, serif; color: #16181D; }
+/* What we do panel: larger type and wider columns */
+@media (min-width: 768px) {
+  .header-right .wwd-panel { width: min(100%, calc(1000px + 40px + var(--edge))); }
+  .wwd-cols { column-gap: 40px; row-gap: 32px; }
+  .wwd-sub { margin-bottom: 14px; }
+  .header-right .wwd-panel .wwd-sub a { font-size: 20px; }
+  .header-right .wwd-panel .wwd-list a { font-size: 17px; line-height: 1.35; padding: 8px 0; gap: 14px; }
+}
 </style>
 <main class="mid gp">
 <section class="gp-map" id="map" aria-labelledby="gp-mh"><div class="wrap">
