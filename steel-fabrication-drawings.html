@@ -709,6 +709,7 @@ html body .site-footer .footer-bottom a { margin-right: 16px; }
 @media (min-width: 1025px) and (max-width: 1180px) {
 html body .nav-pill > a, html body .nav-item-wrap > a { padding-left: 10px; padding-right: 10px; font-size: 14px !important; }
 }
+.wwd-list a.wwd-subitem { padding-left: 18px; font-size: 0.92em; }
 
 html body .film-foot { --fw: min(1336px, 100% - 2 * var(--gut, 32px)); }
 html body .site-footer { padding: 0; }
@@ -961,7 +962,7 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 /* ---- SEO layout additions (2026-12-06) ---- */
 /* Service tab bar */
 .sv-tabs { position: relative; z-index: 5; background: var(--sv-paper); border-bottom: 1px solid var(--sv-rule); }
-.sv-tabs-in { list-style: none; margin-block: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.sv-tabs-in { list-style: none; margin-block: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sv-tab { position: relative; border-right: 1px solid var(--sv-rule); }
 .sv-tab:first-child { border-left: 1px solid var(--sv-rule); }
 .sv-tab > button { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 10px; padding: 20px 16px; cursor: pointer; font-family: var(--sv-display); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sv-ink); }
@@ -971,7 +972,6 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .sv-tab-menu { list-style: none; margin: 0; padding: 8px 0; position: absolute; top: 100%; left: -1px; min-width: 280px; background: var(--sv-paper); border: 1px solid var(--sv-ink); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 160ms var(--sv-ease), transform 160ms var(--sv-ease), visibility 0s linear 160ms; }
 .sv-tab:last-child .sv-tab-menu, .sv-tab:nth-last-child(2) .sv-tab-menu { left: auto; right: -1px; }
 .sv-tab.open .sv-tab-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-@media (hover: hover) and (pointer: fine) { .sv-tab:hover .sv-tab-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; } }
 .sv-tab-menu a { display: block; padding: 10px 18px; font-family: var(--sv-text); font-size: 15px; color: var(--sv-ink); text-decoration: none; border-bottom: 1px solid var(--sv-paper-2); }
 .sv-tab-menu li:last-child a { border-bottom: 0; }
 .sv-tab-menu a:hover { background: var(--sv-paper-2); }
@@ -1017,9 +1017,8 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .sv-form .sv-btn { justify-content: center; width: 100%; margin-top: 8px; }
 
 @media (max-width: 1080px) {
-  .sv-tabs-in { grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+  .sv-tabs-in { grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; }
   .sv-tab { position: static; border-bottom: 1px solid var(--sv-rule); }
-  .sv-tab:nth-child(4n+1) { border-left: 1px solid var(--sv-rule); }
   .sv-tab-menu, .sv-tab:last-child .sv-tab-menu, .sv-tab:nth-last-child(2) .sv-tab-menu { left: 0; right: 0; min-width: 0; }
   .sv-long-g { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .sv-toc { position: static; }
@@ -1027,9 +1026,7 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
   .sv-form, .sv-close-txt, .sv-foot-close .sv-close-h { grid-column: 1; grid-row: auto; }
 }
 @media (max-width: 767px) {
-  .sv-tabs-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sv-tab:nth-child(4n+1) { border-left: 0; }
-  .sv-tab:nth-child(odd) { border-left: 1px solid var(--sv-rule); }
+  .sv-tabs-in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sv-tab > button { padding: 16px 12px; }
   .sv-list { grid-template-columns: 1fr; }
   .sv-art p { font-size: 17px; }
@@ -1047,6 +1044,53 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .sv-form input, .sv-form select, .sv-form textarea { width: 100%; min-width: 0; box-sizing: border-box; }
 @media (max-width: 767px) { .sv-tab > button { padding: 14px 12px; min-height: 48px; } }
 @media (min-width: 768px) and (max-width: 1080px) { .sv-pj li:last-child { grid-column: 1 / -1; } .sv-pj li:last-child img { height: 360px; } }
+/* Drawing heroes: light lines on a dark sheet, so white text stays readable */
+.sv-hero-bg.sv-hero-dwg { filter: invert(1) contrast(1.1) brightness(0.55); }
+
+/* Three menu groups: shorter labels on phones, scroll long lists */
+.sv-tab-menu { max-height: min(70svh, 560px); overflow-y: auto; }
+@media (max-width: 767px) { .sv-tab > button { font-size: 11px; letter-spacing: 0.08em; gap: 6px; } }
+
+/* Service bar: flat navy, three group names in Libre Caslon Display, click to open */
+.sv-tabs { background: #14284B; border-bottom: 0; }
+.sv-tabs-in { gap: 0; padding-block: 0; }
+.sv-tab, .sv-tab:first-child { border: 0; border-left: 1px solid rgba(255,255,255,0.16); }
+.sv-tab:last-child { border-right: 1px solid rgba(255,255,255,0.16); }
+.sv-tab > button { position: relative; justify-content: center; gap: 12px; padding: 22px 20px; color: #fff; background: transparent; border: 0; box-shadow: none;
+  font-family: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif; font-weight: 400; font-size: 21px; letter-spacing: 0.01em; text-transform: none;
+  transition: background-color 200ms cubic-bezier(0.23,1,0.32,1), transform 140ms cubic-bezier(0.23,1,0.32,1); }
+.sv-tab > button i { display: none; }
+/* drawn chevron, turns when the menu is open */
+.sv-tab > button::before { content: ""; order: 3; width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); opacity: 0.75; transition: transform 200ms cubic-bezier(0.23,1,0.32,1); }
+.sv-tab.open > button::before { transform: translateY(3px) rotate(225deg); }
+/* underline that draws in from the left */
+.sv-tab > button::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 14px; height: 1px; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform 260ms cubic-bezier(0.23,1,0.32,1); animation: none; }
+.sv-tab.is-cur > button::after, .sv-tab.open > button::after { transform: scaleX(1); }
+.sv-tab.is-cur > button { box-shadow: none; background: transparent; }
+.sv-tab.open > button { background: rgba(255,255,255,0.08); }
+.sv-tab > button:active { transform: translateY(1px); }
+.sv-tab > button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) {
+  .sv-tab > button:hover { background: rgba(255,255,255,0.06); }
+  .sv-tab > button:hover::after { transform: scaleX(1); }
+}
+.sv-tab-menu { top: 100%; left: -1px; border: 1px solid #14284B; border-top: 0; box-shadow: 0 18px 36px rgba(22,24,29,0.18); transform-origin: top center; transform: translateY(-4px); }
+.sv-tab:last-child .sv-tab-menu, .sv-tab:nth-last-child(2) .sv-tab-menu { left: auto; right: -1px; }
+.sv-tab-menu a { font-family: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif; font-size: 16px; transition: background-color 150ms ease, color 150ms ease; }
+@media (hover: hover) and (pointer: fine) { .sv-tab-menu a:hover { background: #F4F4F2; color: #14284B; } }
+@media (max-width: 767px) { .sv-tab > button { font-size: 16px; padding: 16px 8px; gap: 8px; } .sv-tab > button::after { left: 8px; right: 8px; bottom: 10px; } }
+@media (prefers-reduced-motion: reduce) { .sv-tab > button, .sv-tab > button::before, .sv-tab > button::after { transition: none; } .sv-tab > button:active { transform: none; } }
+
+/* Client logos: full colour row that drifts left; visitors can drag, swipe or scroll it either way */
+.sv-logos img { filter: none; opacity: 1; }
+.sv-logos .sv-marquee { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; touch-action: pan-x pan-y; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.sv-logos .sv-marquee::-webkit-scrollbar { display: none; }
+.sv-logos .sv-marquee.is-drag { cursor: grabbing; }
+.sv-logos .sv-marquee ul { display: flex; width: max-content; gap: 56px; padding-inline: 8px; }
+.sv-logos .sv-marquee li { flex: 0 0 auto; }
+.sv-logos .sv-marquee img { max-width: none; height: 56px; width: auto; margin: 0; pointer-events: none; user-select: none; }
+.sv-logos .sv-marquee:focus-visible { outline: 2px solid #14284B; outline-offset: 4px; }
+@media (max-width: 767px) { .sv-logos .sv-marquee ul { gap: 36px; } .sv-logos .sv-marquee img { height: 44px; } }
 
 </style>
 </head>
@@ -1065,49 +1109,41 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
           <a href="#">What we do <i class="fas fa-chevron-down chevron"></i></a>
           <div class="wwd-backdrop"></div>
           <div class="wwd-panel">
-            <div class="wwd-title"><a href="index.html#services">What we do <span class="wwd-arrow"></span></a></div>
-            <h4 class="wwd-title"><a href="index.html#services">Services <span class="wwd-arrow"></span></a></h4>
+            <h4 class="wwd-title">Services</h4>
             <div class="wwd-cols">
               <div class="wwd-group">
-                <h5 class="wwd-sub"><a href="steel-detailing-services.html">Steel Services <span class="wwd-arrow"></span></a></h5>
+                <h5 class="wwd-sub"><a href="steel-detailing-services.html">Detailing <span class="wwd-arrow"></span></a></h5>
                 <div class="wwd-list">
-                  <a href="steel-detailing-services.html">Steel Detailing</a>
-                  <a href="steel-fabrication-drawings.html">Steel Fabrication Drawings</a>
+                  <a href="steel-detailing-services.html">Steel Detailing Services</a>
                   <a href="miscellaneous-steel-detailing-services.html">Miscellaneous Steel Detailing</a>
-                  <a href="steel-staircase-handrail-detailing.html">Steel Staircase &amp; Handrail Detailing</a>
-                </div>
-              </div>
-              <div class="wwd-group">
-                <h5 class="wwd-sub"><a href="rebar-detailing.html">Concrete &amp; Structural <span class="wwd-arrow"></span></a></h5>
-                <div class="wwd-list">
+                  <a href="steel-fabrication-drawings.html">Steel Fabrication Drawings</a>
                   <a href="rebar-detailing.html">Rebar Detailing</a>
-                  <a href="rebar-shop-drawing-services.html">Rebar Shop Drawings</a>
                   <a href="precast-panel-detailing.html">Precast Panel Detailing</a>
-                  <a href="structural-engineering.html">Structural Engineering</a>
-                  <a href="structural-engineering.html">Structural Drafting</a>
-                  <a href="construction-documentations.html">Construction Documentation</a>
+                  <a href="cladding-detailing-service.html">Cladding Detailing Services</a>
+                  <a href="steel-staircase-handrail-detailing.html">Steel Staircase Detailing</a>
+                  <a href="sheet-metal-detailing-services.html">Sheet Metal Detailing Services</a>
+                  <a href="facade-detailing-services.html">Facade Detailing Services</a>
+                  <a href="curtain-wall-detailing-services.html">Curtain Wall Detailing Services</a>
                 </div>
               </div>
               <div class="wwd-group">
-                <h5 class="wwd-sub"><a href="bim-mep.html">BIM &amp; Facade <span class="wwd-arrow"></span></a></h5>
+                <h5 class="wwd-sub"><a href="cad-drafting-services.html">CAD Services <span class="wwd-arrow"></span></a></h5>
                 <div class="wwd-list">
-                  <a href="bim-mep.html">BIM &amp; MEP Coordination</a>
-                  <a href="scan-to-bim.html">Scan to BIM</a>
-                  <a href="facade-detailing-services.html">Facade Detailing</a>
-                  <a href="curtain-wall-detailing-services.html">Curtain Wall Detailing</a>
-                  <a href="cladding-detailing-service.html">Cladding Detailing</a>
-                  <a href="sheet-metal-detailing-services.html">Sheet Metal Detailing</a>
-                </div>
-              </div>
-              <div class="wwd-group">
-                <h5 class="wwd-sub"><a href="cad-drafting-services.html">Drafting &amp; Modelling <span class="wwd-arrow"></span></a></h5>
-                <div class="wwd-list">
-                  <a href="cad-drafting-services.html">CAD Drafting</a>
-                  <a href="shop-drawing-services.html">CAD Shop Drawings</a>
-                  <a href="shop-drawing-services.html">Shop Drawings</a>
-                  <a href="bim-mep.html">3D Modelling</a>
                   <a href="architectural-interior-detailing.html">Architectural Interior Detailing</a>
-                  <a href="mass-timber-building-services.html">Mass Timber</a>
+                  <a href="structural-engineering.html">Structural Engineering</a>
+                  <a href="cad-drafting-services.html">CAD Drafting Services</a>
+                  <a href="shop-drawing-services.html">Shop Drawing Services</a>
+                  <a href="architectural-shop-drawing-services.html" class="wwd-subitem">Architectural Shop Drawing</a>
+                  <a href="rebar-shop-drawing-services.html" class="wwd-subitem">Rebar Shop Drawing</a>
+                  <a href="cad-shop-drawing-services.html" class="wwd-subitem">CAD Shop Drawing</a>
+                </div>
+              </div>
+              <div class="wwd-group">
+                <h5 class="wwd-sub"><a href="bim-mep.html">BIM <span class="wwd-arrow"></span></a></h5>
+                <div class="wwd-list">
+                  <a href="bim-mep.html">BIM &amp; MEP</a>
+                  <a href="scan-to-bim.html">Scan to BIM</a>
+                  <a href="mass-timber-building-services.html">Mass Timber Building Services</a>
                 </div>
               </div>
             </div>
@@ -1176,7 +1212,7 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
     </dl>
   </div>
 </section>
-<nav class="sv-tabs" aria-label="Our services"><ul class="sv-wrap sv-tabs-in"><li class="sv-tab is-cur"><button type="button" aria-expanded="false" aria-controls="tab-steel"><i class="fas fa-industry" aria-hidden="true"></i>Steel</button><ul class="sv-tab-menu" id="tab-steel"><li><a href="steel-detailing-services.html">Steel detailing</a></li><li><a href="steel-fabrication-drawings.html" aria-current="page">Steel fabrication drawings</a></li><li><a href="miscellaneous-steel-detailing-services.html">Miscellaneous steel</a></li><li><a href="steel-staircase-handrail-detailing.html">Stairs and handrails</a></li><li><a href="miscellaneous-steel-detailing-services.html#joists">Joist detailing</a></li></ul></li><li class="sv-tab"><button type="button" aria-expanded="false" aria-controls="tab-concrete"><i class="fas fa-cubes" aria-hidden="true"></i>Concrete</button><ul class="sv-tab-menu" id="tab-concrete"><li><a href="rebar-detailing.html">Rebar detailing</a></li><li><a href="rebar-shop-drawing-services.html">Rebar shop drawings</a></li><li><a href="precast-panel-detailing.html">Precast panel detailing</a></li></ul></li><li class="sv-tab"><button type="button" aria-expanded="false" aria-controls="tab-envelope"><i class="fas fa-building" aria-hidden="true"></i>Envelope</button><ul class="sv-tab-menu" id="tab-envelope"><li><a href="facade-detailing-services.html">Facade detailing</a></li><li><a href="curtain-wall-detailing-services.html">Curtain wall detailing</a></li><li><a href="cladding-detailing-service.html">Cladding detailing</a></li><li><a href="sheet-metal-detailing-services.html">Sheet metal detailing</a></li></ul></li><li class="sv-tab"><button type="button" aria-expanded="false" aria-controls="tab-structural"><i class="fas fa-ruler-combined" aria-hidden="true"></i>Structural</button><ul class="sv-tab-menu" id="tab-structural"><li><a href="structural-engineering.html">Structural engineering</a></li></ul></li><li class="sv-tab"><button type="button" aria-expanded="false" aria-controls="tab-bim"><i class="fas fa-layer-group" aria-hidden="true"></i>BIM</button><ul class="sv-tab-menu" id="tab-bim"><li><a href="bim-mep.html">BIM and MEP coordination</a></li><li><a href="scan-to-bim.html">Scan to BIM</a></li></ul></li><li class="sv-tab"><button type="button" aria-expanded="false" aria-controls="tab-drafting"><i class="fas fa-drafting-compass" aria-hidden="true"></i>Drafting</button><ul class="sv-tab-menu" id="tab-drafting"><li><a href="cad-drafting-services.html">CAD drafting</a></li><li><a href="shop-drawing-services.html">Shop drawings</a></li><li><a href="construction-documentations.html">Construction documentation</a></li><li><a href="architectural-interior-detailing.html">Interior detailing</a></li></ul></li><li class="sv-tab"><button type="button" aria-expanded="false" aria-controls="tab-timber"><i class="fas fa-tree" aria-hidden="true"></i>Timber</button><ul class="sv-tab-menu" id="tab-timber"><li><a href="mass-timber-building-services.html">Mass timber</a></li></ul></li></ul></nav>
+<nav class="sv-tabs" aria-label="Our services"><ul class="sv-wrap sv-tabs-in"><li class="sv-tab is-cur"><button type="button" aria-expanded="false" aria-controls="tab-detailing">Detailing</button><ul class="sv-tab-menu" id="tab-detailing"><li><a href="steel-detailing-services.html">Steel detailing</a></li><li><a href="miscellaneous-steel-detailing-services.html">Miscellaneous steel</a></li><li><a href="steel-fabrication-drawings.html" aria-current="page">Steel fabrication drawings</a></li><li><a href="rebar-detailing.html">Rebar detailing</a></li><li><a href="precast-panel-detailing.html">Precast panel detailing</a></li><li><a href="cladding-detailing-service.html">Cladding detailing</a></li><li><a href="steel-staircase-handrail-detailing.html">Steel staircase detailing</a></li><li><a href="sheet-metal-detailing-services.html">Sheet metal detailing</a></li><li><a href="facade-detailing-services.html">Facade detailing</a></li><li><a href="curtain-wall-detailing-services.html">Curtain wall detailing</a></li></ul></li><li class="sv-tab"><button type="button" aria-expanded="false" aria-controls="tab-cad">CAD Services</button><ul class="sv-tab-menu" id="tab-cad"><li><a href="architectural-interior-detailing.html">Architectural interior detailing</a></li><li><a href="structural-engineering.html">Structural engineering</a></li><li><a href="cad-drafting-services.html">CAD drafting</a></li><li><a href="construction-documentations.html">Construction documentation</a></li><li><a href="shop-drawing-services.html">Shop drawings</a></li><li><a href="architectural-shop-drawing-services.html">Architectural shop drawings</a></li><li><a href="rebar-shop-drawing-services.html">Rebar shop drawings</a></li><li><a href="cad-shop-drawing-services.html">CAD shop drawings</a></li></ul></li><li class="sv-tab"><button type="button" aria-expanded="false" aria-controls="tab-bim">BIM</button><ul class="sv-tab-menu" id="tab-bim"><li><a href="bim-mep.html">BIM and MEP</a></li><li><a href="scan-to-bim.html">Scan to BIM</a></li><li><a href="mass-timber-building-services.html">Mass timber</a></li></ul></li></ul></nav>
 <section class="sv-sec sv-long" id="about-fabrication" aria-labelledby="long-h">
   <div class="sv-wrap sv-long-g">
     <nav class="sv-toc" aria-label="On this page">
@@ -1224,7 +1260,7 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
         <li><img src="images/home/logos/brands-img-7.webp" alt="Shimizu Corporation" width="162" height="84" loading="lazy"></li>
         <li><img src="images/home/logos/brands-img-18.webp" alt="Adani" width="162" height="84" loading="lazy"></li>
         <li><img src="images/home/logos/brands-img-1.webp" alt="TAV Construction" width="162" height="84" loading="lazy"></li>
-        <li><img src="images/home/logos/brands-img-19.webp" alt="Kajima India" width="162" height="84" loading="lazy"></li>
+        <li><img src="images/home/logos/brands-img-4.webp" alt="ASGC" width="162" height="84" loading="lazy"></li>
       </ul>
     </div>
   </div>
@@ -1534,6 +1570,58 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
     });
   }, { rootMargin: '-20% 0px -70% 0px' });
   Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+})();
+
+// Client logos: a row that drifts left on its own; drag, swipe, wheel or arrow keys move it either way
+(function () {
+  var list = document.querySelector('.sv-logos ul');
+  if (!list) return;
+  var wrap = document.createElement('div');
+  wrap.className = 'sv-marquee';
+  wrap.tabIndex = 0;
+  wrap.setAttribute('aria-label', 'Client logos, scroll sideways');
+  list.parentNode.insertBefore(wrap, list);
+  wrap.appendChild(list);
+  var orig = [].slice.call(list.children);
+  for (var k = 0; k < 2; k++) orig.forEach(function (li) {
+    var c = li.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelectorAll('img').forEach(function (i) { i.alt = ''; });
+    list.appendChild(c);
+  });
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused = false, resumeAt = 0, pos = 0, last = 0;
+  function setW() { return list.scrollWidth / 3; }
+  function wrapPos() { var w = setW(); if (!w) return; if (pos < w * 0.5) pos += w; else if (pos > w * 1.5) pos -= w; else return; wrap.scrollLeft = pos; }
+  function hold(ms) { resumeAt = performance.now() + (ms || 2500); }
+  requestAnimationFrame(function () { wrap.scrollLeft = setW(); pos = wrap.scrollLeft; });
+  function tick(t) {
+    var dt = last ? Math.min(t - last, 250) : 0; last = t;
+    if (!still && !paused && t > resumeAt) { pos += dt * 0.04; wrap.scrollLeft = pos; }
+    wrapPos();
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  wrap.addEventListener('scroll', function () { if (Math.abs(wrap.scrollLeft - pos) > 2) pos = wrap.scrollLeft; }, { passive: true });
+  wrap.addEventListener('mouseenter', function () { paused = true; });
+  wrap.addEventListener('mouseleave', function () { paused = false; });
+  wrap.addEventListener('wheel', function (e) {
+    var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+    if (!d) return;
+    e.preventDefault(); wrap.scrollLeft += d; hold();
+  }, { passive: false });
+  wrap.addEventListener('touchstart', function () { hold(4000); }, { passive: true });
+  var down = false, sx = 0, sl = 0;
+  wrap.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    down = true; sx = e.clientX; sl = wrap.scrollLeft; wrap.classList.add('is-drag'); wrap.setPointerCapture(e.pointerId);
+  });
+  wrap.addEventListener('pointermove', function (e) { if (down) { wrap.scrollLeft = sl - (e.clientX - sx); hold(); } });
+  function up() { down = false; wrap.classList.remove('is-drag'); hold(); }
+  wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', up);
+  wrap.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); wrap.scrollLeft += e.key === 'ArrowRight' ? 160 : -160; hold(4000); }
+  });
 })();
 
 </script>
