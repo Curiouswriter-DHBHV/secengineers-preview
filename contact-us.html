@@ -1055,9 +1055,14 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 }
 @media (prefers-reduced-motion: reduce) { .ct-in { animation-name: sv-fade; } .ct-f input, .ct-f select, .ct-f textarea { transition: none; } }
 .header-right .wwd-panel .wwd-title.wwd-plain { font-family: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif !important; font-weight: 400 !important; font-size: 24px !important; line-height: 1.2; letter-spacing: -0.005em; color: #fff !important; margin: 0 0 24px; text-transform: none; }
-/* What we do panel: one size on every page */
+/* What we do panel: larger type and wider columns */
 @media (min-width: 768px) {
-  html body .header-right .wwd-panel, html body .header-right .wwd-panel:has(.wwd-cols) { --edge: max(var(--gutter), calc((100vw - var(--container-width)) / 2 + var(--gutter))); width: min(100vw, calc(760px + 40px + var(--edge))); }
+  .header-right .wwd-panel { --edge: max(var(--gutter), calc((100vw - var(--container-width)) / 2 + var(--gutter))); width: min(100vw, calc(1020px + 40px + var(--edge))); }
+  .wwd-cols { column-gap: 40px; row-gap: 32px; }
+  .wwd-sub { margin-bottom: 14px; }
+  .header-right .wwd-panel .wwd-sub a { font-size: 20px; }
+  .header-right .wwd-panel .wwd-list a { font-size: 17px; line-height: 1.35; padding: 8px 0; gap: 14px; }
+  .header-right .wwd-panel h4.wwd-title:not(.wwd-stack), .header-right .wwd-panel h4.wwd-title:not(.wwd-stack) a, .header-right .wwd-panel h4.wwd-title.wwd-plain:not(.wwd-stack) { font-size: 36px !important; }
 }
 </style>
 </head>
