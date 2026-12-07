@@ -1331,6 +1331,7 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
     }
     more.hidden = shown >= items.length;
   }
+  if (!items.length) { list.outerHTML = '<p class="sm-count">Sample sheets for this category are being added.</p>'; more.hidden = true; return; }
   add();
   more.querySelector('button').addEventListener('click', add);
   var lb = document.getElementById('sm-lb'), pic = lb.querySelector('img'), cnt = lb.querySelector('.sm-lb-c'), cur = 0, from = null;
