@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>SEC Global Engineering | Home spin-off (draft)</title>
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16181D; --paper:#fff; --mist:#F4F4F2; --mute:#5A5E66; --line:#DEDEDA; --navy:#14284B;
+  --display:"Libre Caslon Display","Libre Caslon Text",Georgia,serif; --text:"Libre Caslon Text",Georgia,serif;
+  --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  --gut:clamp(16px,4vw,48px); --wrap:min(1280px,100% - 2 * var(--gut)); --r:24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 var(--text);color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance}
+h2{font-size:clamp(38px,5.6vw,76px);line-height:1.04;letter-spacing:-0.022em}
+h3{font-size:24px;line-height:1.2;letter-spacing:-0.005em}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.dark :focus-visible,.nav :focus-visible,.hero :focus-visible{outline-color:#fff}
+.wrap{width:var(--wrap);margin-inline:auto}
+section{scroll-margin-top:96px}
+.sec{padding-block:clamp(72px,10vw,144px)}
+.hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 48px;margin-bottom:clamp(32px,4vw,56px)}
+.hd p{max-width:36ch;color:var(--mute);font-size:19px}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--ink);color:#fff;padding:12px 16px}
+.skip:focus{top:12px}
+
+/* buttons: feedback on press */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:#fff;font:400 18px/1 var(--display);transition:transform 140ms var(--ease-out),background-color 180ms ease}
+.btn:active{transform:scale(0.97)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.glass{background:rgba(22,24,29,0.42);border:1px solid rgba(255,255,255,0.4);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--navy)}.btn.light:hover{background:var(--mist)}.btn.glass:hover{background:rgba(22,24,29,0.62)}}
+
+/* floating glass bar */
+.nav{position:fixed;z-index:40;top:max(12px,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(920px,100% - 24px);display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;color:#fff;background:rgba(22,24,29,0.82);border:1px solid rgba(255,255,255,0.18);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);box-shadow:0 12px 32px rgba(0,0,0,0.18)}
+.brand{display:flex;align-items:center;height:48px;padding:0 14px;border-radius:999px;background:#fff;margin-right:auto;overflow:hidden}
+.brand img{height:58px;width:auto;max-width:none;position:relative;top:2px}
+.nav .item{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;font:400 17px var(--display);transition:background-color 150ms ease,transform 140ms var(--ease-out)}
+.nav .item:active{transform:scale(0.97)}
+.nav .item[aria-expanded="true"]{background:rgba(255,255,255,0.16)}
+.nav .btn{min-height:44px;padding:0 20px}
+.nav .burger{display:none}
+
+/* menu panel grows from its trigger, exits the same way */
+.menu{position:fixed;z-index:39;top:84px;left:50%;translate:-50% 0;width:min(920px,100% - 24px);max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;border-radius:var(--r);padding:28px;color:#fff;background:rgba(22,24,29,0.9);border:1px solid rgba(255,255,255,0.16);-webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%);box-shadow:0 30px 70px rgba(0,0,0,0.35);opacity:0;visibility:hidden;transform:scale(0.96);transform-origin:var(--ox,50%) 0;transition:opacity 180ms var(--ease-out),transform 220ms var(--ease-out),visibility 0s linear 220ms}
+.menu.open{opacity:1;visibility:visible;transform:none;transition:opacity 180ms var(--ease-out),transform 220ms var(--ease-out),visibility 0s}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.menu h3{font-size:22px;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.18)}
+.menu li a{display:flex;align-items:center;min-height:38px;color:#E4E5E8;font-size:16px;line-height:1.3;padding-block:4px}
+@media (hover:hover) and (pointer:fine){.nav .item:hover{background:rgba(255,255,255,0.12)}.menu li a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}}
+
+/* hero: film inside a frame that settles inward as you scroll */
+.hero{position:relative;height:100svh;min-height:620px;color:#fff}
+.film{position:absolute;inset:0;overflow:hidden;background:var(--ink);transform-origin:50% 40%;will-change:transform}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 900ms ease}
+.film video.on{opacity:1}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.72),rgba(0,0,0,0.2) 55%,rgba(0,0,0,0.4))}
+.hero-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(32px,7vh,80px)}
+.hero h1{font-size:clamp(56px,11vw,168px);line-height:0.92;letter-spacing:-0.035em;max-width:9.5em}
+.hero h1 em{font-family:var(--text);letter-spacing:-0.04em}
+.hero-row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 48px;margin-top:28px}
+.hero-row p{max-width:48ch;font-size:clamp(17px,1.4vw,20px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero-in>*{animation:rise 700ms var(--ease-out) both}
+.hero-in>*+*{animation-delay:90ms}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes fade{from{opacity:0}}
+.pause{position:absolute;right:var(--gut);top:104px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(22,24,29,0.45);border:1px solid rgba(255,255,255,0.35);color:#fff;font-size:13px}
+
+/* the signature: drag from drawing to steel */
+.cmp{position:relative;aspect-ratio:2400/1082;border-radius:var(--r);overflow:hidden;background:var(--paper);border:1px solid var(--line);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.cmp .top{clip-path:inset(0 0 0 var(--p,50%));background:var(--paper)}
+.rail{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:var(--ink)}
+.grip{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(22,24,29,0.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.5);color:#fff;display:grid;place-items:center;font-size:18px;transition:transform 140ms var(--ease-out)}
+.cmp.drag .grip{transform:scale(0.92)}
+.cmp-range{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.cmp-range:focus-visible+.rail .grip{outline:2px solid var(--navy);outline-offset:4px}
+.seg-small{display:inline-flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font:400 17px var(--display);transition:transform 140ms var(--ease-out),background-color 150ms ease}
+.chip:active{transform:scale(0.97)}
+
+/* services: a rail you can throw */
+.svc{background:var(--mist)}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px max(var(--gut),calc((100% - 1280px)/2)) 20px;scroll-padding-inline:max(var(--gut),calc((100% - 1280px)/2));cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.track.drag a{pointer-events:none}
+.card{flex:0 0 min(380px,82vw);scroll-snap-align:start;background:var(--paper);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform 220ms var(--ease-out),box-shadow 220ms ease;user-select:none;-webkit-user-select:none}
+.card:active{transform:scale(0.985)}
+.card .pic{height:300px;padding:28px}
+.card img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.card div+div{padding:0 28px 28px}
+.card p{color:var(--mute);font-size:16px;margin-top:8px}
+@media (hover:hover) and (pointer:fine){.card:hover{box-shadow:0 18px 40px rgba(22,24,29,0.12);transform:translateY(-4px)}}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:20px;transition:transform 140ms var(--ease-out),opacity 150ms ease}
+.arrows button:active{transform:scale(0.94)}
+.arrows button:disabled{opacity:0.35;cursor:default}
+.also{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.also a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--paper);font-size:16px}
+
+/* projects: tiles that open into a sheet */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:240px;gap:12px}
+.tile{position:relative;overflow:hidden;border-radius:18px;grid-column:span 3;text-align:left;color:#fff;background:var(--ink);transition:transform 160ms var(--ease-out)}
+.tile:active{transform:scale(0.985)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease-out)}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,0.82));font:400 21px/1.2 var(--display)}
+.tile small{display:block;font:400 14px var(--text);color:#D9DADD}
+.tile.big{grid-column:span 6;grid-row:span 2}
+.tile.wide{grid-column:span 6}
+@media (hover:hover) and (pointer:fine){.tile:hover img{transform:scale(1.04)}}
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;color:var(--ink)}
+dialog::backdrop{background:transparent}
+.scrim{position:absolute;inset:0;background:rgba(10,11,14,0.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity 280ms var(--ease-out)}
+dialog.on .scrim{opacity:1}
+.sheet{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(860px,100vw - 32px);max-height:calc(100dvh - 48px);overflow:auto;background:var(--paper);border-radius:var(--r);box-shadow:0 40px 90px rgba(0,0,0,0.45);opacity:0}
+.sheet>img{width:100%;height:min(52vh,460px);object-fit:cover}
+.sheet-b{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px 28px 28px}
+.sheet h3{font-size:34px}
+.close{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:rgba(22,24,29,0.7);color:#fff;font-size:22px;line-height:1}
+
+/* process: segmented control with a sliding thumb */
+.proc{background:var(--ink);color:#fff}
+.proc .hd p{color:#C9CBD0}
+.seg{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,0.08);border-radius:999px;padding:6px}
+.seg::-webkit-scrollbar{display:none}
+.thumb{position:absolute;top:6px;bottom:6px;left:0;width:100px;background:#fff;border-radius:999px;transform-origin:0 50%;transition:transform 280ms var(--ease-drawer)}
+.seg button{position:relative;flex:1 0 auto;min-height:48px;padding:0 20px;border-radius:999px;font:400 18px var(--display);white-space:nowrap;color:#fff;transition:color 200ms ease}
+.seg button[aria-selected="true"]{color:var(--ink)}
+.panels{display:grid;margin-top:48px}
+.panel{grid-area:1/1;display:grid;grid-template-columns:auto 1fr;gap:16px 48px;align-items:start;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity 160ms ease,transform 200ms var(--ease-out),visibility 0s linear 200ms}
+.panel.on{opacity:1;visibility:visible;transform:none;transition:opacity 260ms var(--ease-out) 80ms,transform 300ms var(--ease-out) 80ms,visibility 0s}
+.panel b{font:400 clamp(96px,16vw,220px)/0.8 var(--display);letter-spacing:-0.04em;min-width:1.2em}
+.panel h3{font-size:clamp(32px,4vw,52px)}
+.panel p{margin-top:12px;max-width:44ch;font-size:20px;color:#D9DADD}
+
+/* faq */
+.faq-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:start}
+.q{border-bottom:1px solid var(--line)}.q h3{font-size:inherit}
+.q button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;padding:24px 0;font:400 clamp(21px,2vw,27px)/1.25 var(--display)}
+.q button::after{content:"+";font:300 30px/1 var(--text);transition:transform 220ms var(--ease-out)}
+.q button[aria-expanded="true"]::after{transform:rotate(45deg)}
+.a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 260ms var(--ease-out),visibility 0s linear 260ms}
+.a>div{overflow:hidden}
+.a p{padding:0 48px 24px 0;color:var(--mute)}
+.q h3:has(button[aria-expanded="true"])+.a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows 260ms var(--ease-out),visibility 0s}
+
+/* clients */
+.logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.logos li{background:var(--mist);border-radius:16px;display:grid;place-items:center;height:104px;padding:16px}
+.logos img{max-height:64px;max-width:120px;width:auto;mix-blend-mode:multiply}
+
+/* close + footer */
+.end{position:relative;overflow:hidden;color:#fff;background:var(--ink) url("../videos/poster-2.jpg") center/cover}
+.end::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.68)}
+.end>*{position:relative}
+.cta{padding-block:clamp(88px,12vw,168px) 72px;text-align:center}
+.cta h2{font-size:clamp(46px,8vw,120px);max-width:11ch;margin-inline:auto}
+.cta p{margin:24px auto 32px;max-width:40ch;font-size:20px}
+.cta .acts{justify-content:center}
+footer{border-top:1px solid rgba(255,255,255,0.2);padding-block:48px max(32px,env(safe-area-inset-bottom))}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+footer h3{font-size:20px;margin-bottom:8px}
+footer li a{display:flex;align-items:center;min-height:40px;color:#E2E3E6}
+footer small{display:block;margin-top:40px;color:#CFD1D5;font-size:15px}
+
+/* quiet reveal, once */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .tile,.tile.wide{grid-column:span 6}
+  .tile.big{grid-column:span 12}
+  .faq-g{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .nav .item,.nav .btn{display:none}
+  .nav .burger{display:inline-flex;background:rgba(255,255,255,0.14)}
+  /* phone: the menu is a bottom sheet you can drag away */
+  .menu{top:auto;bottom:0;left:0;translate:none;width:100%;max-height:84dvh;border-radius:var(--r) var(--r) 0 0;padding:0 20px max(24px,env(safe-area-inset-bottom));transform:translateY(100%);opacity:1;transition:transform 380ms var(--ease-drawer),visibility 0s linear 380ms}
+  .menu.open{transform:translateY(0);transition:transform 380ms var(--ease-drawer),visibility 0s}
+  .menu.drag{transition:none}
+  .handle{position:sticky;top:0;z-index:1;display:block;height:32px;margin:0 -20px 8px;touch-action:none;cursor:grab;background:rgb(22,24,29)}
+  .handle::after{content:"";position:absolute;left:50%;top:12px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,0.45)}
+  .cols{grid-template-columns:1fr}
+  .menu li a{min-height:44px}
+  .bento{grid-auto-rows:200px;gap:8px}
+  .tile,.tile.wide,.tile.big{grid-column:span 12}
+  .panel{grid-template-columns:1fr}
+  .card .pic{height:240px}
+  .cmp{aspect-ratio:4/3}
+  .cmp img{object-fit:cover}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .logos li{height:88px;padding:10px}
+  .fg{grid-template-columns:1fr}
+  footer li a{min-height:44px}
+}
+@media (min-width:761px){.handle{display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-in>*{animation-name:fade}
+  .js .rv{transform:none;transition:opacity 300ms ease}
+  .menu,.menu.open{transform:none}
+  .menu{opacity:0}.menu.open{opacity:1}
+  .menu,.menu.open{transition:opacity 200ms ease,visibility 0s}
+  .panel,.panel.on{transform:none}
+  .thumb,.tile img,.card{transition:none}
+  .card:hover,.tile:hover img{transform:none}
+}
+@media (prefers-reduced-transparency:reduce){.nav,.menu,.btn.glass,.grip{background:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){.nav,.menu{background:#000;border-color:#fff}}
+</style>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K6K6W37Q');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top"><img src="../images/logo-sec.webp" alt="SEC Global Engineering LLC"></a>
+  <a class="item" href="../aboutus.html">About us</a>
+  <button class="item" type="button" data-menu="m-do" aria-expanded="false" aria-controls="m-do">What we do</button>
+  <button class="item" type="button" data-menu="m-pf" aria-expanded="false" aria-controls="m-pf">Portfolio</button>
+  <a class="btn light" href="../contact-us.html">Contact</a>
+  <button class="item burger" type="button" data-menu="m-do" aria-expanded="false" aria-controls="m-do">Menu</button>
+</nav>
+<div class="menu" id="m-do"></div>
+<div class="menu" id="m-pf"></div>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="film" id="film">
+    <video muted playsinline preload="none" data-src="hero-2" poster="../videos/poster-2.jpg" class="on"></video>
+    <video muted playsinline preload="none" data-src="hero-3"></video>
+    <video muted playsinline preload="none" data-src="hero-4"></video>
+  </div>
+  <button class="pause" id="pause" type="button" aria-label="Pause background video">❚❚</button>
+  <div class="wrap hero-in">
+    <h1>We <em>detail</em> what gets built.</h1>
+    <div class="hero-row">
+      <p>Steel, rebar and precast detailing, BIM coordination, CAD drafting and shop drawings for architects, engineers, contractors and fabricators.</p>
+      <div class="acts"><a class="btn light" href="../contact-us.html">Get a Free Consultation</a><a class="btn glass" href="#services">What we do</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="model">
+  <div class="wrap">
+    <div class="hd rv"><h2>From linework<br>to steel.</h2><p>Drag across the frame to move between the linework and the coloured steel model.</p></div>
+    <div class="rv">
+      <div class="cmp" id="cmp">
+        <img src="../images/spinoff/model-frame-lines.webp" alt="Line drawing of a steel building frame">
+        <img class="top" src="../images/spinoff/model-frame.webp" alt="Steel frame model with columns, beams and foundations in separate colours">
+        <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50" aria-label="Reveal between line drawing and model">
+        <div class="rail" aria-hidden="true"><span class="grip">⇆</span></div>
+      </div>
+      <div class="seg-small"><button class="chip" type="button" data-to="100">Linework</button><button class="chip" type="button" data-to="50">Both</button><button class="chip" type="button" data-to="0">Model</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec svc" id="services">
+  <div class="wrap hd rv"><h2>Services</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous services">‹</button><button type="button" id="next-s" aria-label="Next services">›</button></div></div>
+  <div class="track rv" id="track"></div>
+  <div class="wrap"><ul class="also" id="also"></ul></div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="hd rv"><h2>Projects we have worked on</h2><p>Select a project to see it larger.</p></div>
+    <div class="bento rv" id="bento"></div>
+  </div>
+</section>
+
+<section class="sec proc dark" id="process">
+  <div class="wrap">
+    <div class="hd rv"><h2>How a project runs with us</h2><p>Six steps, from your first drawings to support on site.</p></div>
+    <div class="seg" role="tablist" aria-label="Project steps" id="seg"><span class="thumb" id="thumb" aria-hidden="true"></span></div>
+    <div class="panels" id="panels"></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq-g">
+    <div class="rv"><h2>Frequently asked questions</h2></div>
+    <div id="qs"></div>
+  </div>
+</section>
+
+<section class="sec" id="clients" style="padding-top:0">
+  <div class="wrap"><div class="hd rv"><h2>Our clientele</h2></div><ul class="logos rv" id="logos"></ul></div>
+</section>
+</main>
+
+<div class="end dark">
+  <div class="wrap cta">
+    <h2>Send us your project details</h2>
+    <p>The first consultation is free, and preliminary drawings are enough to begin.</p>
+    <div class="acts"><a class="btn light" href="../contact-us.html">Get a Free Consultation</a><a class="btn glass" href="mailto:info@secengineers.com?subject=Project%20inquiry">Email your drawings</a></div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <div class="fg" id="fg"></div>
+      <small>© 2026 SEC Global Engineering LLC</small>
+    </div>
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="d-t">
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet">
+    <img id="d-i" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+    <button class="close" type="button" id="d-x" aria-label="Close">×</button>
+    <div class="sheet-b"><div><h3 id="d-t"></h3><p id="d-p"></p></div><a class="btn" id="d-a" href="#">See the related service</a></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+document.documentElement.classList.add('js');
+var S='../', $=function(i){return document.getElementById(i)};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+var phone=matchMedia('(max-width: 760px)');
+function el(t,a,h){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
+
+/* ---------- spring: Apple's damping ratio + response, interruptible, velocity aware ---------- */
+function spring(from,to,v,zeta,response,step,done){
+  var w=2*Math.PI/response,x=from,last=null,id;
+  function tick(t){
+    if(last===null)last=t;
+    var dt=Math.min((t-last)/1000,1/30);last=t;
+    for(var i=0;i<4;i++){v+=(-w*w*(x-to)-2*zeta*w*v)*dt/4;x+=v*dt/4}
+    if(Math.abs(x-to)<0.1&&Math.abs(v)<1){step(to);if(done)done();return}
+    step(x);id=requestAnimationFrame(tick);
+  }
+  id=requestAnimationFrame(tick);
+  return function(){cancelAnimationFrame(id)};
+}
+function project(v){var d=0.99;return v/1000*d/(1-d)}
+function velocity(h){if(h.length<2)return 0;var a=h[0],b=h[h.length-1];return b.t-a.t>0?(b.x-a.x)/(b.t-a.t)*1000:0}
+function push(h,x){var t=performance.now();h.push({x:x,t:t});while(h.length>1&&t-h[0].t>100)h.shift()}
+
+/* ---------- menus ---------- */
+var DO={'Detailing':[['steel-detailing-services','Steel Detailing'],['miscellaneous-steel-detailing-services','Miscellaneous Steel'],['steel-fabrication-drawings','Steel Fabrication Drawings'],['rebar-detailing','Rebar Detailing'],['precast-panel-detailing','Precast Panel Detailing'],['cladding-detailing-service','Cladding Detailing'],['steel-staircase-handrail-detailing','Steel Staircase Detailing'],['sheet-metal-detailing-services','Sheet Metal Detailing'],['facade-detailing-services','Facade Detailing'],['curtain-wall-detailing-services','Curtain Wall Detailing']],
+'CAD Services':[['architectural-interior-detailing','Architectural Interior Detailing'],['structural-engineering','Structural Engineering'],['cad-drafting-services','CAD Drafting'],['construction-documentations','Construction Documentation'],['shop-drawing-services','Shop Drawings'],['architectural-shop-drawing-services','Architectural Shop Drawing'],['rebar-shop-drawing-services','Rebar Shop Drawing'],['cad-shop-drawing-services','CAD Shop Drawing']],
+'BIM':[['bim-mep','BIM & MEP'],['scan-to-bim','Scan to BIM'],['mass-timber-building-services','Mass Timber'],['global-presence','Global Presence'],['aboutus','About us'],['contact-us','Contact']]};
+var PF={'Drawings and models':[['architectural-samples','Architectural'],['structural-samples','Structural'],['bim-samples','BIM'],['shop-drawing-samples','Shop Drawing'],['steel-fabrication-drawings-samples','Steel Fabrication Drawings'],['steel-fabrication-3dview-samples','Steel Fabrication 3D View'],['pre-cast-panel-detailing-samples','Precast Panel Detailing'],['rebar-detailing-samples','Rebar Detailing'],['pre-engineering-building-samples','Pre-Engineering Building']],
+'MEP':[['electrical-engineering-samples','Electrical Engineering'],['hvac-samples','HVAC'],['plumbing-piping-samples','Plumbing Piping'],['fire-samples','Fire']],
+'Rendering':[['exterior-3d-rendering-samples','Exterior 3D Rendering'],['interior-3d-rendering-samples','Interior 3D Rendering']]};
+function cols(data,dir){return Object.keys(data).map(function(k){return '<div><h3>'+k+'</h3><ul>'+data[k].map(function(i){return '<li><a href="'+S+dir+i[0]+'.html">'+i[1]+'</a></li>'}).join('')+'</ul></div>'}).join('')}
+function fillMenus(){
+  $('m-do').innerHTML='<span class="handle" aria-hidden="true"></span><div class="cols">'+cols(DO,'')+'</div>'+(phone.matches?'<div class="cols" style="margin-top:24px">'+cols(PF,'portfolio/')+'</div>':'');
+  $('m-pf').innerHTML='<span class="handle" aria-hidden="true"></span><div class="cols">'+cols(PF,'portfolio/')+'</div>';
+}
+fillMenus();phone.addEventListener('change',function(){closeMenu();fillMenus()});
+var openBtn=null;
+function closeMenu(refocus){
+  if(!openBtn)return;
+  var m=$(openBtn.dataset.menu);m.classList.remove('open','drag');m.style.transform='';
+  openBtn.setAttribute('aria-expanded','false');if(refocus)openBtn.focus();openBtn=null;
+  document.documentElement.style.overflow='';
+}
+document.querySelectorAll('[data-menu]').forEach(function(b){
+  b.addEventListener('click',function(e){
+    var same=openBtn===b;closeMenu();if(same)return;
+    var m=$(b.dataset.menu),r=b.getBoundingClientRect();
+    if(!phone.matches){var w=Math.min(920,innerWidth-24);m.style.setProperty('--ox',(r.left+r.width/2-(innerWidth-w)/2)+'px')}
+    else document.documentElement.style.overflow='hidden';
+    openBtn=b;b.setAttribute('aria-expanded','true');m.classList.add('open');
+    if(e.detail===0){var a=m.querySelector('a');setTimeout(function(){a.focus()},30)}
+  });
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu(true)});
+document.addEventListener('pointerdown',function(e){if(openBtn&&!e.target.closest('.menu,.nav'))closeMenu()});
+/* phone sheet: drag the handle down, flick or pass a third to dismiss */
+document.querySelectorAll('.menu').forEach(function(m){
+  var y0=null,h=[],dy=0;
+  m.addEventListener('pointerdown',function(e){if(!e.target.classList.contains('handle'))return;y0=e.clientY;dy=0;h=[];m.setPointerCapture(e.pointerId);m.classList.add('drag')});
+  m.addEventListener('pointermove',function(e){if(y0===null)return;var d=e.clientY-y0;dy=d>0?d:d*0.15;push(h,e.clientY);m.style.transform='translateY('+dy+'px)'});
+  function up(){if(y0===null)return;y0=null;m.classList.remove('drag');if(dy+project(velocity(h))>m.offsetHeight/3)closeMenu();else m.style.transform=''}
+  m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);
+});
+
+/* ---------- hero film ---------- */
+(function(){
+  var v=[].slice.call($('film').querySelectorAll('video')),i=0,paused=reduce.matches,btn=$('pause');
+  var small=innerWidth<900?'-720':'';
+  function load(x){if(!x.src)x.src=S+'videos/'+x.dataset.src+small+'.mp4'}
+  function play(){load(v[i]);var p=v[i].play();if(p)p.catch(function(){})}
+  function ui(){btn.textContent=paused?'▶':'❚❚';btn.setAttribute('aria-label',(paused?'Play':'Pause')+' background video')}
+  v.forEach(function(x){x.addEventListener('ended',function(){var old=v[i];i=(i+1)%v.length;v[i].currentTime=0;play();v[i].classList.add('on');old.classList.remove('on')})});
+  btn.addEventListener('click',function(){paused=!paused;if(paused)v[i].pause();else play();ui()});
+  ui();if(!paused)play();
+  /* frame settles inward as the page leaves the hero */
+  var film=$('film'),tick=false;
+  addEventListener('scroll',function(){
+    if(tick||reduce.matches)return;tick=true;
+    requestAnimationFrame(function(){tick=false;var p=Math.min(1,scrollY/(innerHeight*0.8));film.style.transform='scale('+(1-p*0.06)+')';film.style.borderRadius=(p*32)+'px'});
+  },{passive:true});
+})();
+
+/* ---------- compare: 1:1 drag, momentum, spring ---------- */
+(function(){
+  var box=$('cmp'),range=$('cmp-range'),pos=50,stop=null,h=[],down=false,sx=0,offset=0;
+  function set(p){pos=p;var c=Math.max(0,Math.min(100,p));box.style.setProperty('--p',c+'%');range.value=Math.round(c)}
+  function go(to,v,z){if(stop)stop();if(reduce.matches){set(to);return}stop=spring(pos,to,v||0,z||1,0.4,set)}
+  function pct(x){var r=box.getBoundingClientRect();return (x-r.left)/r.width*100}
+  box.addEventListener('pointerdown',function(e){
+    if(stop)stop();down=true;h=[];box.setPointerCapture(e.pointerId);box.classList.add('drag');
+    var at=pct(e.clientX),onGrip=Math.abs(at-pos)*box.clientWidth/100<32;
+    offset=onGrip?pos-at:0;if(!onGrip)set(at);push(h,pos);
+  });
+  box.addEventListener('pointermove',function(e){
+    if(!down)return;var p=pct(e.clientX)+offset;
+    if(p<0)p=p*0.2;if(p>100)p=100+(p-100)*0.2;
+    set(p);push(h,p);
+  });
+  function up(){
+    if(!down)return;down=false;box.classList.remove('drag');
+    var v=velocity(h),end=Math.max(8,Math.min(92,pos+project(v)));
+    if(Math.abs(v)>20||pos<0||pos>100)go(end,v,0.8);
+  }
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  range.addEventListener('input',function(){if(stop)stop();set(+range.value)});
+  document.querySelectorAll('[data-to]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.to)})});
+})();
+
+/* ---------- services rail ---------- */
+[['steel-detailing-services','model-building','Steel detailing','Shop and erection drawings with Tekla models.'],
+['steel-fabrication-drawings','dwg-piece','Steel fabrication drawings','Member and assembly drawings with fabrication files.'],
+['rebar-detailing','dwg-rebar','Rebar detailing','Placing drawings and bar schedules.'],
+['precast-panel-detailing','dwg-precast','Precast panel detailing','Panel elevations, reinforcement and embeds.'],
+['facade-detailing-services','model-facade','Facade detailing','Panel layouts, fixings and joints.'],
+['bim-mep','model-section','BIM and MEP coordination','Coordinated models with clash checks.'],
+['scan-to-bim','model-scan','Scan to BIM','Point cloud to Revit model.'],
+['structural-engineering','model-structural','Structural support','Analysis and connection coordination support.']
+].forEach(function(s){$('track').appendChild(el('a',{class:'card',href:S+s[0]+'.html',draggable:'false'},'<div class="pic"><img src="'+S+'images/spinoff/'+s[1]+'.webp" alt="" loading="lazy"></div><div><h3>'+s[2]+'</h3><p>'+s[3]+'</p></div>'))});
+[['miscellaneous-steel-detailing-services','Miscellaneous steel'],['steel-staircase-handrail-detailing','Stairs and handrails'],['rebar-shop-drawing-services','Rebar shop drawings'],['curtain-wall-detailing-services','Curtain wall'],['cladding-detailing-service','Cladding'],['sheet-metal-detailing-services','Sheet metal'],['cad-drafting-services','CAD drafting'],['shop-drawing-services','Shop drawings'],['construction-documentations','Construction documentation'],['architectural-interior-detailing','Interior detailing'],['mass-timber-building-services','Mass timber']].forEach(function(a){$('also').appendChild(el('li',{},'<a href="'+S+a[0]+'.html">'+a[1]+'</a>'))});
+(function(){
+  var t=$('track'),prev=$('prev'),next=$('next-s'),stop=null,down=false,moved=false,x0=0,s0=0,h=[];
+  function step(){return t.firstElementChild.offsetWidth+20}
+  function ends(){prev.disabled=t.scrollLeft<4;next.disabled=t.scrollLeft>t.scrollWidth-t.clientWidth-4}
+  prev.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:reduce.matches?'auto':'smooth'})});
+  next.addEventListener('click',function(){t.scrollBy({left:step(),behavior:reduce.matches?'auto':'smooth'})});
+  t.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends();
+  /* mouse drag; touch keeps the browser's own momentum */
+  t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;if(stop){stop();stop=null}down=true;moved=false;x0=e.clientX;s0=t.scrollLeft;h=[]});
+  addEventListener('pointermove',function(e){if(!down)return;var d=e.clientX-x0;if(!moved&&Math.abs(d)<10)return;moved=true;t.classList.add('drag');t.scrollLeft=s0-d;push(h,t.scrollLeft)});
+  addEventListener('pointerup',function(){
+    if(!down)return;down=false;if(!moved)return;
+    var v=velocity(h),max=t.scrollWidth-t.clientWidth,goal=t.scrollLeft+project(v),s=step();
+    goal=Math.max(0,Math.min(max,Math.round(goal/s)*s));
+    if(reduce.matches){t.scrollLeft=goal;t.classList.remove('drag');return}
+    stop=spring(t.scrollLeft,goal,v,1,0.45,function(x){t.scrollLeft=x},function(){t.classList.remove('drag')});
+  });
+  t.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true);
+})();
+
+/* ---------- projects: tile grows into a sheet and returns to its tile ---------- */
+var P=[['lachlan-bridge','Lachlan Bridge','Steel fabrication drawings','steel-fabrication-drawings','big'],
+['hong-kong-metro','Hong Kong Metro','Hong Kong','bim-mep',''],
+['hk-airport-link-bridge','Airport Link Bridge','Hong Kong','steel-detailing-services',''],
+['canberra-metro','Canberra Metro','Australia','shop-drawing-services',''],
+['collins-street','Collins Street','Australia','facade-detailing-services',''],
+['w-hotel-dubai','W Hotel','Dubai','cladding-detailing-service','wide'],
+['university-of-waikato','University of Waikato','New Zealand','shop-drawing-services','wide'],
+['nz-convention-centre','Convention Center','New Zealand','curtain-wall-detailing-services',''],
+['yas-island-theme-park','Yas Island Theme Park','Abu Dhabi','steel-detailing-services',''],
+['auckland-airport','International Airport','Auckland','steel-fabrication-drawings',''],
+['auckland-zoo','Auckland Zoo','New Zealand','shop-drawing-services','']];
+(function(){
+  var dlg=$('dlg'),sheet=$('sheet'),from=null,anim=null,closing=false;
+  function frame(tile){var a=tile.getBoundingClientRect(),b=sheet.getBoundingClientRect();
+    return 'translate('+(a.left+a.width/2-(b.left+b.width/2))+'px,'+(a.top+a.height/2-(b.top+b.height/2))+'px) scale('+(a.width/b.width)+')'}
+  P.forEach(function(p){
+    var b=el('button',{type:'button',class:'tile '+p[4],'aria-haspopup':'dialog'},'<img src="'+S+'images/home/projects/'+p[0]+'.jpg" alt="" loading="lazy"><span>'+p[1]+'<small>'+p[2]+'</small></span>');
+    b.addEventListener('click',function(){
+      from=b;closing=false;$('d-i').src=S+'images/home/projects/'+p[0]+'.jpg';$('d-i').alt=p[1];$('d-t').textContent=p[1];$('d-p').textContent=p[2];$('d-a').href=S+p[3]+'.html';
+      dlg.showModal();requestAnimationFrame(function(){
+        dlg.classList.add('on');sheet.style.opacity=1;
+        anim=sheet.animate(reduce.matches?[{opacity:0},{opacity:1}]:[{transform:frame(b),opacity:0.4},{transform:'none',opacity:1}],{duration:reduce.matches?200:420,easing:'cubic-bezier(0.32,0.72,0,1)'});
+      });
+    });
+    $('bento').appendChild(b);
+  });
+  function close(){
+    if(closing||!dlg.open)return;closing=true;
+    var now=getComputedStyle(sheet).transform;if(anim)anim.cancel();dlg.classList.remove('on');
+    anim=sheet.animate(reduce.matches?[{opacity:1},{opacity:0}]:[{transform:now,opacity:1},{transform:frame(from),opacity:0}],{duration:reduce.matches?150:300,easing:'cubic-bezier(0.32,0.72,0,1)',fill:'forwards'});
+    anim.onfinish=function(){sheet.style.opacity=0;dlg.close();anim.cancel();closing=false;from.focus()};
+  }
+  $('d-x').addEventListener('click',close);$('scrim').addEventListener('click',close);
+  dlg.addEventListener('cancel',function(e){e.preventDefault();close()});
+})();
+
+/* ---------- process ---------- */
+(function(){
+  var steps=[['Input review','We read your drawings, specifications and any scan data, and list our questions.'],['Agree the basis','We set out scope, level of detail, naming and file formats.'],['Model and draft','Detailers build the model or drawing set to your standards.'],['Check','The package gets an independent QA check, with clash checks where they apply.'],['Issue','Drawings, models, schedules and fabrication files are sent in the agreed formats.'],['Revise and support','We update the package and help with questions from the workshop or site.']];
+  var seg=$('seg'),thumb=$('thumb'),tabs=[],panels=[],cur=0;
+  steps.forEach(function(s,i){
+    var t=el('button',{type:'button',role:'tab',id:'t'+i,'aria-controls':'p'+i},s[0]);
+    var p=el('div',{class:'panel',role:'tabpanel',id:'p'+i,'aria-labelledby':'t'+i},'<b aria-hidden="true">'+(i+1)+'</b><div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>');
+    t.addEventListener('click',function(){pick(i)});
+    t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();var n=(i+d+steps.length)%steps.length;pick(n);tabs[n].focus()}});
+    seg.appendChild(t);$('panels').appendChild(p);tabs.push(t);panels.push(p);
+  });
+  function place(){var t=tabs[cur];thumb.style.transform='translateX('+t.offsetLeft+'px) scaleX(1)';thumb.style.width=t.offsetWidth+'px'}
+  function pick(i){
+    cur=i;tabs.forEach(function(t,n){t.setAttribute('aria-selected',n===i);t.tabIndex=n===i?0:-1;panels[n].classList.toggle('on',n===i)});place();
+    seg.scrollTo({left:tabs[i].offsetLeft-(seg.clientWidth-tabs[i].offsetWidth)/2,behavior:reduce.matches?'auto':'smooth'});
+  }
+  pick(0);addEventListener('resize',place);if(document.fonts)document.fonts.ready.then(place);
+})();
+
+/* ---------- faq, logos, footer ---------- */
+[['What do you need from us to get started?','Your design drawings, specifications and the standards you work to are the best starting point. For scan to BIM, please include the point cloud. We agree scope, level of detail and file formats with you before modelling begins.'],
+['Which file formats can you send?','We can issue DWG, DXF, PDF, IFC, Revit and Navisworks files, along with NC, DSTV or CNC data, bills of material and takeoff reports. We agree which ones you need at the start.'],
+['Which standards do you work to?','We work with AISC, AS/NZS, BS, Eurocode, ACI, ASTM, CISC, RCSC, CRSI, ISO and ANSI references, depending on where your project is and what your specification asks for.'],
+['What software does your team use?','Tekla Structures, Advance Steel, Revit, AutoCAD, Navisworks, RebarCAD, SolidWorks, Autodesk Inventor and STAAD Pro are among them. If you rely on a particular tool, tell us early.'],
+['Can you support our in-house drawing office?','Yes. You set the scope, standards and review points, and our detailers prepare and check drawings alongside your team.']
+].forEach(function(q,i){
+  var d=el('div',{class:'q'},'<h3><button type="button" aria-expanded="false" aria-controls="a'+i+'">'+q[0]+'</button></h3><div class="a" id="a'+i+'"><div><p>'+q[1]+'</p></div></div>');
+  var b=d.querySelector('button');
+  b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+  $('qs').appendChild(d);
+});
+[[3,'AECOM'],[2,'Habtoor Leighton Group'],[7,'Shimizu Corporation'],[18,'Adani'],[6,'ISRO'],[1,'TAV Construction'],[4,'ASGC'],[19,'Kajima India'],[20,'Arvind'],[8,'Amneal'],[22,'JML Facades'],[15,'Weigand Associates']].forEach(function(l){$('logos').appendChild(el('li',{},'<img src="'+S+'images/home/logos/brands-img-'+l[0]+'.webp" alt="'+l[1]+'" loading="lazy">'))});
+$('fg').innerHTML=Object.keys(DO).map(function(k){return '<div><h3>'+k+'</h3><ul>'+DO[k].map(function(i){return '<li><a href="'+S+i[0]+'.html">'+i[1]+'</a></li>'}).join('')+'</ul></div>'}).join('');
+
+/* ---------- reveal once ---------- */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+}else document.querySelectorAll('.rv').forEach(function(n){n.classList.add('in')});
+})();
+</script>
+</body>
+</html>
