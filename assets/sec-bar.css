@@ -9,8 +9,8 @@
 .sb,.sb-menu{font-family:var(--sb-text);font-weight:400;letter-spacing:normal;text-transform:none;text-align:left;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 .sb{position:fixed;z-index:1001;top:max(12px,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(940px,100% - 24px);display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;color:var(--sb-paper);background:var(--sb-glass);border:1px solid var(--sb-edge);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);box-shadow:0 12px 36px var(--sb-shade);line-height:1}
 .sb a,.sb-menu a{text-decoration:none}
-.sb .sb-brand{display:flex;align-items:center;flex:0 0 auto;height:48px;padding:0 12px 0 16px;border-radius:999px;background:transparent;margin-right:auto}
-.sb .sb-brand img{display:block;height:34px;width:auto;max-width:none}
+.sb .sb-brand{display:flex;align-items:center;flex:0 0 auto;height:48px;padding:0 8px 0 14px;border-radius:999px;background:transparent;margin-right:auto}
+.sb .sb-brand img{display:block;height:44px;width:auto;max-width:none}
 .sb .sb-item{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--sb-paper);font:400 17px/1 var(--sb-display);cursor:pointer;touch-action:manipulation;transition:background-color 150ms ease,transform 120ms var(--sb-out)}
 .sb .sb-item:active{transform:scale(0.96)}
 .sb .sb-item[aria-expanded="true"]{background:var(--sb-wash)}
@@ -31,7 +31,7 @@
 .sb-menu li a{display:flex;align-items:center;min-height:38px;padding:4px 0;color:var(--sb-soft);font:400 16px/1.3 var(--sb-text)}
 .sb-menu .sb-extra,.sb-menu .sb-handle,.sb-menu .sb-top{display:none}
 .sb .sb-item{white-space:nowrap}
-@media (min-width:761px) and (max-width:980px){.sb .sb-item{padding:0 9px;font-size:15px}.sb .sb-brand{padding:0 6px 0 10px}.sb .sb-brand img{height:26px}}
+@media (min-width:761px) and (max-width:980px){.sb .sb-item{padding:0 9px;font-size:15px}.sb .sb-brand{padding:0 4px 0 10px}.sb .sb-brand img{height:34px}}
 
 /* solid pill buttons */
 .sb-acts{display:flex;flex-wrap:wrap;gap:12px}
@@ -81,5 +81,6 @@
 @media print{.sb,.sb-menu{display:none}}
 
 /* the logo is drawn for dark backgrounds, so the footers drop their white box */
-html body .footer-brand img,html body .sv-foot .site-footer .footer-brand img,html body .site-footer .footer-brand img{display:block;width:260px;max-width:100%;height:auto;padding:0;background:transparent;border-radius:0;filter:none}
-@media (max-width:760px){.sb .sb-brand{padding-left:12px}.sb .sb-brand img{height:30px}}
+html body .footer-brand img,html body .sv-foot .site-footer .footer-brand img,html body .site-footer .footer-brand img{display:block;width:320px;max-width:100%;height:auto;padding:0;background:transparent;border-radius:0;filter:none}
+@media (max-width:760px){.sb .sb-brand{padding-left:12px}.sb .sb-brand img{height:auto;width:min(206px,100vw - 140px)}}
+@media (min-width:861px) and (max-width:980px){.sb .sb-brand img{height:40px}}
