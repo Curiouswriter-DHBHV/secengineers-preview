@@ -1226,26 +1226,23 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 @media (max-width: 420px) {
   .wwd-cols, .wwd-sectors { grid-template-columns: minmax(0, 1fr); }
 }
-/* welcome section, built from the page's own parts: the ink title band of the process section, the stone ground of "next steps", the white drawing tile of the services grid */
-.mid .ab { min-height: 0; padding: 0; background: #F1F1EF; }
-.ab-band { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px max(var(--gut), calc((100% - 1336px) / 2)); background: var(--ink); color: #fff; }
-.mid .ab-band h2 { color: #fff; font-size: clamp(32px, 3.6vw, 54px); line-height: 1.05; }
-.mid .ab-g { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; padding: 80px 0; }
+/* welcome section, built from the page's own parts: the Projects heading row, the stone ground of "next steps", the white drawing tile of the services grid */
+.mid .ab { min-height: 0; padding: 88px 0 80px; background: #F1F1EF; }
+.mid .ab .hd h2 { max-width: none; }
+.mid .ab-g { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
 .mid .ab-lead { font-family: var(--serif); font-size: clamp(24px, 2.15vw, 31px); line-height: 1.45; text-wrap: pretty; }
-.mid .ab-tx p + p { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--hair); font-size: 18px; line-height: 1.7; color: var(--mute); }
 .mid .ab-fig { position: relative; margin: 0; background: #fff; border: 1px solid var(--hair); }
 .ab-view { position: relative; overflow: hidden; padding: 24px; }
 .ab-view img { display: block; width: 100%; height: auto; }
 .mid .ab-fig figcaption { padding: 18px 24px; border-top: 1px solid var(--hair); font: 400 clamp(20px, 1.6vw, 24px)/1.3 var(--serif); }
-@media (max-width: 999px) { .mid .ab-g { grid-template-columns: 1fr; gap: 40px; padding: 56px 0 64px; } }
-@media (max-width: 639px) { .ab-band { flex-wrap: wrap; gap: 14px; padding-top: 24px; padding-bottom: 24px; } .ab-view { padding: 12px; } .mid .ab-fig figcaption { padding: 14px 16px; } }
+@media (max-width: 999px) { .mid .ab-g { grid-template-columns: 1fr; gap: 40px; } .mid .ab { padding: 56px 0 64px; } }
+@media (max-width: 639px) { .ab-view { padding: 12px; } .mid .ab-fig figcaption { padding: 14px 16px; } }
 /* one entrance, once: a warm datum line crosses the sheet and leaves the model behind it, then the text settles */
 .ab-view img { clip-path: inset(0); transition: clip-path 1100ms var(--io); }
 .ab-scan { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; border-right: 2px solid var(--warm); transform: translateX(0); opacity: 0; pointer-events: none; }
 .ab.ab-in .ab-scan { animation: ab-scan 1100ms var(--io); }
 @keyframes ab-scan { 0% { transform: translateX(-100%); opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(0); opacity: 0; } }
 .ab-tx > p { transition: transform 600ms var(--ease) 200ms, opacity 400ms ease 200ms; }
-.ab-tx > p + p { transition-delay: 300ms; }
 .ab.ab-wait .ab-view img, .ab.ab-wait .ab-tx > p { transition: none; }
 .ab.ab-wait .ab-view img { clip-path: inset(0 100% 0 0); }
 .ab.ab-wait .ab-tx > p { transform: translateY(18px); opacity: 0; }
@@ -1253,14 +1250,13 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 
 <main class="mid">
 <section class="ab" id="welcome" aria-labelledby="ab-h">
-  <div class="ab-band">
+  <div class="wrap hd">
     <h2 id="ab-h">Welcome to <em>SEC Global Engineering</em></h2>
     <a class="lnk" href="aboutus.html">About us</a>
   </div>
   <div class="wrap ab-g">
     <div class="ab-tx">
       <p class="ab-lead">We provide steel, rebar and precast detailing, BIM coordination, CAD drafting and shop drawings for architects, engineers, contractors and fabricators. Our team prepares each package to your standards and supports you from the first review through to site.</p>
-      <p>Detailers work in Tekla Structures, Revit and AutoCAD. Files go out as DWG, PDF, IFC or NC, depending on what your workshop uses.</p>
     </div>
     <figure class="ab-fig">
       <div class="ab-view">
