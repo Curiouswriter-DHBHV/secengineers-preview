@@ -1226,52 +1226,51 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 @media (max-width: 420px) {
   .wwd-cols, .wwd-sectors { grid-template-columns: minmax(0, 1fr); }
 }
-/* welcome section: framed picture on the left, introduction on the right; the warm rule at the top separates it from the hero */
-.mid .ab { min-height: 0; padding: 96px 0; background: var(--stone); border-top: 6px solid var(--warm); border-bottom: 1px solid var(--hair); overflow: hidden; }
-.mid .ab-g { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-.ab-pic { position: relative; padding: 48px 0 48px 48px; }
-.ab-block { position: absolute; left: 0; top: 0; bottom: 0; width: 38%; background: var(--warm); }
-.mid .ab figure { position: relative; margin: 0; }
-.mid .ab figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.ab-c { position: absolute; width: 40px; height: 40px; border: 0 solid #fff; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5)); }
-.ab-tl { left: 24px; top: 24px; border-top-width: 3px; border-left-width: 3px; }
-.ab-br { right: 24px; bottom: 24px; border-right-width: 3px; border-bottom-width: 3px; }
-.mid .ab h2 { margin: 0 0 24px; font-size: clamp(38px, 4.2vw, 62px); line-height: 1.06; letter-spacing: -0.02em; }
-.mid .ab h2 .ab-wel { display: block; margin-bottom: 8px; font-size: 0.56em; color: var(--warm); letter-spacing: 0; }
-.mid .ab-tx p { max-width: 54ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.7; color: #33373E; }
-.mid .ab-tx p + p { margin-top: 20px; }
-@media (max-width: 999px) { .mid .ab-g { grid-template-columns: 1fr; gap: 40px; } }
-@media (max-width: 639px) { .mid .ab { padding: 56px 0 64px; } .ab-pic { padding: 24px 0 24px 20px; } .ab-c { width: 28px; height: 28px; } .ab-tl { left: 14px; top: 14px; } .ab-br { right: 14px; bottom: 14px; } }
-/* one entrance, once: the block slides out from behind the picture, the corners close in, then the text follows */
-.mid .ab figure img { transition: clip-path 800ms var(--ease), opacity 400ms ease; clip-path: inset(0); }
-.ab-block { transition: transform 700ms var(--ease) 150ms, opacity 300ms ease 150ms; }
-.ab-c { transition: transform 500ms var(--ease) 450ms, opacity 300ms ease 450ms; }
-.ab-tx > p { transition: transform 600ms var(--ease), opacity 400ms ease; }
-.ab-tx > :nth-child(2) { transition-delay: 70ms; }
-.ab-tx > :nth-child(3) { transition-delay: 140ms; }
-.ab.ab-wait figure img, .ab.ab-wait .ab-block, .ab.ab-wait .ab-c, .ab.ab-wait .ab-tx > p { transition: none; }
-.ab.ab-wait figure img { clip-path: inset(0 100% 0 0); }
-.ab.ab-wait .ab-block { transform: translateX(48px); opacity: 0; }
-.ab.ab-wait .ab-tl { transform: translate(-14px, -14px); opacity: 0; }
-.ab.ab-wait .ab-br { transform: translate(14px, 14px); opacity: 0; }
+/* welcome section, built from the page's own parts: the ink title band of the process section, the stone ground of "next steps", the white drawing tile of the services grid */
+.mid .ab { min-height: 0; padding: 0; background: #F1F1EF; }
+.ab-band { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px max(var(--gut), calc((100% - 1336px) / 2)); background: var(--ink); color: #fff; }
+.mid .ab-band h2 { color: #fff; font-size: clamp(32px, 3.6vw, 54px); line-height: 1.05; }
+.mid .ab-g { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; padding: 80px 0; }
+.mid .ab-lead { font-family: var(--serif); font-size: clamp(24px, 2.15vw, 31px); line-height: 1.45; text-wrap: pretty; }
+.mid .ab-tx p + p { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--hair); font-size: 18px; line-height: 1.7; color: var(--mute); }
+.mid .ab-fig { position: relative; margin: 0; background: #fff; border: 1px solid var(--hair); }
+.ab-view { position: relative; overflow: hidden; padding: 24px; }
+.ab-view img { display: block; width: 100%; height: auto; }
+.mid .ab-fig figcaption { padding: 18px 24px; border-top: 1px solid var(--hair); font: 400 clamp(20px, 1.6vw, 24px)/1.3 var(--serif); }
+@media (max-width: 999px) { .mid .ab-g { grid-template-columns: 1fr; gap: 40px; padding: 56px 0 64px; } }
+@media (max-width: 639px) { .ab-band { flex-wrap: wrap; gap: 14px; padding-top: 24px; padding-bottom: 24px; } .ab-view { padding: 12px; } .mid .ab-fig figcaption { padding: 14px 16px; } }
+/* one entrance, once: a warm datum line crosses the sheet and leaves the model behind it, then the text settles */
+.ab-view img { clip-path: inset(0); transition: clip-path 1100ms var(--io); }
+.ab-scan { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; border-right: 2px solid var(--warm); transform: translateX(0); opacity: 0; pointer-events: none; }
+.ab.ab-in .ab-scan { animation: ab-scan 1100ms var(--io); }
+@keyframes ab-scan { 0% { transform: translateX(-100%); opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(0); opacity: 0; } }
+.ab-tx > p { transition: transform 600ms var(--ease) 200ms, opacity 400ms ease 200ms; }
+.ab-tx > p + p { transition-delay: 300ms; }
+.ab.ab-wait .ab-view img, .ab.ab-wait .ab-tx > p { transition: none; }
+.ab.ab-wait .ab-view img { clip-path: inset(0 100% 0 0); }
 .ab.ab-wait .ab-tx > p { transform: translateY(18px); opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .mid .ab figure img, .ab-block, .ab-c, .ab-tx > p { transition: none; } }</style>
+@media (prefers-reduced-motion: reduce) { .ab-view img, .ab-tx > p { transition: none; } }</style>
 
 <main class="mid">
-<section class="ab" id="welcome" aria-labelledby="ab-h"><div class="wrap ab-g">
-  <div class="ab-pic">
-    <span class="ab-block" aria-hidden="true"></span>
-    <figure>
-      <img src="images/home/hero-atrium.jpg" alt="Rendering of a station concourse with branching white steel columns under a glazed roof" width="1960" height="1516" loading="lazy">
-      <span class="ab-c ab-tl" aria-hidden="true"></span><span class="ab-c ab-br" aria-hidden="true"></span>
+<section class="ab" id="welcome" aria-labelledby="ab-h">
+  <div class="ab-band">
+    <h2 id="ab-h">Welcome to <em>SEC Global Engineering</em></h2>
+    <a class="lnk" href="aboutus.html">About us</a>
+  </div>
+  <div class="wrap ab-g">
+    <div class="ab-tx">
+      <p class="ab-lead">We provide steel, rebar and precast detailing, BIM coordination, CAD drafting and shop drawings for architects, engineers, contractors and fabricators. Our team prepares each package to your standards and supports you from the first review through to site.</p>
+      <p>Detailers work in Tekla Structures, Revit and AutoCAD. Files go out as DWG, PDF, IFC or NC, depending on what your workshop uses.</p>
+    </div>
+    <figure class="ab-fig">
+      <div class="ab-view">
+        <img src="images/spinoff/model-bim.webp" alt="Coloured BIM model of a plant room with ductwork, pipework, tanks and a panelled water tank" width="1800" height="1020" loading="lazy">
+        <span class="ab-scan" aria-hidden="true"></span>
+      </div>
+      <figcaption>Plant room model, coordinated in BIM</figcaption>
     </figure>
   </div>
-  <div class="ab-tx">
-    <h2 id="ab-h"><em class="ab-wel">Welcome to</em> SEC Global Engineering</h2>
-    <p>We provide steel, rebar and precast detailing, BIM coordination, CAD drafting and shop drawings for architects, engineers, contractors and fabricators. Our team prepares each package to your standards and supports you from the first review through to site.</p>
-    <p>Detailers work in Tekla Structures, Revit and AutoCAD. Files go out as DWG, PDF, IFC or NC, depending on what your workshop uses.</p>
-  </div>
-</div></section>
+</section>
 <script>
 (function () {
   var s = document.getElementById('welcome');
@@ -1279,8 +1278,8 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
   if (s.getBoundingClientRect().top < innerHeight * 0.8) return;
   s.classList.add('ab-wait');
   var o = new IntersectionObserver(function (l) {
-    if (l[0].isIntersecting) { s.classList.remove('ab-wait'); o.disconnect(); }
-  }, { rootMargin: '0px 0px -25% 0px' });
+    if (l[0].isIntersecting) { s.classList.remove('ab-wait'); s.classList.add('ab-in'); o.disconnect(); }
+  }, { rootMargin: '0px 0px -35% 0px' });
   o.observe(s);
 })();
 </script>
