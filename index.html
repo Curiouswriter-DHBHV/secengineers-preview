@@ -1282,19 +1282,10 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 .ab .hd .lnk { translate: 0 0; transition: translate 700ms var(--ease) 500ms, opacity 500ms ease 500ms; }
 .ab.ab-text .hd .lnk { translate: -24px 0; opacity: 0; transition: none; }
 @media (prefers-reduced-motion: reduce) { .ab-view img, .ab-scan, .ab-dim::before, .ab-dim::after, .abw { transition: none; } }
-/* drafting grid behind the section, drawn line by line */
-.mid .ab { position: relative; overflow: hidden; }
-.mid .ab > .wrap { position: relative; z-index: 1; }
-.ab-grid { position: absolute; inset: 0; pointer-events: none; }
-.ab-grid i { position: absolute; background: var(--ink); opacity: 0.07; transition: transform 1400ms var(--io) calc(var(--n) * 110ms); }
-.ab-grid i.v { top: 0; bottom: 0; width: 1px; transform-origin: 50% 0; }
-.ab-grid i.h { left: 0; right: 0; height: 1px; transform-origin: 0 50%; }
-.ab.ab-text .ab-grid i.v { transform: scaleY(0); transition: none; }
-.ab.ab-text .ab-grid i.h { transform: scaleX(0); transition: none; }
 /* underline drawn under the company name */
 .ab h2 em { background: linear-gradient(var(--warm), var(--warm)) 0 94% / 100% 2px no-repeat; transition: background-size 1000ms var(--io) 900ms; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .ab.ab-text h2 em { background-size: 0 2px; transition: none; }
-@media (prefers-reduced-motion: reduce) { .ab-grid i, .ab h2 em { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ab h2 em { transition: none; } }
 /* intro and service list on one row, the building full width under them */
 .mid .ab-g { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; margin-bottom: 56px; }
 .mid .ab-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
@@ -1330,7 +1321,6 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
 
 <main class="mid">
 <section class="ab" id="welcome" aria-labelledby="ab-h">
-  <div class="ab-grid" aria-hidden="true"><i class="v" style="left:8%;--n:0"></i><i class="v" style="left:34%;--n:1"></i><i class="v" style="left:66%;--n:2"></i><i class="v" style="left:92%;--n:3"></i><i class="h" style="top:26%;--n:2"></i><i class="h" style="top:86%;--n:4"></i></div>
   <div class="wrap hd">
     <h2 id="ab-h">Welcome to <em>SEC Global Engineering</em></h2>
     <a class="lnk" href="aboutus.html">About us</a>
