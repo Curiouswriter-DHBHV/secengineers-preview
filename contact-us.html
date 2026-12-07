@@ -1028,7 +1028,16 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
   .header-right .wwd-panel .wwd-list a { font-size: 17px; line-height: 1.35; padding: 8px 0; gap: 14px; }
   .header-right .wwd-panel h4.wwd-title:not(.wwd-stack), .header-right .wwd-panel h4.wwd-title:not(.wwd-stack) a, .header-right .wwd-panel h4.wwd-title.wwd-plain:not(.wwd-stack) { font-size: 36px !important; }
 }
-</style>
+/* Phone: larger tap targets in menus, footer and page nav */
+@media (max-width: 767px) {
+  .header-right .wwd-panel .wwd-list a { font-size: 16px; padding: 11px 0; min-height: 44px; align-items: center; }
+  .header-right .wwd-panel .wwd-sub a { font-size: 18px; }
+  .sv-toc a { padding: 12px 0; min-height: 44px; display: flex; align-items: center; }
+  html body .site-footer .footer-col a { min-height: 44px; padding: 10px 0; display: flex; align-items: center; }
+}
+@media (max-width: 420px) {
+  .wwd-cols, .wwd-sectors { grid-template-columns: minmax(0, 1fr); }
+}</style>
 </head>
 <body>
 <a class="sv-skip" href="#main">Skip to content</a>
