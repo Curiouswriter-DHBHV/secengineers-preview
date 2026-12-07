@@ -58,15 +58,15 @@ h3{font-size:24px;line-height:1.2;letter-spacing:-0.005em}
 .motion .nav>*{animation:appear 500ms var(--ease-out) 520ms backwards}
 @keyframes island{from{clip-path:inset(0 44% 0 44% round 999px);translate:-50% -90px}60%{translate:-50% 0}to{clip-path:inset(0 0 0 0 round 999px)}}
 @keyframes appear{from{opacity:0;filter:blur(8px)}}
-.brand{display:flex;align-items:center;height:48px;padding:0 14px;border-radius:999px;background:var(--paper);margin-right:auto;overflow:hidden}
-.brand img{height:58px;width:auto;max-width:none;position:relative;top:2px}
+.brand{display:flex;align-items:center;flex:0 0 auto;height:48px;padding:0 12px 0 16px;border-radius:999px;margin-right:auto}
+.brand img{height:34px;width:auto;max-width:none}@media (max-width:760px){.brand{padding-left:12px}.brand img{height:30px}}
 .nav .item{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;font:400 17px var(--display);transition:background-color 150ms ease,transform 120ms var(--ease-out)}
 .nav .item:active{transform:scale(0.96)}
 .nav .item[aria-expanded="true"]{background:var(--wash)}
 .nav .btn{min-height:44px;padding:0 20px}
 .nav .burger{display:none}
 .nav .item{white-space:nowrap}
-@media (min-width:761px) and (max-width:980px){.nav .item{padding:0 9px;font-size:15px}.brand{padding:0 10px}.brand img{height:50px}}
+@media (min-width:761px) and (max-width:980px){.nav .item{padding:0 9px;font-size:15px}.brand{padding:0 6px 0 10px}.brand img{height:26px}}
 .prog{position:absolute;left:28px;right:28px;bottom:-1px;height:2px;background:var(--paper);transform-origin:0 50%;transform:scaleX(0);opacity:0.8}
 
 /* menu grows from its trigger and leaves the same way */
@@ -306,7 +306,7 @@ footer small{display:block;margin-top:40px;color:var(--soft);font-size:15px}
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Main">
-  <a class="brand" href="#top"><img src="../images/logo-sec.webp" alt="SEC Global Engineering LLC"></a>
+  <a class="brand" href="#top"><img src="../images/logo-sec-engineers.webp" width="1859" height="321" alt="SEC Global Engineering LLC"></a>
   <a class="item" href="../aboutus.html">About us</a>
   <button class="item" type="button" data-menu="m-do" aria-expanded="false" aria-controls="m-do">What we do</button>
   <button class="item" type="button" data-menu="m-pf" aria-expanded="false" aria-controls="m-pf">Portfolio</button>
