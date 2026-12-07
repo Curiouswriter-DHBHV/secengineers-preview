@@ -917,7 +917,7 @@ html body .hero p.hero-text { max-width: calc(100vw - 580px); font-size: 17px; }
 .bl-fig img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bl-fig .ln { display: none; } .bl-lvl, .bl-nav, .bl-stage, .bl-cg { display: none; }
 /* round "keep going" button, so the process section never reads as the end of the page */
-.bl .bl-down { display: grid; place-items: center; width: 56px; height: 56px; margin: -32px auto 40px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: #fff; cursor: pointer; box-shadow: 0 10px 24px rgba(22,24,29,0.22); transition: transform 160ms var(--ease), background-color 150ms ease; }
+.bl .bl-down { display: grid; place-items: center; width: 56px; height: 56px; margin: -32px var(--gut) 40px auto; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: #fff; cursor: pointer; box-shadow: 0 10px 24px rgba(22,24,29,0.22); transition: transform 160ms var(--ease), background-color 150ms ease; }
 .bl .bl-down svg { width: 24px; height: 24px; }
 .bl .bl-down:active { transform: scale(0.94); }
 .bl .bl-down:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
@@ -926,7 +926,7 @@ html body .hero p.hero-text { max-width: calc(100vw - 580px); font-size: 17px; }
 @keyframes bl-nudge { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
 
 @media (min-width: 1000px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
-  .bl.live .bl-down { position: absolute; z-index: 5; left: max(var(--gut), calc((100% - 1336px) / 2)); bottom: 88px; margin: 0; }
+  .bl.live .bl-down { position: absolute; z-index: 5; right: max(var(--gut), calc((100% - 1336px) / 2)); bottom: 88px; margin: 0; }
   .bl.live { height: 500vh; padding: 0; }
   .live .bl-in { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .live .hd { position: absolute; z-index: 3; left: 0; right: 0; top: var(--padt); width: min(100% - 2 * var(--gut), 1336px); margin: 0 auto; }
