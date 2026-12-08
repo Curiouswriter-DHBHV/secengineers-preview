@@ -1540,7 +1540,7 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
     <span class="bl-lvl"></span>
   </div>
   <nav class="bl-nav" aria-label="Project steps"></nav>
-  <button type="button" class="bl-down" aria-label="Continue to the next section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button>
+  <button type="button" class="bl-down" aria-label="Skip to send us your project details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button>
 </div></section>
 
 <section class="nx" id="next" aria-labelledby="nx-h"><div class="wrap nx-g">
@@ -1722,8 +1722,7 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
   });
   var down = bl.querySelector('.bl-down');
   down.addEventListener('click', function () {
-    if (wide.matches && now > -1 && now < steps.length - 1) { tabs[now + 1].click(); return; }
-    document.getElementById('next').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.getElementById('next').scrollIntoView({ behavior: 'instant' });
   });
   var stage = fig.querySelector('.bl-stage'), lnImg = fig.querySelector('.ln'), cgs = fig.querySelector('.bl-cgs'), bands = [], groups = [], tops = [66, 58, 50, 40, 26, 10];
   stage.appendChild(lnImg);
@@ -1741,7 +1740,6 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
     var p = Math.min(1, Math.max(0, -bl.getBoundingClientRect().top / (bl.offsetHeight - innerHeight))), i = Math.min(steps.length - 1, Math.floor(p * steps.length));
     if (i === now) return;
     now = i; fig.style.setProperty('--h', level[i]); var ct = bl.querySelector('.bl-ct'); if (ct) ct.textContent = (i + 1) + ' / ' + steps.length;
-    down.setAttribute('aria-label', i < steps.length - 1 ? 'Go to the next step' : 'Continue to the next section');
     bands.forEach(function (b, n) { b.className = 'bd ' + (n < i ? 'is-in' : n === i ? 'is-act' : 'is-out'); groups[n].classList.toggle('on', n === i); });
     steps.forEach(function (li, n) { li.classList.toggle('on', n === i); tabs[n].classList.toggle('past', n < i); if (n === i) tabs[n].setAttribute('aria-current', 'step'); else tabs[n].removeAttribute('aria-current'); });
   }
