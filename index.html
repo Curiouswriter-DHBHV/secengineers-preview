@@ -942,6 +942,12 @@ html body .hero p.hero-text { max-width: calc(100vw - 580px); font-size: 17px; }
 .bl .bl-down:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) { .bl .bl-down:hover { background: #14284B; } }
 @media (prefers-reduced-motion: no-preference) { .bl .bl-down svg { animation: bl-nudge 1.8s ease-in-out infinite; } }
+/* arrow skip: the process lifts away and the next section rises into place; the main bar holds still */
+html.bl-skip .sb { view-transition-name: sec-bar; }
+html.bl-skip::view-transition-old(root) { animation: bl-leave 450ms cubic-bezier(0.77, 0, 0.175, 1) both; mix-blend-mode: normal; }
+html.bl-skip::view-transition-new(root) { animation: bl-arrive 750ms cubic-bezier(0.23, 1, 0.32, 1) 150ms both; mix-blend-mode: normal; }
+@keyframes bl-leave { to { opacity: 0; transform: translateY(-80px); } }
+@keyframes bl-arrive { from { opacity: 0; transform: translateY(120px); } }
 @keyframes bl-nudge { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
 
 @media (min-width: 1000px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
@@ -1722,7 +1728,11 @@ html body .site-footer .footer-bottom { margin: 0; padding: 20px 0 28px; border-
   });
   var down = bl.querySelector('.bl-down');
   down.addEventListener('click', function () {
-    document.getElementById('next').scrollIntoView({ behavior: 'instant' });
+    function jump() { window.scrollTo({ top: document.getElementById('next').getBoundingClientRect().top + window.scrollY, behavior: 'instant' }); }
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { jump(); return; }
+    var root = document.documentElement;
+    root.classList.add('bl-skip');
+    document.startViewTransition(jump).finished.finally(function () { root.classList.remove('bl-skip'); });
   });
   var stage = fig.querySelector('.bl-stage'), lnImg = fig.querySelector('.ln'), cgs = fig.querySelector('.bl-cgs'), bands = [], groups = [], tops = [66, 58, 50, 40, 26, 10];
   stage.appendChild(lnImg);
