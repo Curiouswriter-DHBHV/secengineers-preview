@@ -1050,7 +1050,37 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
   .r-panel:first-child { border-top: 0; }
   .r-acts .r-btn { width: 100%; justify-content: center; }
 }
-</style></head><body>
+/* phone and tablet polish */
+@media (max-width: 1080px) {
+  .r-bars { display: none; }
+  .r-note { animation: none !important; opacity: 1; }
+  .r-note:first-of-type { padding-top: 24px; }
+  .r-lnk { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .r-hero { padding-top: 120px; }
+  .r-hero h1 { font-size: clamp(56px, 17vw, 84px); margin-bottom: 24px; }
+  .r-acts { margin: 32px 0 48px; gap: 8px 24px; }
+  .r-fig { aspect-ratio: 5 / 4; }
+  .r-facts div { padding-top: 20px; padding-bottom: 20px; }
+  .r-story { gap: 24px; }
+  .r-story-tx { gap: 20px; }
+  .r-story-tx p, .r-note p { font-size: 18px; }
+  .r-chap { margin-top: 56px; gap: 32px; }
+  .r-sticky { max-width: none; }
+  .r-notes-h { font-size: 28px; }
+  .r-note { padding: 28px 0; gap: 8px; }
+  .r-no { font-size: 36px; }
+  .r-steps { margin-top: 40px; gap: 0; }
+  .r-steps li { flex-direction: row; align-items: flex-start; gap: 20px; padding: 24px 0 32px; }
+  .r-steps .r-no { flex: none; width: 52px; font-size: 40px; }
+  .r-steps h3 { font-size: 22px; }
+  .r-drift { margin-top: 32px; }
+  .r-drift li { width: 190px; }
+  .r-head { gap: 20px; }
+  .r-head .r-btn { width: 100%; justify-content: center; }
+  .r a.r-btn { min-height: 52px; }
+}</style></head><body>
 <script>document.documentElement.classList.add('pj-js');</script>
 <div class="r-progress" aria-hidden="true"></div>
 <a class="sv-skip" href="#main">Skip to content</a>
