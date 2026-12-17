@@ -1035,19 +1035,11 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .pj-w + .pj-w { animation-delay: 90ms; }
 @keyframes pj-unveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 .pj-fig { animation: pj-unveil 900ms var(--sv-ease) 120ms both; }
-.pj-story { align-items: center; }
-.pj-cmp { margin: 0; }
-.pj-cmp-view { position: relative; aspect-ratio: 560 / 680; overflow: hidden; background: var(--sv-paper-2); touch-action: pan-y; cursor: ew-resize; user-select: none; }
-.pj-cmp-view img { position: absolute; inset: 0; height: 100% !important; object-fit: cover; pointer-events: none; }
-.pj-cmp-lines { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
-.pj-cmp-rule { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--sv-paper); transform: translateX(calc(var(--pw, 0px) - 1px)); pointer-events: none; }
-.pj-cmp-knob { position: absolute; top: 50%; left: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 50%; background: rgba(22, 24, 29, 0.38); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); transform: translateX(var(--pw, 0px)) scale(var(--ks, 1)); pointer-events: none; transition: scale 0ms; }
-.pj-cmp-view.is-down { --ks: 0.9; }
-.pj-cmp-view:not(.is-down) .pj-cmp-knob { transition: transform 160ms var(--sv-ease); }
-@media (prefers-reduced-transparency: reduce) { .pj-cmp-knob { background: var(--sv-ink); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-.pj-cmp-in { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
-.pj-cmp-view:has(.pj-cmp-in:focus-visible) { outline: 2px solid var(--sv-focus); outline-offset: 3px; }
-.pj-cmp figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--sv-muted); max-width: 52ch; }
+.pj-story { align-items: start; }
+.pj-tx { display: contents; }
+.pj-story h2 { grid-column: 1; grid-row: 1 / span 3; }
+.pj-story p { grid-column: 2; }
+@media (max-width: 1080px) { .pj-story h2, .pj-story p { grid-column: 1; grid-row: auto; } }
 .pj-cards { margin-top: 48px; }
 .pj-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .pj-rail { list-style: none; margin: 48px 0 0; padding: 0; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; }
@@ -1061,7 +1053,7 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 @media (hover: hover) and (pointer: fine) { .pj-rail a:hover img { transform: scale(1.03); } }
 .pj-js [data-rv] { opacity: 0; translate: 0 16px; }
 .pj-js [data-rv].in { opacity: 1; translate: 0 0; transition: opacity 520ms var(--sv-ease), translate 520ms var(--sv-ease); transition-delay: calc(var(--i, 0) * 60ms); }
-@media (max-width: 1080px) { .pj-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pj-cmp { max-width: 560px; } }
+@media (max-width: 1080px) { .pj-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .pj-steps { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .pj-w, .pj-fig { animation: none; } .pj-js [data-rv], .pj-js [data-rv].in { translate: none; transition-duration: 1ms; transition-delay: 0ms; } .pj-rail img { transition: none; } }</style></head>
 <body>
@@ -1138,16 +1130,6 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
       <p data-rv style="--i:2">We prepared the steel fabrication drawings for the job. That work is the step between the engineer&rsquo;s design and the workshop: every curved member is shown with its dimensions, its splices and the holes for its bolts, so the shop can cut and roll the steel to match.</p>
       <p data-rv style="--i:3">A shape like this leaves little room for guesswork. Each loop has to meet its neighbours and the deck at the right point, so the drawings were checked against the model before they went to the fabricator.</p>
     </div>
-    <figure class="pj-cmp" data-rv style="--i:2">
-      <div class="pj-cmp-view" style="--p:50%">
-        <img class="pj-cmp-photo" src="images/home/projects/lachlan-bridge.jpg" alt="Lachlan Bridge as built, blue steel loops over a shared path" width="560" height="680" loading="lazy">
-        <img class="pj-cmp-lines" src="images/lachlan-bridge-lines.jpg" alt="" width="560" height="680" loading="lazy">
-        <span class="pj-cmp-rule" aria-hidden="true"></span>
-        <span class="pj-cmp-knob" aria-hidden="true"></span>
-        <input class="pj-cmp-in" type="range" min="0" max="100" step="1" value="50" aria-label="Move between the line drawing and the built bridge">
-      </div>
-      <figcaption>Drag across the bridge. The left side is an edge trace of the photo, shown to illustrate the drawing step.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -1381,7 +1363,7 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 
 </script>
 <script>
-// Lachlan Bridge page: scroll entrances and the drawing-to-built slider
+// Lachlan Bridge page: scroll entrances
 (function () {
   var rv = [].slice.call(document.querySelectorAll('[data-rv]'));
   var show = function (el) { el.classList.add('in'); };
@@ -1391,59 +1373,6 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
     rv.forEach(function (el) { io.observe(el); });
     setTimeout(function () { rv.forEach(show); }, 6000);
   }
-  var view = document.querySelector('.pj-cmp-view');
-  if (!view) return;
-  var input = view.querySelector('.pj-cmp-in');
-  var set = function (v) {
-    view.style.setProperty('--p', v + '%');
-    view.style.setProperty('--pw', (view.clientWidth * v / 100) + 'px');
-  };
-  input.addEventListener('input', function () { set(+input.value); });
-  var vel = 0, lastX = 0, lastT = 0, coast = 0;
-  view.addEventListener('pointerdown', function (e) { cancelAnimationFrame(coast); view.classList.add('is-down'); lastX = e.clientX; lastT = e.timeStamp; vel = 0; });
-  view.addEventListener('pointermove', function (e) {
-    if (!view.classList.contains('is-down')) return;
-    var dt = e.timeStamp - lastT; if (dt < 1) return;
-    var w = view.clientWidth; vel = ((e.clientX - lastX) / w * 100) / dt; lastX = e.clientX; lastT = e.timeStamp;
-  });
-  var release = function () {
-    if (!view.classList.contains('is-down')) return;
-    view.classList.remove('is-down');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(vel) < 0.02) return;
-    var v = vel, t0 = performance.now(), pos = +input.value;
-    var run = function (now) {
-      var dt = Math.min(now - t0, 32); t0 = now;
-      pos += v * dt; v *= Math.pow(0.998, dt);
-      if (pos < 0 || pos > 100) { pos = pos < 0 ? 0 : 100; v = 0; }
-      input.value = pos; set(pos);
-      if (Math.abs(v) > 0.004) coast = requestAnimationFrame(run);
-    };
-    coast = requestAnimationFrame(run);
-  };
-  view.addEventListener('pointerup', release); view.addEventListener('pointercancel', release);
-  window.addEventListener('resize', function () { set(+input.value); });
-  set(50);
-  // one sweep when it first scrolls into view, stopped by any touch, click or key
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var stop = false;
-  ['pointerdown', 'keydown', 'wheel'].forEach(function (n) { view.addEventListener(n, function () { stop = true; }, { passive: true }); });
-  if (reduce || !('IntersectionObserver' in window)) return;
-  var once = new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting) return;
-    once.disconnect();
-    var t0 = null, from = 100, to = 50, dur = 1600;
-    var ease = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
-    input.value = from; set(from);
-    var step = function (ts) {
-      if (stop) return;
-      if (t0 === null) t0 = ts;
-      var k = Math.min(1, (ts - t0) / dur), v = from + (to - from) * ease(k);
-      input.value = v; set(v);
-      if (k < 1) requestAnimationFrame(step);
-    };
-    setTimeout(function () { if (!stop) requestAnimationFrame(step); }, 500);
-  }, { threshold: 0.6 });
-  once.observe(view);
 })();
 </script></body>
 </html>
