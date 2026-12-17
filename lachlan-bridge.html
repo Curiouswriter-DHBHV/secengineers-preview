@@ -1080,6 +1080,18 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
   .r-head { gap: 20px; }
   .r-head .r-btn { width: 100%; justify-content: center; }
   .r a.r-btn { min-height: 52px; }
+}/* phone: contact block and hero spacing */
+@media (max-width: 900px) {
+  .sv-foot-close { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 64px 0 56px; }
+  .sv-foot-close > * { grid-column: 1; min-width: 0; }
+  .sv-form { width: 100%; }
+  .sv-form input, .sv-form select, .sv-form textarea, .sv-form button { max-width: 100%; box-sizing: border-box; }
+  .r-hero-g { gap: 40px; }
+}
+@media (max-width: 640px) {
+  .r-acts { margin-bottom: 0; }
+  .r-hero-g { gap: 32px; }
+  .r-facts { margin-top: 0; }
 }</style></head><body>
 <script>document.documentElement.classList.add('pj-js');</script>
 <div class="r-progress" aria-hidden="true"></div>
