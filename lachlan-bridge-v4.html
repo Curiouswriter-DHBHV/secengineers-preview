@@ -1057,7 +1057,26 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
     .pj-rail li { animation: m-rise linear both; animation-timeline: view(inline); animation-range: entry 0% entry 100%; }
   }
 }
-@media (prefers-reduced-motion: reduce) { .pj-progress { display: none; } .m-steps li, .pj-notes > div, .pj-notes > div::before, .pj-rail h3 { transition: none; } }</style></head>
+@media (prefers-reduced-motion: reduce) { .pj-progress { display: none; } .m-steps li, .pj-notes > div, .pj-notes > div::before, .pj-rail h3 { transition: none; } }/* moving components: project-name band, steps that light up in sequence */
+.m-marq { overflow: hidden; background: var(--sv-paper); border-bottom: 1px solid var(--sv-rule); padding: 40px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.m-marq-t { display: flex; width: max-content; }
+.m-marq-g { display: flex; flex: none; align-items: center; }
+.m-marq-g span { font-family: var(--sv-display); font-size: clamp(40px, 5.2vw, 76px); line-height: 1.1; letter-spacing: -0.01em; color: var(--sv-ink); white-space: nowrap; padding-right: 56px; position: relative; margin-right: 56px; }
+.m-marq-g span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--sv-ink); }
+.m-marq-g span::after { content: ""; position: absolute; right: -4px; top: 50%; width: 8px; height: 8px; background: var(--m-accent); translate: 0 -50%; }
+@keyframes m-slide { to { transform: translateX(-50%); } }
+@keyframes m-fill { from { clip-path: inset(0 calc(100% - 48px) 0 0); } to { clip-path: inset(0); } }
+@keyframes m-lit { from { opacity: .22; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .m-marq-t { animation: m-slide 70s linear infinite; }
+  .m-marq:hover .m-marq-t { animation-play-state: paused; }
+  @supports (animation-timeline: view()) {
+    .pj-js .m-steps li::before { width: 100%; clip-path: none; animation: m-fill linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--i, 0) * 10%) cover calc(28% + var(--i, 0) * 8%); }
+    .pj-js .m-steps li.in::before { animation: m-fill linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--i, 0) * 10%) cover calc(28% + var(--i, 0) * 8%); }
+    .m-n { animation: m-lit linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--i, 0) * 10%) cover calc(28% + var(--i, 0) * 8%); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .m-marq-g + .m-marq-g { display: none; } .m-marq { overflow-x: auto; } }</style></head>
 <body>
 <script>document.documentElement.classList.add('pj-js');</script>
 <div class="pj-progress" aria-hidden="true"></div>
@@ -1124,6 +1143,8 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
     <div><dt>Structure</dt><dd>Steel bridge, shared path</dd></div>
   </dl>
 </section>
+<div class="m-marq" aria-hidden="true"><div class="m-marq-t"><div class="m-marq-g"><span>Lachlan Bridge</span><span>Hong Kong Metro</span><span>Airport Link Bridge</span><span>Canberra Metro</span><span>Collins Street</span><span>University of Waikato</span><span>Convention Center</span><span>W Hotel</span><span>Yas Island Theme Park</span><span>International Airport</span><span>Auckland Zoo</span></div><div class="m-marq-g"><span>Lachlan Bridge</span><span>Hong Kong Metro</span><span>Airport Link Bridge</span><span>Canberra Metro</span><span>Collins Street</span><span>University of Waikato</span><span>Convention Center</span><span>W Hotel</span><span>Yas Island Theme Park</span><span>International Airport</span><span>Auckland Zoo</span></div></div></div>
+
 <section class="sv-sec" id="project" aria-labelledby="pj-h">
   <div class="sv-wrap"><div class="m-bar"><span>Project</span></div></div>
   <div class="sv-wrap pj-story">
