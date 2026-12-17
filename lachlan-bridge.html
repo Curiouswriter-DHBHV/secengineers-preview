@@ -882,117 +882,180 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 }</style>
 <link rel="stylesheet" href="assets/sec-bar.css?v=4">
 <style>
-/* project page: split hero, then short factual sections */
-.pj-hero { display: block; min-height: 0; }
-.pj-hero::after { display: none; }
-.pj-hero-g { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 72px; align-items: end; padding: calc(var(--sv-hdr) + 64px) 0 0; }
-.pj-hero-g .sv-crumb ol { margin-bottom: 24px; }
-.pj-hero h1 { max-width: 9ch; }
-.pj-fig { margin: 0; overflow: hidden; background: var(--sv-paper-2); aspect-ratio: 560 / 680; max-height: min(560px, 64svh); width: 100%; align-self: end; }
-.pj-fig img { height: 100% !important; object-fit: cover; animation: sv-settle 1400ms var(--sv-ease) both; }
-.pj-hero .sv-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 56px auto 0; padding-bottom: 40px; }
-.pj-story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: start; }
-.pj-story h2 { margin: 0; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance; }
-.pj-story p { margin: 0 0 20px; font-size: 19px; line-height: 1.7; max-width: 62ch; }
-.pj-pull { margin: 0; aspect-ratio: 1920 / 760; overflow: hidden; }
-.pj-pull img { height: 100% !important; object-fit: cover; object-position: 50% 62%; }
-.pj-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
-.pj-more h2 { margin: 0; font-size: clamp(30px, 3vw, 44px); line-height: 1.1; }
-@media (max-width: 1080px) { .pj-hero-g, .pj-story { grid-template-columns: minmax(0, 1fr); } .pj-fig { max-height: 520px; aspect-ratio: 4 / 3; } }
-@media (max-width: 767px) { .pj-hero .sv-facts { grid-template-columns: minmax(0, 1fr); } .pj-pull { aspect-ratio: 4 / 3; } }
-@media (prefers-reduced-motion: reduce) { .pj-fig img { animation: none; } }
-/* motion and extras */
-.pj-hero .sv-hero h1, .pj-hero h1 { animation: none; }
-.pj-w { display: inline-block; animation: sv-rise 700ms var(--sv-ease) both; }
-.pj-w + .pj-w { animation-delay: 90ms; }
-@keyframes pj-unveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-.pj-fig { animation: pj-unveil 900ms var(--sv-ease) 120ms both; }
-.pj-story { align-items: start; }
-.pj-tx { display: contents; }
-.pj-story h2 { grid-column: 1; grid-row: 1 / span 3; }
-.pj-story p { grid-column: 2; }
-@media (max-width: 1080px) { .pj-story h2, .pj-story p { grid-column: 1; grid-row: auto; } }
-.pj-cards { margin-top: 48px; }
-.pj-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.pj-rail { scrollbar-width: thin; scrollbar-color: var(--sv-ink) var(--sv-rule); list-style: none; margin: 48px 0 0; padding: 0; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; }
-.pj-rail li { flex: 0 0 min(240px, 62vw); scroll-snap-align: start; }
-.pj-rail a { display: block; color: inherit; text-decoration: none; }
-.pj-rail a:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 3px; }
-.pj-rail img { aspect-ratio: 560 / 680; object-fit: cover; transition: transform 500ms var(--sv-ease); }
-.pj-rail li > a { overflow: hidden; }
-.pj-rail h3 { margin: 14px 0 0; font-size: 21px; line-height: 1.2; }
-.pj-rail p { margin: 4px 0 0; font-size: 16px; color: var(--sv-muted); }
-@media (hover: hover) and (pointer: fine) { .pj-rail a:hover img { transform: scale(1.03); } }
+/* v5: rebuilt page. Graphite, white, light grey, one navy accent. Libre Caslon only. */
+.r { font-family: var(--sv-text); color: var(--sv-ink); background: var(--sv-paper); }
+.r *, .r *::before, .r *::after { box-sizing: border-box; }
+.r-w { width: min(1200px, 100% - 64px); margin-inline: auto; }
+.r-lbl { display: block; height: 0; border-top: 3px solid var(--sv-focus); width: 96px; margin: 0 0 32px; }
+.r h2 { font-family: var(--sv-display); font-weight: 400; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.06; letter-spacing: -0.015em; margin: 0; }
+.r p { margin: 0; font-size: 19px; line-height: 1.65; }
+.r a { color: inherit; }
+.r a.r-btn-inv { background: #fff; color: var(--sv-ink); border-color: #fff; }
+.r a:focus-visible, .r-btn:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 3px; }
+.r-btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 1px solid currentColor; font: 400 15px/1 var(--sv-text); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 160ms var(--sv-ease); }
+.r-btn:active { transform: scale(0.97); }
+.r-btn-inv { background: #fff; color: var(--sv-ink); border-color: #fff; }
+@media (hover: hover) and (pointer: fine) { .r a.r-btn:hover, .r a.r-btn-inv:hover { background: var(--sv-focus); border-color: var(--sv-focus); color: #fff; } }
+.r-lnk { font-size: 17px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+/* progress */
+.r-progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--sv-focus); transform-origin: 0 50%; transform: scaleX(0); z-index: 70; pointer-events: none; }
+
+/* hero */
+.r-hero { background: var(--sv-ink); color: #fff; padding: 176px 0 0; }
+.r-hero-g { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+.r-crumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 32px; padding: 0; font-size: 16px; color: rgba(255,255,255,.72); }
+.r-crumb li + li::before { content: "/"; margin-right: 12px; color: rgba(255,255,255,.4); }
+.r-crumb a { text-decoration: none; }
+.r-crumb [aria-current] { color: #fff; }
+.r-hero h1 { font-family: var(--sv-display); font-weight: 400; font-size: clamp(64px, 9.4vw, 140px); line-height: .96; letter-spacing: -0.03em; margin: 0 0 32px; }
+.r-hero h1 span { display: block; }
+.r-lead { font-size: clamp(20px, 1.7vw, 24px) !important; line-height: 1.5 !important; max-width: 30ch; color: #fff; }
+.r-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin: 40px 0 72px; }
+.r-fig { margin: 0; overflow: hidden; aspect-ratio: 560 / 680; max-height: min(560px, 62svh); align-self: end; background: #0d0e11; }
+.r-fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.r-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid rgba(255,255,255,.22); }
+.r-facts div { padding: 24px 32px 32px 0; }
+.r-facts div + div { padding-left: 32px; border-left: 1px solid rgba(255,255,255,.22); }
+.r-facts dt { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.66); }
+.r-facts dd { margin: 8px 0 0; font-family: var(--sv-display); font-size: clamp(20px, 1.8vw, 26px); line-height: 1.25; }
+
+/* project-name band */
+.r-marq { overflow: hidden; border-bottom: 1px solid var(--sv-rule); padding: 40px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.r-marq-t { display: flex; width: max-content; }
+.r-marq-g { display: flex; flex: none; align-items: center; }
+.r-marq-g span { font-family: var(--sv-display); font-size: clamp(40px, 5.2vw, 76px); line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; padding-right: 56px; margin-right: 56px; position: relative; }
+.r-marq-g span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--sv-ink); }
+.r-marq-g span::after { content: ""; position: absolute; right: -4px; top: 50%; width: 8px; height: 8px; background: var(--sv-focus); translate: 0 -50%; }
+
+/* the project */
+.r-sec { padding: 120px 0; }
+.r-story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 96px; align-items: start; }
+.r-story-tx { display: grid; gap: 24px; max-width: 58ch; }
+.r-chap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 96px; align-items: start; margin-top: 120px; }
+.r-sticky { position: sticky; top: 112px; }
+.r-sticky figure { margin: 0; aspect-ratio: 440 / 488; overflow: hidden; background: var(--sv-paper-2); }
+.r-sticky img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.r-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.r-bars span { height: 3px; background: var(--sv-rule); position: relative; overflow: hidden; }
+.r-bars span::after { content: ""; position: absolute; inset: 0; background: var(--sv-focus); transform: scaleX(0); transform-origin: left; transition: transform 520ms var(--sv-ease); }
+.r-sticky[data-on="1"] .r-bars span:nth-child(-n+1)::after, .r-sticky[data-on="2"] .r-bars span:nth-child(-n+2)::after, .r-sticky[data-on="3"] .r-bars span:nth-child(-n+3)::after { transform: scaleX(1); }
+.r-notes-h { font-family: var(--sv-display); font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 0 0 24px; }
+.r-note { min-height: 46svh; display: flex; flex-direction: column; justify-content: center; gap: 12px; border-top: 1px solid var(--sv-rule); padding: 32px 0; }
+.r-note:first-of-type { border-top-color: var(--sv-ink); }
+.r-no { font-family: var(--sv-display); font-size: 44px; line-height: 1; color: var(--sv-focus); }
+.r-note h4 { font-family: var(--sv-display); font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 0; }
+.r-note p { max-width: 46ch; }
+
+/* scope panels */
+.r-band { background: var(--sv-paper-2); }
+.r-panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 56px; border: 1px solid var(--sv-rule); background: #fff; }
+.r-panel { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 16px; min-height: 340px; padding: 32px 28px; border-left: 1px solid var(--sv-rule); transition: color 260ms ease; }
+.r-panel:first-child { border-left: 0; }
+.r-panel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sv-ink); transform: scaleY(0); transform-origin: bottom; transition: transform 460ms var(--sv-ease); }
+.r-panel h3 { font-family: var(--sv-display); font-weight: 400; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.12; margin: 0; }
+.r-panel p { font-size: 17px; }
+.r-panel .r-no { margin-top: auto; transition: translate 460ms var(--sv-ease); }
+.r-panel-go { background: var(--sv-focus); color: #fff; }
+.r-panel-go .r-no { color: #fff; }
+.r-panel-go .r-lnk { margin-top: 8px; }
+@media (hover: hover) and (pointer: fine) { .r-panel:not(.r-panel-go):hover { color: #fff; } .r-panel:not(.r-panel-go):hover::before { transform: scaleY(1); } .r-panel:not(.r-panel-go):hover .r-no { color: #fff; translate: 0 -6px; } }
+
+/* process */
+.r-steps { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 32px; }
+.r-steps li { position: relative; padding-top: 32px; border-top: 1px solid var(--sv-ink); display: flex; flex-direction: column; gap: 24px; transition: transform 420ms var(--sv-ease); }
+.r-steps li::before { content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 3px; background: var(--sv-focus); clip-path: inset(0 calc(100% - 48px) 0 0); transition: clip-path 520ms var(--sv-ease); }
+.r-steps .r-no { font-size: clamp(48px, 5vw, 72px); }
+.r-steps h3 { font-family: var(--sv-display); font-weight: 400; font-size: 24px; line-height: 1.2; margin: 0; }
+.r-steps p { font-size: 16px; line-height: 1.55; color: var(--sv-muted); margin-top: 12px; }
+@media (hover: hover) and (pointer: fine) { .r-steps li:hover { transform: translateY(-4px); } .r-steps li:hover::before { clip-path: inset(0); } }
+.r-steps li:active { transform: translateY(-1px) scale(0.99); transition-duration: 100ms; }
+
+/* projects drift */
+.r-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
+.r-drift { margin-top: 56px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.r-drift-t { display: flex; width: max-content; }
+.r-drift ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0 12px; flex: none; }
+.r-drift li { width: 224px; flex: none; }
+.r-drift a { display: block; text-decoration: none; }
+.r-drift .im { display: block; overflow: hidden; aspect-ratio: 560 / 680; background: #fff; }
+.r-drift img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 500ms var(--sv-ease); }
+.r-drift h3 { font-family: var(--sv-display); font-weight: 400; font-size: 21px; line-height: 1.2; margin: 14px 0 0; transition: translate 300ms var(--sv-ease); }
+.r-drift p { font-size: 16px; color: var(--sv-muted); margin-top: 4px; }
+@media (hover: hover) and (pointer: fine) { .r-drift a:hover img { scale: 1.04; } .r-drift a:hover h3 { translate: 0 -2px; } }
+
+/* reveal */
 .pj-js [data-rv] { opacity: 0; translate: 0 16px; }
 .pj-js [data-rv].in { opacity: 1; translate: 0 0; transition: opacity 520ms var(--sv-ease), translate 520ms var(--sv-ease); transition-delay: calc(var(--i, 0) * 60ms); }
-@media (max-width: 1080px) { .pj-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .pj-steps { grid-template-columns: minmax(0, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .pj-w, .pj-fig { animation: none; } .pj-js [data-rv], .pj-js [data-rv].in { translate: none; transition-duration: 1ms; transition-delay: 0ms; } .pj-rail img { transition: none; } }/* asymmetric rows and a staircase of steps */
-.pj-rows { list-style: none; margin: 56px 0 0; padding: 0; border-top: 1px solid var(--sv-ink); }
-.pj-rows li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 72px; align-items: baseline; padding: 40px 0; border-bottom: 1px solid var(--sv-rule); }
-.pj-rows h3 { margin: 0; font-size: clamp(28px, 3vw, 44px); line-height: 1.08; letter-spacing: -0.01em; }
-.pj-rows p { margin: 0; font-size: 19px; line-height: 1.6; max-width: 46ch; }
-.pj-rows .sv-lnk { margin-top: 12px; }
-.pj-story { gap: 32px 120px; }
-@media (min-width: 1081px) { .pj-steps li { margin-top: calc(var(--i, 0) * 32px); } .pj-steps li:nth-child(n+2) { margin-top: calc(var(--i, 0) * 32px); } .pj-steps { padding-bottom: 128px; } }
-@media (max-width: 1080px) { .pj-rows li { grid-template-columns: minmax(0, 1fr); } }
-.pj-rail a:active img { transform: scale(0.98); }
-/* motion: rail drag, hero depth, row and step hovers */
-.pj-rail { overscroll-behavior-x: contain; }
-.pj-rail img { -webkit-user-drag: none; user-select: none; }
-@media (hover: hover) and (pointer: fine) { .pj-rail { cursor: grab; } }
-.pj-rail.is-drag { cursor: grabbing; scroll-snap-type: none; }
-.pj-rail.is-drag a, .pj-rail.is-coast a { pointer-events: none; }
-.pj-rail.is-coast { scroll-snap-type: none; }
-.pj-rows li { position: relative; }
-.pj-rows li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--sv-ink); transform: scaleX(0); transform-origin: left; transition: transform 420ms var(--sv-ease); }
-.pj-rows h3 { transition: translate 420ms var(--sv-ease); }
-.pj-steps li { transition: translate 420ms var(--sv-ease); }
-@media (hover: hover) and (pointer: fine) {
-  .pj-rows li:hover::after { transform: scaleX(1); }
-  .pj-rows li:hover h3 { translate: 10px 0; }
-  .pj-steps li:hover { translate: 0 -6px; }
-}
-.sv-lnk { transition: color 180ms ease, translate 160ms var(--sv-ease); }
-.sv-lnk:active { translate: 0 1px; }
-@keyframes pj-depth { to { translate: 0 18px; } }
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .pj-fig img { scale: 1.08; animation: sv-settle 1400ms var(--sv-ease) both, pj-depth linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 640px; }
+.pj-js .r-steps li.in::before { clip-path: inset(0 calc(100% - 48px) 0 0); }
+
+/* motion */
+@keyframes r-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes r-unveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes r-drift { from { scale: 1.02; } to { scale: 1.1; } }
+@keyframes r-slide { to { transform: translateX(-50%); } }
+@keyframes r-grow { to { transform: scaleX(1); } }
+@keyframes r-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes r-fill { from { clip-path: inset(0 calc(100% - 48px) 0 0); } to { clip-path: inset(0); } }
+@keyframes r-lit { from { opacity: .22; } to { opacity: 1; } }
+@keyframes r-focus { 0%, 100% { opacity: .28; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .r-hero h1 span { animation: r-rise 800ms var(--sv-ease) both; }
+  .r-hero h1 span + span { animation-delay: 90ms; }
+  .r-crumb, .r-lead, .r-acts { animation: r-rise 700ms var(--sv-ease) 200ms both; }
+  .r-acts { animation-delay: 300ms; }
+  .r-facts { animation: r-rise 700ms var(--sv-ease) 420ms both; }
+  .r-fig { animation: r-unveil 900ms var(--sv-ease) 120ms both; }
+  .r-fig img { animation: r-drift 22s ease-in-out 1s infinite alternate; }
+  .r-marq-t { animation: r-slide 70s linear infinite; }
+  .r-marq:hover .r-marq-t { animation-play-state: paused; }
+  .r-drift-t { animation: r-slide 110s linear infinite; }
+  .r-drift:hover .r-drift-t, .r-drift:focus-within .r-drift-t { animation-play-state: paused; }
+  @supports (animation-timeline: view()) {
+    .r-progress { animation: r-grow linear both; animation-timeline: scroll(root); }
+    .r-lbl { animation: r-wipe linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
+    .r-sticky img { animation: r-lit 1ms; }
+    .r-note { animation: r-focus linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .pj-js .r-steps li::before, .pj-js .r-steps li.in::before { clip-path: none; transition: none; animation: r-fill linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--i, 0) * 10%) cover calc(28% + var(--i, 0) * 8%); }
+    .r-steps .r-no { animation: r-lit linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--i, 0) * 10%) cover calc(28% + var(--i, 0) * 8%); }
   }
 }
-/* annotated photo, file list, questions */
-.pj-view { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px 96px; align-items: center; margin-top: 96px; }
-.pj-view-fig { position: relative; margin: 0; aspect-ratio: 440 / 488; overflow: hidden; background: var(--sv-paper-2); }
-.pj-view-fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.pj-notes { margin: 32px 0 0; border-top: 1px solid var(--sv-ink); }
-.pj-notes > div { padding: 24px 0; border-bottom: 1px solid var(--sv-rule); }
-.pj-notes dt { font-size: 24px; line-height: 1.2; }
-.pj-notes dd { margin: 8px 0 0; font-size: 19px; line-height: 1.6; max-width: 46ch; }
-.pj-view-tx h3 { margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
-.pj-files { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 56px; }
-.pj-files p { margin: 0; font-size: 19px; }
-.pj-files ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.pj-files li { padding: 10px 18px; border: 1px solid var(--sv-ink); background: var(--sv-paper); font-size: 17px; line-height: 1; transition: background-color 180ms ease, color 180ms ease; }
-@media (hover: hover) and (pointer: fine) { .pj-files li:hover { background: var(--sv-ink); color: var(--sv-on-ink); } }
-.pj-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 96px; align-items: start; }
-.pj-faq h2 { margin: 0; }
-.pj-qs { border-top: 1px solid var(--sv-ink); }
-.pj-qs details { border-bottom: 1px solid var(--sv-rule); }
-.pj-qs summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: 24px; line-height: 1.25; cursor: pointer; transition: translate 240ms var(--sv-ease); }
-.pj-qs summary::-webkit-details-marker { display: none; }
-.pj-qs summary::after { content: "+"; font-size: 32px; line-height: 1; transition: rotate 260ms var(--sv-ease); }
-.pj-qs details[open] summary::after { rotate: 45deg; }
-.pj-qs summary:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 3px; }
-.pj-qs summary:active { translate: 0 1px; }
-.pj-qs p { margin: 0; padding: 0 56px 28px 0; font-size: 19px; line-height: 1.6; max-width: 52ch; animation: pj-open 320ms var(--sv-ease) both; }
-@keyframes pj-open { from { opacity: 0; translate: 0 -6px; } }
-@media (hover: hover) and (pointer: fine) { .pj-qs summary:hover { translate: 6px 0; } }
-@media (max-width: 1080px) { .pj-view, .pj-faq { grid-template-columns: minmax(0, 1fr); } .pj-view { margin-top: 64px; } .pj-view-fig { max-width: 440px; } }
-@media (prefers-reduced-motion: reduce) { .pj-qs summary, .pj-qs summary::after { transition: none; } .pj-qs p { animation: none; } }
-@media (prefers-reduced-motion: reduce) { .pj-rows li::after, .pj-rows h3, .pj-steps li { transition: none; } .pj-rows li:hover h3, .pj-steps li:hover { translate: none; } }</style></head>
-<body>
+@media (prefers-reduced-motion: reduce) {
+  .r-progress { display: none; }
+  .r-marq-g + .r-marq-g, .r-drift ul + ul { display: none; }
+  .r-marq, .r-drift { overflow-x: auto; }
+  .pj-js [data-rv], .pj-js [data-rv].in { translate: none; transition-duration: 1ms; transition-delay: 0ms; }
+  .r-panel, .r-panel::before, .r-steps li, .r-drift img, .r-bars span::after { transition: none; }
+}
+
+/* tablet and phone */
+@media (max-width: 1080px) {
+  .r-hero { padding-top: 144px; }
+  .r-hero-g, .r-story, .r-chap { grid-template-columns: minmax(0, 1fr); }
+  .r-fig { aspect-ratio: 4 / 3; max-height: 440px; width: 100%; }
+  .r-sticky { position: static; max-width: 440px; }
+  .r-note { min-height: 0; }
+  .r-sec { padding: 96px 0; }
+  .r-chap { margin-top: 72px; }
+  .r-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r-panel:nth-child(3) { border-left: 0; }
+  .r-panel:nth-child(n+3) { border-top: 1px solid var(--sv-rule); }
+  .r-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+  .r-facts { grid-template-columns: minmax(0, 1fr); }
+  .r-facts div + div { padding-left: 0; border-left: 0; }
+  .r-facts div { padding-right: 0; }
+}
+@media (max-width: 640px) {
+  .r-w { width: calc(100% - 40px); }
+  .r-sec { padding: 64px 0; }
+  .r-panels, .r-steps { grid-template-columns: minmax(0, 1fr); }
+  .r-panel { border-left: 0; border-top: 1px solid var(--sv-rule); min-height: 0; }
+  .r-panel:first-child { border-top: 0; }
+  .r-acts .r-btn { width: 100%; justify-content: center; }
+}
+</style></head><body>
 <script>document.documentElement.classList.add('pj-js');</script>
+<div class="r-progress" aria-hidden="true"></div>
 <a class="sv-skip" href="#main">Skip to content</a>
 <!-- MAIN BAR (styles and script: assets/sec-bar) -->
 <nav class="sb" aria-label="Main">
@@ -1029,112 +1092,108 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 </div>
 <script src="assets/sec-bar.js?v=2" defer></script>
 
-<main class="mid svc" id="main">
+<main class="mid svc r" id="main">
 
-<section class="sv-hero pj-hero" id="top" aria-labelledby="sv-h1" data-enter>
-  <div class="sv-wrap pj-hero-g">
-    <div>
-      <nav class="sv-crumb" aria-label="Breadcrumb">
-        <ol>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="index.html#projects">Projects</a></li>
-          <li><span aria-current="page">Lachlan Bridge</span></li>
-        </ol>
-      </nav>
-      <h1 id="sv-h1"><span class="pj-w">Lachlan</span> <span class="pj-w">Bridge</span></h1>
-      <p class="sv-lead">A blue steel loop bridge for walkers and cyclists, drawn for the fabrication shop.</p>
-      <div class="sv-acts">
-        <a class="sv-btn sv-btn-inv" href="contact-us.html">Get a Free Consultation</a>
-        <a class="sv-lnk sv-lnk-inv" href="steel-fabrication-drawings.html">About steel fabrication drawings</a>
+<section class="r-hero" id="top" aria-labelledby="r-h1">
+  <div class="r-w">
+    <div class="r-hero-g">
+      <div>
+        <nav class="r-crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#projects">Projects</a></li><li><span aria-current="page">Lachlan Bridge</span></li></ol></nav>
+        <h1 id="r-h1"><span>Lachlan</span><span>Bridge</span></h1>
+        <p class="r-lead">A blue steel loop bridge for walkers and cyclists, drawn for the fabrication shop.</p>
+        <div class="r-acts"><a class="r-btn r-btn-inv" href="contact-us.html">Get a Free Consultation</a><a class="r-lnk" href="steel-fabrication-drawings.html">About steel fabrication drawings</a></div>
+      </div>
+      <figure class="r-fig"><img src="images/home/projects/lachlan-bridge.jpg" alt="Lachlan Bridge: blue steel loops arching over a shared path for walkers and cyclists" width="560" height="680" fetchpriority="high"></figure>
+    </div>
+    <dl class="r-facts">
+      <div><dt>Project</dt><dd>Lachlan Bridge</dd></div>
+      <div><dt>Our scope</dt><dd>Steel fabrication drawings</dd></div>
+      <div><dt>Structure</dt><dd>Steel bridge, shared path</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="r-sec" id="project" aria-labelledby="pj-h">
+  <div class="r-w">
+    <div class="r-story">
+      <div><span class="r-lbl" aria-hidden="true"></span><h2 id="pj-h" data-rv>Drawing a bridge made of curves</h2></div>
+      <div class="r-story-tx">
+        <p data-rv style="--i:1">Lachlan Bridge carries a shared path for walkers and cyclists under a run of painted steel loops. The loops narrow as they go, and each one sits at its own angle to the deck.</p>
+        <p data-rv style="--i:2">We prepared the steel fabrication drawings for the job. That work is the step between the engineer&rsquo;s design and the workshop: every curved member is shown with its dimensions, its splices and the holes for its bolts, so the shop can cut and roll the steel to match.</p>
+        <p data-rv style="--i:3">A shape like this leaves little room for guesswork. Each loop has to meet its neighbours and the deck at the right point, so the drawings were checked against the model before they went to the fabricator.</p>
       </div>
     </div>
-    <figure class="pj-fig"><img src="images/home/projects/lachlan-bridge.jpg" alt="Lachlan Bridge: blue steel loops arching over a shared path for walkers and cyclists" width="560" height="680" fetchpriority="high"></figure>
-  </div>
-  <dl class="sv-wrap sv-facts">
-    <div><dt>Project</dt><dd>Lachlan Bridge</dd></div>
-    <div><dt>Our scope</dt><dd>Steel fabrication drawings</dd></div>
-    <div><dt>Structure</dt><dd>Steel bridge, shared path</dd></div>
-  </dl>
-</section>
-
-<section class="sv-sec" id="project" aria-labelledby="pj-h">
-  <div class="sv-wrap pj-story">
-    <div class="pj-tx">
-      <h2 id="pj-h" data-rv>Drawing a bridge made of curves</h2>
-      <p data-rv style="--i:1">Lachlan Bridge carries a shared path for walkers and cyclists under a run of painted steel loops. The loops narrow as they go, and each one sits at its own angle to the deck.</p>
-      <p data-rv style="--i:2">We prepared the steel fabrication drawings for the job. That work is the step between the engineer&rsquo;s design and the workshop: every curved member is shown with its dimensions, its splices and the holes for its bolts, so the shop can cut and roll the steel to match.</p>
-      <p data-rv style="--i:3">A shape like this leaves little room for guesswork. Each loop has to meet its neighbours and the deck at the right point, so the drawings were checked against the model before they went to the fabricator.</p>
-    </div>
-  </div>
-  <div class="sv-wrap">
-    <div class="pj-view" data-rv>
-      <figure class="pj-view-fig">
-        <img src="images/lachlan-bridge-loops.jpg" alt="Steel loops of Lachlan Bridge narrowing over the deck" width="440" height="488" loading="lazy">
-      </figure>
-      <div class="pj-view-tx"><h3>What the drawings show on this bridge</h3><dl class="pj-notes"><div><dt>The loops</dt><dd>Each loop is a curved member. Its drawing gives the length along the curve, the splice points and the bolt holes.</dd></div><div><dt>Where the loops narrow</dt><dd>Each frame is smaller than the one before it, so every piece carries its own mark and the shop can tell them apart.</dd></div><div><dt>The deck</dt><dd>The deck meets the loops at set points. Those points are dimensioned so each assembly can be built the same way.</dd></div></dl></div>
-  </div>
-</section>
-
-<section class="sv-sec sv-scope" id="scope" aria-labelledby="sc-h">
-  <div class="sv-wrap">
-    <div class="sv-hd"><h2 id="sc-h" data-rv>What fabrication drawings cover</h2></div>
-    <ul class="pj-rows">
-      <li data-rv style="--i:0"><h3>Member drawings</h3><p>Each beam, loop and plate with its size, length, material grade and piece mark.</p></li>
-      <li data-rv style="--i:1"><h3>Connections</h3><p>Bolt groups, weld symbols and splice plates, drawn to the engineer&rsquo;s design.</p></li>
-      <li data-rv style="--i:2"><h3>Assemblies</h3><p>How the pieces fit together in the shop before they ship to site.</p></li>
-      <li class="pj-row-go" data-rv style="--i:3"><h3>Have a steel job?</h3><div><p>Send the drawings and your dates for a scope.</p><a class="sv-lnk" href="steel-fabrication-drawings.html">Steel fabrication drawings</a></div></li>
-    </ul>
-    <div class="pj-files" data-rv>
-      <p>Files that go out with a package</p>
-      <ul><li>DWG</li><li>DXF</li><li>PDF</li><li>NC / DSTV</li><li>Material lists</li></ul>
+    <div class="r-chap">
+      <div class="r-sticky" data-on="1">
+        <figure><img src="images/lachlan-bridge-loops.jpg" alt="Steel loops of Lachlan Bridge narrowing over the deck" width="440" height="488" loading="lazy"></figure>
+        <div class="r-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+      <div class="r-notes">
+        <h3 class="r-notes-h">What the drawings show on this bridge</h3>
+<article class="r-note"><span class="r-no" aria-hidden="true">01</span><h4>The loops</h4><p>Each loop is a curved member. Its drawing gives the length along the curve, the splice points and the bolt holes.</p></article>
+<article class="r-note"><span class="r-no" aria-hidden="true">02</span><h4>Where the loops narrow</h4><p>Each frame is smaller than the one before it, so every piece carries its own mark and the shop can tell them apart.</p></article>
+<article class="r-note"><span class="r-no" aria-hidden="true">03</span><h4>The deck</h4><p>The deck meets the loops at set points. Those points are dimensioned so each assembly can be built the same way.</p></article>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sv-sec sv-proc" id="process" aria-labelledby="pr-h">
-  <div class="sv-wrap">
-    <div class="sv-hd"><h2 id="pr-h" data-rv>How a package like this runs</h2></div>
-    <ol class="sv-steps pj-steps" style="margin-top:48px">
-      <li data-rv style="--i:0"><h3>Read the design</h3><p>The engineer&rsquo;s drawings and specification arrive with your dates.</p></li>
-      <li data-rv style="--i:1"><h3>Model the members</h3><p>Each loop, plate and splice is built in the model.</p></li>
-      <li data-rv style="--i:2"><h3>Detail connections</h3><p>Bolts, welds and splices are drawn to the design.</p></li>
-      <li data-rv style="--i:3"><h3>Check</h3><p>Drawings are checked against the model before they leave.</p></li>
-      <li data-rv style="--i:4"><h3>Issue</h3><p>Shop drawings and material lists go to the fabricator. Revisions come back to us.</p></li>
+<section class="r-sec r-band" id="scope" aria-labelledby="sc-h">
+  <div class="r-w">
+    <span class="r-lbl" aria-hidden="true"></span>
+    <h2 id="sc-h" data-rv>What fabrication drawings cover</h2>
+    <div class="r-panels">
+      <div class="r-panel" data-rv style="--i:0"><h3>Member drawings</h3><p>Each beam, loop and plate with its size, length, material grade and piece mark.</p><span class="r-no" aria-hidden="true">01</span></div>
+      <div class="r-panel" data-rv style="--i:1"><h3>Connections</h3><p>Bolt groups, weld symbols and splice plates, drawn to the engineer&rsquo;s design.</p><span class="r-no" aria-hidden="true">02</span></div>
+      <div class="r-panel" data-rv style="--i:2"><h3>Assemblies</h3><p>How the pieces fit together in the shop before they ship to site.</p><span class="r-no" aria-hidden="true">03</span></div>
+      <div class="r-panel r-panel-go" data-rv style="--i:3"><h3>Have a steel job?</h3><p>Send the drawings and your dates for a scope.</p><a class="r-lnk" href="steel-fabrication-drawings.html">Steel fabrication drawings</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="r-sec" id="process" aria-labelledby="pr-h">
+  <div class="r-w">
+    <span class="r-lbl" aria-hidden="true"></span>
+    <h2 id="pr-h" data-rv>How a package like this runs</h2>
+    <ol class="r-steps">
+      <li style="--i:0"><span class="r-no" aria-hidden="true">01</span><div><h3>Read the design</h3><p>The engineer&rsquo;s drawings and specification arrive with your dates.</p></div></li>
+      <li style="--i:1"><span class="r-no" aria-hidden="true">02</span><div><h3>Model the members</h3><p>Each loop, plate and splice is built in the model.</p></div></li>
+      <li style="--i:2"><span class="r-no" aria-hidden="true">03</span><div><h3>Detail connections</h3><p>Bolts, welds and splices are drawn to the design.</p></div></li>
+      <li style="--i:3"><span class="r-no" aria-hidden="true">04</span><div><h3>Check</h3><p>Drawings are checked against the model before they leave.</p></div></li>
+      <li style="--i:4"><span class="r-no" aria-hidden="true">05</span><div><h3>Issue</h3><p>Shop drawings and material lists go to the fabricator. Revisions come back to us.</p></div></li>
     </ol>
   </div>
 </section>
 
-<section class="sv-sec" id="faq" aria-labelledby="fq-h">
-  <div class="sv-wrap pj-faq">
-    <h2 id="fq-h" data-rv>Before you send drawings</h2>
-    <div class="pj-qs" data-rv>
-      <details name="pj-q" open><summary>What do you need to start?</summary><p>The engineer&rsquo;s drawings and specification, plus your dates. The standards you build to and any fabricator requirements help too.</p></details>
-      <details name="pj-q"><summary>Which files do you issue?</summary><p>DWG, DXF and PDF drawings, NC and DSTV files for cutting machines, and material lists.</p></details>
-      <details name="pj-q"><summary>How are the drawings checked?</summary><p>Against the model, before they are issued to the fabricator.</p></details>
-    </div>
+<section class="r-sec r-band" aria-labelledby="more-h">
+  <div class="r-w">
+    <div class="r-head"><div><span class="r-lbl" aria-hidden="true"></span><h2 id="more-h" data-rv>More of our projects</h2></div><a class="r-btn" href="index.html#projects">See all projects</a></div>
   </div>
+  <div class="r-drift"><div class="r-drift-t"><ul>
+<li><a href="index.html#projects"><span class="im"><img src="images/home/projects/hong-kong-metro.jpg" alt="Hong Kong Metro structure under construction" width="560" height="680" loading="lazy"></span><h3>Hong Kong Metro</h3><p>Hong Kong</p></a></li>
+<li><a href="index.html#projects"><span class="im"><img src="images/home/projects/hk-airport-link-bridge.jpg" alt="Link bridge at Hong Kong International Airport" width="560" height="680" loading="lazy"></span><h3>Airport Link Bridge</h3><p>Hong Kong</p></a></li>
+<li><a href="index.html#projects"><span class="im"><img src="images/home/projects/canberra-metro.jpg" alt="Canberra Metro light rail vehicle" width="560" height="680" loading="lazy"></span><h3>Canberra Metro</h3><p>Australia</p></a></li>
+<li><a href="index.html#projects"><span class="im"><img src="images/home/projects/collins-street.jpg" alt="Collins Street tower" width="560" height="680" loading="lazy"></span><h3>Collins Street</h3><p>Australia</p></a></li>
+<li><a href="index.html#projects"><span class="im"><img src="images/home/projects/university-of-waikato.jpg" alt="University of Waikato building" width="560" height="680" loading="lazy"></span><h3>University of Waikato</h3><p>New Zealand</p></a></li>
+<li><a href="index.html#projects"><span class="im"><img src="images/home/projects/nz-convention-centre.jpg" alt="New Zealand Convention Center" width="560" height="680" loading="lazy"></span><h3>Convention Center</h3><p>New Zealand</p></a></li>
+<li><a href="index.html#projects"><span class="im"><img src="images/home/projects/w-hotel-dubai.jpg" alt="W Hotel tower in Dubai" width="560" height="680" loading="lazy"></span><h3>W Hotel</h3><p>Dubai</p></a></li>
+<li><a href="index.html#projects"><span class="im"><img src="images/home/projects/yas-island-theme-park.jpg" alt="Yas Island Theme Park entrance" width="560" height="680" loading="lazy"></span><h3>Yas Island Theme Park</h3><p>Abu Dhabi</p></a></li>
+<li><a href="index.html#projects"><span class="im"><img src="images/home/projects/auckland-airport.jpg" alt="Auckland International Airport terminal" width="560" height="680" loading="lazy"></span><h3>International Airport</h3><p>Auckland</p></a></li>
+<li><a href="index.html#projects"><span class="im"><img src="images/home/projects/auckland-zoo.jpg" alt="Auckland Zoo aviary structure" width="560" height="680" loading="lazy"></span><h3>Auckland Zoo</h3><p>New Zealand</p></a></li>
+</ul><ul aria-hidden="true">
+<li><a tabindex="-1" href="index.html#projects"><img src="images/home/projects/hong-kong-metro.jpg" alt="" width="560" height="680" loading="lazy"><h3>Hong Kong Metro</h3><p>Hong Kong</p></a></li>
+<li><a tabindex="-1" href="index.html#projects"><img src="images/home/projects/hk-airport-link-bridge.jpg" alt="" width="560" height="680" loading="lazy"><h3>Airport Link Bridge</h3><p>Hong Kong</p></a></li>
+<li><a tabindex="-1" href="index.html#projects"><img src="images/home/projects/canberra-metro.jpg" alt="" width="560" height="680" loading="lazy"><h3>Canberra Metro</h3><p>Australia</p></a></li>
+<li><a tabindex="-1" href="index.html#projects"><img src="images/home/projects/collins-street.jpg" alt="" width="560" height="680" loading="lazy"><h3>Collins Street</h3><p>Australia</p></a></li>
+<li><a tabindex="-1" href="index.html#projects"><img src="images/home/projects/university-of-waikato.jpg" alt="" width="560" height="680" loading="lazy"><h3>University of Waikato</h3><p>New Zealand</p></a></li>
+<li><a tabindex="-1" href="index.html#projects"><img src="images/home/projects/nz-convention-centre.jpg" alt="" width="560" height="680" loading="lazy"><h3>Convention Center</h3><p>New Zealand</p></a></li>
+<li><a tabindex="-1" href="index.html#projects"><img src="images/home/projects/w-hotel-dubai.jpg" alt="" width="560" height="680" loading="lazy"><h3>W Hotel</h3><p>Dubai</p></a></li>
+<li><a tabindex="-1" href="index.html#projects"><img src="images/home/projects/yas-island-theme-park.jpg" alt="" width="560" height="680" loading="lazy"><h3>Yas Island Theme Park</h3><p>Abu Dhabi</p></a></li>
+<li><a tabindex="-1" href="index.html#projects"><img src="images/home/projects/auckland-airport.jpg" alt="" width="560" height="680" loading="lazy"><h3>International Airport</h3><p>Auckland</p></a></li>
+<li><a tabindex="-1" href="index.html#projects"><img src="images/home/projects/auckland-zoo.jpg" alt="" width="560" height="680" loading="lazy"><h3>Auckland Zoo</h3><p>New Zealand</p></a></li>
+</ul></div></div>
 </section>
 
-<section class="sv-sec sv-scope" aria-labelledby="more-h">
-  <div class="sv-wrap">
-    <div class="pj-more">
-      <h2 id="more-h" data-rv>More of our projects</h2>
-      <a class="sv-btn" href="index.html#projects" data-rv style="--i:1">See all projects</a>
-    </div>
-    <ul class="pj-rail" aria-label="Other projects">
-      <li data-rv style="--i:0"><a href="index.html#projects"><img src="images/home/projects/hong-kong-metro.jpg" alt="Hong Kong Metro structure under construction" width="560" height="680" loading="lazy"><h3>Hong Kong Metro</h3><p>Hong Kong</p></a></li>
-      <li data-rv style="--i:1"><a href="index.html#projects"><img src="images/home/projects/hk-airport-link-bridge.jpg" alt="Link bridge at Hong Kong International Airport" width="560" height="680" loading="lazy"><h3>Airport Link Bridge</h3><p>Hong Kong</p></a></li>
-      <li data-rv style="--i:2"><a href="index.html#projects"><img src="images/home/projects/canberra-metro.jpg" alt="Canberra Metro light rail vehicle" width="560" height="680" loading="lazy"><h3>Canberra Metro</h3><p>Australia</p></a></li>
-      <li data-rv style="--i:3"><a href="index.html#projects"><img src="images/home/projects/collins-street.jpg" alt="Collins Street tower" width="560" height="680" loading="lazy"><h3>Collins Street</h3><p>Australia</p></a></li>
-      <li data-rv style="--i:4"><a href="index.html#projects"><img src="images/home/projects/university-of-waikato.jpg" alt="University of Waikato building" width="560" height="680" loading="lazy"><h3>University of Waikato</h3><p>New Zealand</p></a></li>
-      <li data-rv style="--i:5"><a href="index.html#projects"><img src="images/home/projects/nz-convention-centre.jpg" alt="New Zealand Convention Center" width="560" height="680" loading="lazy"><h3>Convention Center</h3><p>New Zealand</p></a></li>
-      <li data-rv style="--i:6"><a href="index.html#projects"><img src="images/home/projects/w-hotel-dubai.jpg" alt="W Hotel tower in Dubai" width="560" height="680" loading="lazy"><h3>W Hotel</h3><p>Dubai</p></a></li>
-      <li data-rv style="--i:7"><a href="index.html#projects"><img src="images/home/projects/yas-island-theme-park.jpg" alt="Yas Island Theme Park entrance" width="560" height="680" loading="lazy"><h3>Yas Island Theme Park</h3><p>Abu Dhabi</p></a></li>
-      <li data-rv style="--i:8"><a href="index.html#projects"><img src="images/home/projects/auckland-airport.jpg" alt="Auckland International Airport terminal" width="560" height="680" loading="lazy"><h3>International Airport</h3><p>Auckland</p></a></li>
-      <li data-rv style="--i:9"><a href="index.html#projects"><img src="images/home/projects/auckland-zoo.jpg" alt="Auckland Zoo aviary structure" width="560" height="680" loading="lazy"><h3>Auckland Zoo</h3><p>New Zealand</p></a></li>
-    </ul>
-  </div>
-</section>
 </main>
 
 <div class="film-foot sv-foot" id="contact">
@@ -1334,48 +1393,20 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 </script>
 
 <script>
-// Projects rail: 1:1 mouse drag, then momentum projected from release velocity (touch keeps native scrolling)
+// Lachlan Bridge: reveal on scroll, and the chapter bars follow the note in view
 (function () {
-  var rail = document.querySelector('.pj-rail');
-  if (!rail) return;
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var down = false, moved = false, sx = 0, sl = 0, hist = [], raf = 0;
-  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; rail.classList.remove('is-coast'); }
-  rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
-  rail.addEventListener('pointerdown', function (e) {
-    if (e.pointerType !== 'mouse' || e.button) return;
-    stop(); down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; hist = [{ x: e.clientX, t: e.timeStamp }];
-  });
-  rail.addEventListener('pointermove', function (e) {
-    if (!down) return;
-    var dx = e.clientX - sx;
-    if (!moved) { if (Math.abs(dx) < 6) return; moved = true; rail.classList.add('is-drag'); rail.setPointerCapture(e.pointerId); }
-    rail.scrollLeft = sl - dx;
-    hist.push({ x: e.clientX, t: e.timeStamp }); if (hist.length > 6) hist.shift();
-  });
-  function end(e) {
-    if (!down) return;
-    down = false; rail.classList.remove('is-drag');
-    if (!moved) return;
-    var a = hist[0], b = hist[hist.length - 1], v = 0;
-    if (b.t > a.t && e.timeStamp - b.t < 80) v = (a.x - b.x) / (b.t - a.t);
-    if (still || Math.abs(v) < 0.05) return;
-    var prev = performance.now();
-    rail.classList.add('is-coast');
-    (function step(now) {
-      var dt = Math.min(now - prev, 32); prev = now;
-      var before = rail.scrollLeft;
-      rail.scrollLeft = before + v * dt;
-      v *= Math.pow(0.998, dt);
-      if (Math.abs(v) < 0.02 || rail.scrollLeft === before) { stop(); return; }
-      raf = requestAnimationFrame(step);
-    })(prev + 16);
+  var rv = [].slice.call(document.querySelectorAll('[data-rv]'));
+  var show = function (el) { el.classList.add('in'); };
+  if (!('IntersectionObserver' in window)) { rv.forEach(show); }
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    rv.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { rv.forEach(show); }, 6000);
   }
-  rail.addEventListener('pointerup', end);
-  rail.addEventListener('pointercancel', end);
-  rail.addEventListener('wheel', stop, { passive: true });
-  rail.addEventListener('touchstart', stop, { passive: true });
-  rail.addEventListener('keydown', stop);
+  var box = document.querySelector('.r-sticky'), notes = [].slice.call(document.querySelectorAll('.r-note'));
+  if (box && notes.length && 'IntersectionObserver' in window) {
+    var no = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) box.setAttribute('data-on', String(notes.indexOf(e.target) + 1)); }); }, { rootMargin: '-45% 0px -45% 0px' });
+    notes.forEach(function (n) { no.observe(n); });
+  }
 })();
-</script></body>
-</html>
+</script></body></html>
