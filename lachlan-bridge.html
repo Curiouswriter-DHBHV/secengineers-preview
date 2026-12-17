@@ -961,6 +961,42 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
     .pj-fig img { scale: 1.08; animation: sv-settle 1400ms var(--sv-ease) both, pj-depth linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 640px; }
   }
 }
+/* annotated photo, file list, questions */
+.pj-view { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px 96px; align-items: center; margin-top: 96px; }
+.pj-view-fig { position: relative; margin: 0; aspect-ratio: 440 / 488; overflow: hidden; background: var(--sv-paper-2); }
+.pj-view-fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pj-pin { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; width: 44px; height: 44px; display: grid; place-items: center; background: var(--sv-ink); color: var(--sv-on-ink); border: 1px solid var(--sv-on-ink); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; transition: background-color 180ms ease, color 180ms ease, scale 160ms var(--sv-ease); }
+.pj-pin::after { content: ""; position: absolute; inset: -9px; border: 1px solid var(--sv-on-ink); opacity: 0; scale: 0.8; transition: opacity 260ms var(--sv-ease), scale 260ms var(--sv-ease); }
+.pj-pin.is-on { background: var(--sv-on-ink); color: var(--sv-ink); }
+.pj-pin.is-on::after { opacity: 1; scale: 1; }
+.pj-pin:active { scale: 0.94; }
+.pj-pin:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .pj-pin:hover { scale: 1.08; } }
+.pj-view-tx h3 { margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
+.pj-view-note { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--sv-ink); min-height: 190px; transition: opacity 200ms var(--sv-ease), translate 200ms var(--sv-ease); }
+.pj-view-note.is-swap { opacity: 0; translate: 0 6px; }
+.pj-view-note h4 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 400; }
+.pj-view-note p { margin: 12px 0 0; font-size: 19px; line-height: 1.6; max-width: 46ch; }
+.pj-files { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 56px; }
+.pj-files p { margin: 0; font-size: 19px; }
+.pj-files ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pj-files li { padding: 10px 18px; border: 1px solid var(--sv-ink); background: var(--sv-paper); font-size: 17px; line-height: 1; transition: background-color 180ms ease, color 180ms ease; }
+@media (hover: hover) and (pointer: fine) { .pj-files li:hover { background: var(--sv-ink); color: var(--sv-on-ink); } }
+.pj-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 96px; align-items: start; }
+.pj-faq h2 { margin: 0; }
+.pj-qs { border-top: 1px solid var(--sv-ink); }
+.pj-qs details { border-bottom: 1px solid var(--sv-rule); }
+.pj-qs summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: 24px; line-height: 1.25; cursor: pointer; transition: translate 240ms var(--sv-ease); }
+.pj-qs summary::-webkit-details-marker { display: none; }
+.pj-qs summary::after { content: "+"; font-size: 32px; line-height: 1; transition: rotate 260ms var(--sv-ease); }
+.pj-qs details[open] summary::after { rotate: 45deg; }
+.pj-qs summary:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 3px; }
+.pj-qs summary:active { translate: 0 1px; }
+.pj-qs p { margin: 0; padding: 0 56px 28px 0; font-size: 19px; line-height: 1.6; max-width: 52ch; animation: pj-open 320ms var(--sv-ease) both; }
+@keyframes pj-open { from { opacity: 0; translate: 0 -6px; } }
+@media (hover: hover) and (pointer: fine) { .pj-qs summary:hover { translate: 6px 0; } }
+@media (max-width: 1080px) { .pj-view, .pj-faq { grid-template-columns: minmax(0, 1fr); } .pj-view { margin-top: 64px; } .pj-view-fig { max-width: 440px; } }
+@media (prefers-reduced-motion: reduce) { .pj-pin, .pj-pin::after, .pj-view-note, .pj-qs summary, .pj-qs summary::after { transition: none; } .pj-qs p { animation: none; } .pj-pin:hover { scale: none; } }
 @media (prefers-reduced-motion: reduce) { .pj-rows li::after, .pj-rows h3, .pj-steps li { transition: none; } .pj-rows li:hover h3, .pj-steps li:hover { translate: none; } }</style></head>
 <body>
 <script>document.documentElement.classList.add('pj-js');</script>
@@ -1036,6 +1072,21 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
       <p data-rv style="--i:2">We prepared the steel fabrication drawings for the job. That work is the step between the engineer&rsquo;s design and the workshop: every curved member is shown with its dimensions, its splices and the holes for its bolts, so the shop can cut and roll the steel to match.</p>
       <p data-rv style="--i:3">A shape like this leaves little room for guesswork. Each loop has to meet its neighbours and the deck at the right point, so the drawings were checked against the model before they went to the fabricator.</p>
     </div>
+    <div class="pj-view" data-rv>
+      <figure class="pj-view-fig">
+        <img src="images/lachlan-bridge-loops.jpg" alt="Steel loops of Lachlan Bridge narrowing over the deck" width="440" height="488" loading="lazy">
+        <button type="button" class="pj-pin is-on" style="--x:72%;--y:22%" data-n="0" aria-label="Show note: the loops">1</button>
+        <button type="button" class="pj-pin" style="--x:50%;--y:50%" data-n="1" aria-label="Show note: where the loops narrow">2</button>
+        <button type="button" class="pj-pin" style="--x:64%;--y:84%" data-n="2" aria-label="Show note: the deck">3</button>
+      </figure>
+      <div class="pj-view-tx">
+        <h3>Pick a point on the bridge</h3>
+        <div class="pj-view-note" aria-live="polite">
+          <h4 data-t>The loops</h4>
+          <p data-p>Each loop is a curved member. Its drawing gives the length along the curve, the splice points and the bolt holes.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1048,6 +1099,10 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
       <li data-rv style="--i:2"><h3>Assemblies</h3><p>How the pieces fit together in the shop before they ship to site.</p></li>
       <li class="pj-row-go" data-rv style="--i:3"><h3>Have a steel job?</h3><div><p>Send the drawings and your dates for a scope.</p><a class="sv-lnk" href="steel-fabrication-drawings.html">Steel fabrication drawings</a></div></li>
     </ul>
+    <div class="pj-files" data-rv>
+      <p>Files that go out with a package</p>
+      <ul><li>DWG</li><li>DXF</li><li>PDF</li><li>NC / DSTV</li><li>Material lists</li></ul>
+    </div>
   </div>
 </section>
 
@@ -1061,6 +1116,18 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
       <li data-rv style="--i:3"><h3>Check</h3><p>Drawings are checked against the model before they leave.</p></li>
       <li data-rv style="--i:4"><h3>Issue</h3><p>Shop drawings and material lists go to the fabricator. Revisions come back to us.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="sv-sec" id="faq" aria-labelledby="fq-h">
+  <div class="sv-wrap pj-faq">
+    <h2 id="fq-h" data-rv>Before you send drawings</h2>
+    <div class="pj-qs" data-rv>
+      <details name="pj-q" open><summary>What do you need to start?</summary><p>The engineer&rsquo;s drawings and specification, plus your dates. The standards you build to and any fabricator requirements help too.</p></details>
+      <details name="pj-q"><summary>Which files do you issue?</summary><p>DWG, DXF and PDF drawings, NC and DSTV files for cutting machines, and material lists.</p></details>
+      <details name="pj-q"><summary>How are the drawings checked?</summary><p>Against the model, before they are issued to the fabricator.</p></details>
+      <details name="pj-q"><summary>What happens when the design changes?</summary><p>Revisions come back to us. We update the model and re-issue the affected drawings.</p></details>
+    </div>
   </div>
 </section>
 
@@ -1279,6 +1346,32 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
     rv.forEach(function (el) { io.observe(el); });
     setTimeout(function () { rv.forEach(show); }, 6000);
   }
+})();
+</script>
+<script>
+// Annotated photo: pins and notes stay in step
+(function () {
+  var view = document.querySelector('.pj-view');
+  if (!view) return;
+  var notes = [
+    ['The loops', 'Each loop is a curved member. Its drawing gives the length along the curve, the splice points and the bolt holes.'],
+    ['Where the loops narrow', 'Each frame is smaller than the one before it, so every piece carries its own mark and the shop can tell them apart.'],
+    ['The deck', 'The deck meets the loops at set points. Those points are dimensioned so each assembly can be built the same way.']
+  ];
+  var pins = [].slice.call(view.querySelectorAll('.pj-pin'));
+  var box = view.querySelector('.pj-view-note'), t = box.querySelector('[data-t]'), p = box.querySelector('[data-p]');
+  var cur = 0, timer = 0;
+  pins.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = +b.getAttribute('data-n');
+      if (n === cur) return;
+      cur = n;
+      pins.forEach(function (x) { x.classList.toggle('is-on', x === b); });
+      box.classList.add('is-swap');
+      clearTimeout(timer);
+      timer = setTimeout(function () { t.textContent = notes[n][0]; p.textContent = notes[n][1]; box.classList.remove('is-swap'); }, 160);
+    });
+  });
 })();
 </script>
 <script>
