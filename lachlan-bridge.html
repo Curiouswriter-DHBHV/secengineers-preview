@@ -1055,7 +1055,16 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .pj-js [data-rv].in { opacity: 1; translate: 0 0; transition: opacity 520ms var(--sv-ease), translate 520ms var(--sv-ease); transition-delay: calc(var(--i, 0) * 60ms); }
 @media (max-width: 1080px) { .pj-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .pj-steps { grid-template-columns: minmax(0, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .pj-w, .pj-fig { animation: none; } .pj-js [data-rv], .pj-js [data-rv].in { translate: none; transition-duration: 1ms; transition-delay: 0ms; } .pj-rail img { transition: none; } }</style></head>
+@media (prefers-reduced-motion: reduce) { .pj-w, .pj-fig { animation: none; } .pj-js [data-rv], .pj-js [data-rv].in { translate: none; transition-duration: 1ms; transition-delay: 0ms; } .pj-rail img { transition: none; } }/* asymmetric rows and a staircase of steps */
+.pj-rows { list-style: none; margin: 56px 0 0; padding: 0; border-top: 1px solid var(--sv-ink); }
+.pj-rows li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 72px; align-items: baseline; padding: 40px 0; border-bottom: 1px solid var(--sv-rule); }
+.pj-rows h3 { margin: 0; font-size: clamp(28px, 3vw, 44px); line-height: 1.08; letter-spacing: -0.01em; }
+.pj-rows p { margin: 0; font-size: 19px; line-height: 1.6; max-width: 46ch; }
+.pj-rows .sv-lnk { margin-top: 12px; }
+.pj-story { gap: 32px 120px; }
+@media (min-width: 1081px) { .pj-steps li { margin-top: calc(var(--i, 0) * 32px); } .pj-steps li:nth-child(n+2) { margin-top: calc(var(--i, 0) * 32px); } .pj-steps { padding-bottom: 128px; } }
+@media (max-width: 1080px) { .pj-rows li { grid-template-columns: minmax(0, 1fr); } }
+.pj-rail a:active img { transform: scale(0.98); }</style></head>
 <body>
 <script>document.documentElement.classList.add('pj-js');</script>
 <a class="sv-skip" href="#main">Skip to content</a>
@@ -1136,11 +1145,11 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 <section class="sv-sec sv-scope" id="scope" aria-labelledby="sc-h">
   <div class="sv-wrap">
     <div class="sv-hd"><h2 id="sc-h" data-rv>What fabrication drawings cover</h2></div>
-    <ul class="sv-cards pj-cards">
+    <ul class="pj-rows">
       <li data-rv style="--i:0"><h3>Member drawings</h3><p>Each beam, loop and plate with its size, length, material grade and piece mark.</p></li>
       <li data-rv style="--i:1"><h3>Connections</h3><p>Bolt groups, weld symbols and splice plates, drawn to the engineer&rsquo;s design.</p></li>
       <li data-rv style="--i:2"><h3>Assemblies</h3><p>How the pieces fit together in the shop before they ship to site.</p></li>
-      <li class="sv-card-go" data-rv style="--i:3"><h3>Have a steel job?</h3><p>Send the drawings and your dates for a scope.</p><a class="sv-lnk sv-lnk-inv" href="steel-fabrication-drawings.html">Steel fabrication drawings</a></li>
+      <li class="pj-row-go" data-rv style="--i:3"><h3>Have a steel job?</h3><div><p>Send the drawings and your dates for a scope.</p><a class="sv-lnk" href="steel-fabrication-drawings.html">Steel fabrication drawings</a></div></li>
     </ul>
   </div>
 </section>
