@@ -1041,7 +1041,10 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .pj-cmp-view img { position: absolute; inset: 0; height: 100% !important; object-fit: cover; pointer-events: none; }
 .pj-cmp-lines { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
 .pj-cmp-rule { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--sv-paper); transform: translateX(calc(var(--pw, 0px) - 1px)); pointer-events: none; }
-.pj-cmp-knob { position: absolute; top: 50%; left: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 2px solid var(--sv-paper); background: var(--sv-shade); transform: translateX(var(--pw, 0px)); pointer-events: none; transition: transform 0ms; }
+.pj-cmp-knob { position: absolute; top: 50%; left: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 50%; background: rgba(22, 24, 29, 0.38); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); transform: translateX(var(--pw, 0px)) scale(var(--ks, 1)); pointer-events: none; transition: scale 0ms; }
+.pj-cmp-view.is-down { --ks: 0.9; }
+.pj-cmp-view:not(.is-down) .pj-cmp-knob { transition: transform 160ms var(--sv-ease); }
+@media (prefers-reduced-transparency: reduce) { .pj-cmp-knob { background: var(--sv-ink); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .pj-cmp-in { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .pj-cmp-view:has(.pj-cmp-in:focus-visible) { outline: 2px solid var(--sv-focus); outline-offset: 3px; }
 .pj-cmp figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--sv-muted); max-width: 52ch; }
@@ -1396,6 +1399,28 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
     view.style.setProperty('--pw', (view.clientWidth * v / 100) + 'px');
   };
   input.addEventListener('input', function () { set(+input.value); });
+  var vel = 0, lastX = 0, lastT = 0, coast = 0;
+  view.addEventListener('pointerdown', function (e) { cancelAnimationFrame(coast); view.classList.add('is-down'); lastX = e.clientX; lastT = e.timeStamp; vel = 0; });
+  view.addEventListener('pointermove', function (e) {
+    if (!view.classList.contains('is-down')) return;
+    var dt = e.timeStamp - lastT; if (dt < 1) return;
+    var w = view.clientWidth; vel = ((e.clientX - lastX) / w * 100) / dt; lastX = e.clientX; lastT = e.timeStamp;
+  });
+  var release = function () {
+    if (!view.classList.contains('is-down')) return;
+    view.classList.remove('is-down');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(vel) < 0.02) return;
+    var v = vel, t0 = performance.now(), pos = +input.value;
+    var run = function (now) {
+      var dt = Math.min(now - t0, 32); t0 = now;
+      pos += v * dt; v *= Math.pow(0.998, dt);
+      if (pos < 0 || pos > 100) { pos = pos < 0 ? 0 : 100; v = 0; }
+      input.value = pos; set(pos);
+      if (Math.abs(v) > 0.004) coast = requestAnimationFrame(run);
+    };
+    coast = requestAnimationFrame(run);
+  };
+  view.addEventListener('pointerup', release); view.addEventListener('pointercancel', release);
   window.addEventListener('resize', function () { set(+input.value); });
   set(50);
   // one sweep when it first scrolls into view, stopped by any touch, click or key
