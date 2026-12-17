@@ -936,7 +936,32 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .pj-story { gap: 32px 120px; }
 @media (min-width: 1081px) { .pj-steps li { margin-top: calc(var(--i, 0) * 32px); } .pj-steps li:nth-child(n+2) { margin-top: calc(var(--i, 0) * 32px); } .pj-steps { padding-bottom: 128px; } }
 @media (max-width: 1080px) { .pj-rows li { grid-template-columns: minmax(0, 1fr); } }
-.pj-rail a:active img { transform: scale(0.98); }</style></head>
+.pj-rail a:active img { transform: scale(0.98); }
+/* motion: rail drag, hero depth, row and step hovers */
+.pj-rail { overscroll-behavior-x: contain; }
+.pj-rail img { -webkit-user-drag: none; user-select: none; }
+@media (hover: hover) and (pointer: fine) { .pj-rail { cursor: grab; } }
+.pj-rail.is-drag { cursor: grabbing; scroll-snap-type: none; }
+.pj-rail.is-drag a, .pj-rail.is-coast a { pointer-events: none; }
+.pj-rail.is-coast { scroll-snap-type: none; }
+.pj-rows li { position: relative; }
+.pj-rows li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--sv-ink); transform: scaleX(0); transform-origin: left; transition: transform 420ms var(--sv-ease); }
+.pj-rows h3 { transition: translate 420ms var(--sv-ease); }
+.pj-steps li { transition: translate 420ms var(--sv-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .pj-rows li:hover::after { transform: scaleX(1); }
+  .pj-rows li:hover h3 { translate: 10px 0; }
+  .pj-steps li:hover { translate: 0 -6px; }
+}
+.sv-lnk { transition: color 180ms ease, translate 160ms var(--sv-ease); }
+.sv-lnk:active { translate: 0 1px; }
+@keyframes pj-depth { to { translate: 0 18px; } }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pj-fig img { scale: 1.08; animation: sv-settle 1400ms var(--sv-ease) both, pj-depth linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 640px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .pj-rows li::after, .pj-rows h3, .pj-steps li { transition: none; } .pj-rows li:hover h3, .pj-steps li:hover { translate: none; } }</style></head>
 <body>
 <script>document.documentElement.classList.add('pj-js');</script>
 <a class="sv-skip" href="#main">Skip to content</a>
@@ -1254,6 +1279,51 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
     rv.forEach(function (el) { io.observe(el); });
     setTimeout(function () { rv.forEach(show); }, 6000);
   }
+})();
+</script>
+<script>
+// Projects rail: 1:1 mouse drag, then momentum projected from release velocity (touch keeps native scrolling)
+(function () {
+  var rail = document.querySelector('.pj-rail');
+  if (!rail) return;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var down = false, moved = false, sx = 0, sl = 0, hist = [], raf = 0;
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; rail.classList.remove('is-coast'); }
+  rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  rail.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button) return;
+    stop(); down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; hist = [{ x: e.clientX, t: e.timeStamp }];
+  });
+  rail.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - sx;
+    if (!moved) { if (Math.abs(dx) < 6) return; moved = true; rail.classList.add('is-drag'); rail.setPointerCapture(e.pointerId); }
+    rail.scrollLeft = sl - dx;
+    hist.push({ x: e.clientX, t: e.timeStamp }); if (hist.length > 6) hist.shift();
+  });
+  function end(e) {
+    if (!down) return;
+    down = false; rail.classList.remove('is-drag');
+    if (!moved) return;
+    var a = hist[0], b = hist[hist.length - 1], v = 0;
+    if (b.t > a.t && e.timeStamp - b.t < 80) v = (a.x - b.x) / (b.t - a.t);
+    if (still || Math.abs(v) < 0.05) return;
+    var prev = performance.now();
+    rail.classList.add('is-coast');
+    (function step(now) {
+      var dt = Math.min(now - prev, 32); prev = now;
+      var before = rail.scrollLeft;
+      rail.scrollLeft = before + v * dt;
+      v *= Math.pow(0.998, dt);
+      if (Math.abs(v) < 0.02 || rail.scrollLeft === before) { stop(); return; }
+      raf = requestAnimationFrame(step);
+    })(prev + 16);
+  }
+  rail.addEventListener('pointerup', end);
+  rail.addEventListener('pointercancel', end);
+  rail.addEventListener('wheel', stop, { passive: true });
+  rail.addEventListener('touchstart', stop, { passive: true });
+  rail.addEventListener('keydown', stop);
 })();
 </script></body>
 </html>
