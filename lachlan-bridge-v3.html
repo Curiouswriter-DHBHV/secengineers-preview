@@ -990,21 +990,20 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 @media (hover: hover) and (pointer: fine) { .pj-qs summary:hover { translate: 6px 0; } }
 @media (max-width: 1080px) { .pj-view, .pj-faq { grid-template-columns: minmax(0, 1fr); } .pj-view { margin-top: 64px; } .pj-view-fig { max-width: 440px; } }
 @media (prefers-reduced-motion: reduce) { .pj-qs summary, .pj-qs summary::after { transition: none; } .pj-qs p { animation: none; } }
-@media (prefers-reduced-motion: reduce) { .pj-rows li::after, .pj-rows h3, .pj-steps li { transition: none; } .pj-rows li:hover h3, .pj-steps li:hover { translate: none; } }</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
-<style>
+@media (prefers-reduced-motion: reduce) { .pj-rows li::after, .pj-rows h3, .pj-steps li { transition: none; } .pj-rows li:hover h3, .pj-steps li:hover { translate: none; } }</style><style>
 /* v3: the original page and palette, with industrial touches: ruled grids, mono tags, bracket labels, a warning stripe */
-:root { --m-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Consolas, monospace; --m-accent: #14284B; }
-.m-bar { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--sv-ink); border-bottom: 1px solid var(--sv-ink); font: 400 12px/1.3 var(--m-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--sv-ink); margin-bottom: 48px; }
+:root { --m-mono: var(--sv-text); --m-accent: #14284B; }
+.m-bar { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--sv-ink); border-bottom: 1px solid var(--sv-ink); font: 400 13px/1.3 var(--m-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--sv-ink); margin-bottom: 48px; }
 .m-stripe { height: 16px; background: repeating-linear-gradient(-45deg, var(--sv-ink) 0 12px, var(--sv-paper) 12px 24px); border-block: 1px solid var(--sv-ink); }
 .sv-sec#project { padding-top: 64px; }
 .sv-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sv-facts div { padding: 20px 24px 24px; border-left: 1px solid var(--sv-on-ink-rule); }
 .sv-facts div:first-child { border-left: 0; padding-left: 0; }
-.sv-facts dt { font: 400 12px/1.3 var(--m-mono); letter-spacing: .08em; text-transform: uppercase; }
+.sv-facts dt { font: 400 13px/1.3 var(--m-mono); letter-spacing: .08em; text-transform: uppercase; }
 .pj-notes { border: 1px solid var(--sv-ink); }
 .pj-notes > div { padding: 24px; border-bottom: 1px solid var(--sv-ink); }
 .pj-notes > div:last-child { border-bottom: 0; }
-.pj-notes dt { font: 700 12px/1.3 var(--m-mono); letter-spacing: .08em; text-transform: uppercase; }
+.pj-notes dt { font: 400 13px/1.3 var(--m-mono); letter-spacing: .08em; text-transform: uppercase; }
 .pj-notes dt::before { content: "[ "; } .pj-notes dt::after { content: " ]"; }
 .pj-notes dd { margin-top: 12px; }
 .pj-view-fig { border: 1px solid var(--sv-ink); }
@@ -1014,13 +1013,14 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .pj-rows li::after { display: none; }
 @media (hover: hover) and (pointer: fine) { .pj-rows li:hover { background: var(--sv-ink); color: var(--sv-on-ink); } .pj-rows li:hover .sv-lnk { color: var(--sv-on-ink); } .pj-rows li:hover h3 { translate: none; } }
 .pj-files ul { gap: 0; border: 1px solid var(--sv-ink); }
-.pj-files li { border: 0; border-right: 1px solid var(--sv-ink); font: 700 13px/1 var(--m-mono); letter-spacing: .08em; text-transform: uppercase; padding: 16px 20px; }
+.pj-files li { border: 0; border-right: 1px solid var(--sv-ink); font: 400 14px/1 var(--m-mono); letter-spacing: .08em; text-transform: uppercase; padding: 16px 20px; }
 .pj-files li:last-child { border-right: 0; }
-.pj-files p { font: 400 12px/1.3 var(--m-mono); letter-spacing: .08em; text-transform: uppercase; }
+.pj-files p { font: 400 13px/1.3 var(--m-mono); letter-spacing: .08em; text-transform: uppercase; }
 .m-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--sv-ink); }
 .m-steps li { padding: 24px 20px 32px; border-left: 1px solid var(--sv-ink); display: flex; flex-direction: column; gap: 32px; min-height: 280px; transition: background-color 160ms ease, color 160ms ease; }
 .m-steps li:first-child { border-left: 0; }
 .m-n { font: 400 clamp(56px, 6vw, 88px)/.85 var(--sv-display); color: transparent; -webkit-text-stroke: 1.5px var(--sv-ink); font-variant-numeric: lining-nums; }
+.m-n { font-family: var(--sv-display) !important; }
 .m-steps h3 { margin: 0; font-size: 23px; line-height: 1.2; }
 .m-steps p { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--sv-muted); }
 .m-steps li > h3 { margin-top: auto; }
@@ -1029,13 +1029,13 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .pj-qs details { border-bottom: 1px solid var(--sv-ink); }
 .pj-qs details:last-child { border-bottom: 0; }
 .pj-qs summary { padding-inline: 24px; }
-.pj-qs summary::after { content: "[+]"; font: 700 14px/1 var(--m-mono); }
+.pj-qs summary::after { content: "[+]"; font: 400 15px/1 var(--m-mono); }
 .pj-qs details[open] summary { background: var(--m-accent); color: #FFFFFF; }
 .pj-qs details[open] summary::after { content: "[-]"; rotate: none; }
 .pj-qs p { padding: 20px 24px 28px; }
 .pj-rail { border: 1px solid var(--sv-ink); gap: 0; padding: 0; }
 .pj-rail li { padding: 12px 12px 16px; border-right: 1px solid var(--sv-ink); background: var(--sv-paper); }
-.pj-rail p { font: 400 12px/1.3 var(--m-mono); letter-spacing: .08em; text-transform: uppercase; }
+.pj-rail p { font: 400 13px/1.3 var(--m-mono); letter-spacing: .08em; text-transform: uppercase; }
 @media (max-width: 1080px) { .m-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .m-steps li { border-left: 0; border-top: 1px solid var(--sv-ink); min-height: 0; } .m-steps li:first-child { border-top: 0; } .sv-facts { grid-template-columns: minmax(0, 1fr); } .sv-facts div { border-left: 0; padding-left: 0; } }
 @media (max-width: 560px) { .m-steps { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .pj-rows li, .m-steps li { transition: none; } }
