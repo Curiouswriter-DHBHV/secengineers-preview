@@ -1026,9 +1026,41 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .pj-rail p { font: 400 14px/1.3 var(--sv-text); letter-spacing: .08em; text-transform: uppercase; }
 @media (max-width: 1080px) { .m-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; } .sv-facts { grid-template-columns: minmax(0, 1fr); } .sv-facts div + div { padding-left: 0; border-left: 0; } }
 @media (max-width: 560px) { .m-steps { grid-template-columns: minmax(0, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .m-steps li, .m-steps li::before { transition: none; } .m-steps li:hover { translate: none; } }</style></head>
+@media (prefers-reduced-motion: reduce) { .m-steps li, .m-steps li::before { transition: none; } .m-steps li:hover { translate: none; } }/* motion pass: scroll-linked progress, wipe-in section labels, photo settle, drawn step tabs, springy press and hover */
+.pj-progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--m-accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 70; pointer-events: none; }
+@keyframes m-grow { to { transform: scaleX(1); } }
+@keyframes m-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes m-photo { from { scale: 1.14; } to { scale: 1; } }
+@keyframes m-tab { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes m-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.m-steps li { transition: transform 420ms var(--sv-ease); }
+.m-steps li:active { transform: translateY(-1px) scale(0.99); transition-duration: 100ms; }
+.pj-rows li:active h3 { translate: 14px 0; transition-duration: 100ms; }
+.pj-rail a:active h3 { translate: 0 1px; }
+.pj-rail h3 { transition: translate 300ms var(--sv-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .m-steps li:hover { translate: none; transform: translateY(-4px); }
+  .pj-rail a:hover h3 { translate: 0 -2px; }
+  .pj-notes > div { transition: padding-left 420ms var(--sv-ease); }
+  .pj-notes > div:hover { padding-left: 12px; }
+  .pj-notes > div { position: relative; }
+  .pj-notes > div::before { content: ""; position: absolute; left: 0; top: 24px; bottom: 24px; width: 3px; background: var(--m-accent); transform: scaleY(0); transform-origin: top; transition: transform 420ms var(--sv-ease); }
+  .pj-notes > div:hover::before { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pj-js .m-steps li.in::before { animation: m-tab 700ms var(--sv-ease) calc(var(--i, 0) * 60ms + 200ms) both; }
+  .pj-js .m-steps li:not(.in)::before { clip-path: inset(0 100% 0 0); }
+  @supports (animation-timeline: view()) {
+    .pj-progress { animation: m-grow linear both; animation-timeline: scroll(root); }
+    .m-bar span { animation: m-wipe linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
+    .pj-view-fig img { animation: m-photo linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .pj-rail li { animation: m-rise linear both; animation-timeline: view(inline); animation-range: entry 0% entry 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .pj-progress { display: none; } .m-steps li, .pj-notes > div, .pj-notes > div::before, .pj-rail h3 { transition: none; } }</style></head>
 <body>
 <script>document.documentElement.classList.add('pj-js');</script>
+<div class="pj-progress" aria-hidden="true"></div>
 <a class="sv-skip" href="#main">Skip to content</a>
 <!-- MAIN BAR (styles and script: assets/sec-bar) -->
 <nav class="sb" aria-label="Main">
