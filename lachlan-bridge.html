@@ -965,18 +965,11 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .pj-view { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px 96px; align-items: center; margin-top: 96px; }
 .pj-view-fig { position: relative; margin: 0; aspect-ratio: 440 / 488; overflow: hidden; background: var(--sv-paper-2); }
 .pj-view-fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.pj-pin { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; width: 44px; height: 44px; display: grid; place-items: center; background: var(--sv-ink); color: var(--sv-on-ink); border: 1px solid var(--sv-on-ink); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; transition: background-color 180ms ease, color 180ms ease, scale 160ms var(--sv-ease); }
-.pj-pin::after { content: ""; position: absolute; inset: -9px; border: 1px solid var(--sv-on-ink); opacity: 0; scale: 0.8; transition: opacity 260ms var(--sv-ease), scale 260ms var(--sv-ease); }
-.pj-pin.is-on { background: var(--sv-on-ink); color: var(--sv-ink); }
-.pj-pin.is-on::after { opacity: 1; scale: 1; }
-.pj-pin:active { scale: 0.94; }
-.pj-pin:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 3px; }
-@media (hover: hover) and (pointer: fine) { .pj-pin:hover { scale: 1.08; } }
+.pj-notes { margin: 32px 0 0; border-top: 1px solid var(--sv-ink); }
+.pj-notes > div { padding: 24px 0; border-bottom: 1px solid var(--sv-rule); }
+.pj-notes dt { font-size: 24px; line-height: 1.2; }
+.pj-notes dd { margin: 8px 0 0; font-size: 19px; line-height: 1.6; max-width: 46ch; }
 .pj-view-tx h3 { margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
-.pj-view-note { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--sv-ink); min-height: 190px; transition: opacity 200ms var(--sv-ease), translate 200ms var(--sv-ease); }
-.pj-view-note.is-swap { opacity: 0; translate: 0 6px; }
-.pj-view-note h4 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 400; }
-.pj-view-note p { margin: 12px 0 0; font-size: 19px; line-height: 1.6; max-width: 46ch; }
 .pj-files { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 56px; }
 .pj-files p { margin: 0; font-size: 19px; }
 .pj-files ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -996,7 +989,7 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 @keyframes pj-open { from { opacity: 0; translate: 0 -6px; } }
 @media (hover: hover) and (pointer: fine) { .pj-qs summary:hover { translate: 6px 0; } }
 @media (max-width: 1080px) { .pj-view, .pj-faq { grid-template-columns: minmax(0, 1fr); } .pj-view { margin-top: 64px; } .pj-view-fig { max-width: 440px; } }
-@media (prefers-reduced-motion: reduce) { .pj-pin, .pj-pin::after, .pj-view-note, .pj-qs summary, .pj-qs summary::after { transition: none; } .pj-qs p { animation: none; } .pj-pin:hover { scale: none; } }
+@media (prefers-reduced-motion: reduce) { .pj-qs summary, .pj-qs summary::after { transition: none; } .pj-qs p { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .pj-rows li::after, .pj-rows h3, .pj-steps li { transition: none; } .pj-rows li:hover h3, .pj-steps li:hover { translate: none; } }</style></head>
 <body>
 <script>document.documentElement.classList.add('pj-js');</script>
@@ -1077,18 +1070,8 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
     <div class="pj-view" data-rv>
       <figure class="pj-view-fig">
         <img src="images/lachlan-bridge-loops.jpg" alt="Steel loops of Lachlan Bridge narrowing over the deck" width="440" height="488" loading="lazy">
-        <button type="button" class="pj-pin is-on" style="--x:72%;--y:22%" data-n="0" aria-label="Show note: the loops">1</button>
-        <button type="button" class="pj-pin" style="--x:50%;--y:50%" data-n="1" aria-label="Show note: where the loops narrow">2</button>
-        <button type="button" class="pj-pin" style="--x:64%;--y:84%" data-n="2" aria-label="Show note: the deck">3</button>
       </figure>
-      <div class="pj-view-tx">
-        <h3>Pick a point on the bridge</h3>
-        <div class="pj-view-note" aria-live="polite">
-          <h4 data-t>The loops</h4>
-          <p data-p>Each loop is a curved member. Its drawing gives the length along the curve, the splice points and the bolt holes.</p>
-        </div>
-      </div>
-    </div>
+      <div class="pj-view-tx"><h3>What the drawings show on this bridge</h3><dl class="pj-notes"><div><dt>The loops</dt><dd>Each loop is a curved member. Its drawing gives the length along the curve, the splice points and the bolt holes.</dd></div><div><dt>Where the loops narrow</dt><dd>Each frame is smaller than the one before it, so every piece carries its own mark and the shop can tell them apart.</dd></div><div><dt>The deck</dt><dd>The deck meets the loops at set points. Those points are dimensioned so each assembly can be built the same way.</dd></div></dl></div>
   </div>
 </section>
 
@@ -1349,32 +1332,7 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
   }
 })();
 </script>
-<script>
-// Annotated photo: pins and notes stay in step
-(function () {
-  var view = document.querySelector('.pj-view');
-  if (!view) return;
-  var notes = [
-    ['The loops', 'Each loop is a curved member. Its drawing gives the length along the curve, the splice points and the bolt holes.'],
-    ['Where the loops narrow', 'Each frame is smaller than the one before it, so every piece carries its own mark and the shop can tell them apart.'],
-    ['The deck', 'The deck meets the loops at set points. Those points are dimensioned so each assembly can be built the same way.']
-  ];
-  var pins = [].slice.call(view.querySelectorAll('.pj-pin'));
-  var box = view.querySelector('.pj-view-note'), t = box.querySelector('[data-t]'), p = box.querySelector('[data-p]');
-  var cur = 0, timer = 0;
-  pins.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var n = +b.getAttribute('data-n');
-      if (n === cur) return;
-      cur = n;
-      pins.forEach(function (x) { x.classList.toggle('is-on', x === b); });
-      box.classList.add('is-swap');
-      clearTimeout(timer);
-      timer = setTimeout(function () { t.textContent = notes[n][0]; p.textContent = notes[n][1]; box.classList.remove('is-swap'); }, 160);
-    });
-  });
-})();
-</script>
+
 <script>
 // Projects rail: 1:1 mouse drag, then momentum projected from release velocity (touch keeps native scrolling)
 (function () {
