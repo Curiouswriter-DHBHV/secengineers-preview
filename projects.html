@@ -1110,88 +1110,65 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .pj-hero .r-crumb [aria-current] { color: var(--sv-ink); }
 .pj-hero .r-lead { color: var(--sv-ink); max-width: 24ch; }
 .pj-hero .r-btn-inv { background: var(--sv-ink); color: var(--sv-on-ink); border-color: var(--sv-ink); }
-.pj-hero .r-facts { border-top-color: var(--sv-rule); }
+.pj-hero .r-facts { border-top-color: var(--sv-rule); margin-top: 0; }
 .pj-hero .r-facts div + div { border-left-color: var(--sv-rule); }
 .pj-hero .r-facts dt { color: var(--sv-muted); }
-.pj-feat { align-self: end; }
-.pj-feat .r-fig { max-height: min(520px, 58svh); }
-.pj-feat .r-fig a { display: block; height: 100%; }
-.pj-feat-l { display: block; margin-top: 16px; text-decoration: none; color: var(--sv-ink); font-size: 17px; line-height: 1.45; }
-.pj-feat-l strong { display: block; font-family: var(--sv-display); font-weight: 400; font-size: 26px; line-height: 1.15; transition: translate 300ms var(--sv-ease); }
-.pj-feat-l span { display: block; color: var(--sv-muted); }
-.pj-feat-l .pj-sv, .pj-card .pj-sv { color: var(--sv-focus); }
-.pj-feat-l:hover strong { translate: 0 -2px; }
-.pj-hero .r-acts { margin-bottom: 64px; }
+.pj-hero .r-facts dd { font-size: clamp(18px, 1.5vw, 22px); font-variant-numeric: lining-nums tabular-nums; }
+.pj-stage { padding-bottom: 120px; }
+.pj-hero .r-acts { margin-bottom: 56px; }
 
-.pj-a, .pj-b, .pj-c, .pj-d { list-style: none; margin: 56px 0 0; padding: 0; }
-.pj-card a { display: block; text-decoration: none; color: inherit; }
-.pj-card .im { display: block; overflow: hidden; background: var(--sv-paper-2); }
-.pj-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 500ms var(--sv-ease); }
-.pj-card h3 { font-family: var(--sv-display); font-weight: 400; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; margin: 18px 0 0; transition: translate 300ms var(--sv-ease); }
-.pj-card p { font-size: 17px; line-height: 1.45; color: var(--sv-muted); margin: 6px 0 0; }
-.pj-card p.pj-sv { margin-top: 2px; }
-.pj-card a:hover img { scale: 1.03; }
-.pj-card a:hover h3 { translate: 0 -2px; }
-.pj-card a:focus-visible, .pj-feat-l:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 6px; }
+.pj-wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: stretch; }
+.pj-aside { position: relative; }
+.pj-panel { position: sticky; top: 112px; aspect-ratio: 560 / 680; max-height: calc(100svh - 152px); background: var(--sv-ink); overflow: hidden; margin-top: 8px; }
+.pj-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); scale: 1;
+  transition: clip-path 560ms var(--sv-ease), scale 900ms var(--sv-ease), opacity 160ms linear; }
+.pj-panel img.f { clip-path: inset(0); }
 
-.pj-a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap: 32px; align-items: end; }
-.pj-a .im { aspect-ratio: 560 / 680; }
-.pj-a .a2 .im { aspect-ratio: 1 / 1; }
-.pj-a .a3 .im { aspect-ratio: 4 / 5; }
+.pj-groups { margin-top: 88px; }
+.pj-grp + .pj-grp { margin-top: 72px; }
+.pj-grp .r-lbl { margin-bottom: 20px; }
+.pj-list { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--sv-rule); }
+.pj-list li { border-bottom: 1px solid var(--sv-rule); }
+.pj-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; align-items: baseline; padding: 26px 0; text-decoration: none; color: var(--sv-ink);
+  transition: opacity 240ms var(--sv-ease); }
+.pj-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--sv-ink); transform: scaleX(0); transform-origin: left; transition: transform 520ms var(--sv-ease); }
+.pj-row h3 { grid-column: 1; grid-row: 1; margin: 0; font-family: var(--sv-display); font-weight: 400; font-size: clamp(30px, 3.5vw, 52px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance;
+  transition: translate 420ms var(--sv-ease); }
+.pj-sv { grid-column: 2; grid-row: 1; font-size: 17px; color: var(--sv-focus); text-align: right; }
+.pj-pl { grid-column: 1 / -1; grid-row: 2; font-size: 17px; color: var(--sv-muted); }
+.pj-th { display: none; }
+.pj-row:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 4px; }
 
-.pj-b a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
-.pj-b .im { aspect-ratio: 4 / 3; }
-.pj-b h3 { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.05; margin-top: 0; }
-.pj-b p { font-size: 20px; }
-.pj-go { display: inline-block; margin-top: 32px; font-size: 18px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; color: var(--sv-ink); }
-
-.pj-c { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 40px 56px; }
-.pj-c .c1 { grid-row: 1 / span 2; }
-.pj-c .c1 .im { aspect-ratio: 560 / 680; max-height: 620px; width: 100%; }
-.pj-c .c2 a, .pj-c .c3 a { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; align-items: end; }
-.pj-c .c2 .im, .pj-c .c3 .im { aspect-ratio: 560 / 680; }
-.pj-c .c2 h3, .pj-c .c3 h3 { margin-top: 0; }
-
-.pj-d { border-top: 1px solid var(--sv-rule); }
-.pj-d .pj-card { border-bottom: 1px solid var(--sv-rule); }
-.pj-d a { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 40px; align-items: center; padding: 24px 0; }
-.pj-d .im { aspect-ratio: 4 / 3; }
-.pj-d .tx { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap: 8px 32px; align-items: baseline; }
-.pj-d h3 { margin: 0; font-size: clamp(24px, 2.6vw, 36px); }
-.pj-d p { margin: 0; }
-
-.pj-card h3, .pj-feat-l strong { text-wrap: balance; }
-.pj-hero .r-facts dd { font-variant-numeric: lining-nums tabular-nums; }
-.pj-card a:active h3 { translate: 0 0; }
-.pj-card a:active img { scale: 1.01; }@media (max-width: 1024px) {
-  .pj-b a { gap: 40px; }
-  .pj-c { gap: 32px; }
-  .pj-d .tx { grid-template-columns: minmax(0, 1fr); }
+@media (hover: hover) and (pointer: fine) {
+  .pj-row.on h3, .pj-row:hover h3 { translate: 14px 0; }
+  .pj-row.on::after, .pj-row:hover::after { transform: scaleX(1); }
+  .pj-groups:has(.pj-row:hover) .pj-row:not(:hover), .pj-groups:has(.pj-row:focus-visible) .pj-row:not(:focus-visible) { opacity: .4; }
+  .pj-row:active h3 { translate: 10px 0; }
 }
-@media (max-width: 900px) {
-  .pj-a { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 24px; align-items: start; }
-  .pj-a .a1 { grid-column: 1 / -1; }
-  .pj-a .a1 .im { aspect-ratio: 16 / 9; }
-  .pj-a .im, .pj-a .a2 .im, .pj-a .a3 .im { aspect-ratio: 4 / 5; }
-  .pj-a .a1 .im { aspect-ratio: 16 / 9; }
-  .pj-b a { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .pj-c { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 24px; }
-  .pj-c .c1 { grid-row: auto; grid-column: 1 / -1; }
-  .pj-c .c1 .im { aspect-ratio: 16 / 9; max-height: none; }
-  .pj-c .c2 a, .pj-c .c3 a { display: block; }
-  .pj-c .c2 h3, .pj-c .c3 h3 { margin-top: 18px; }
-  .pj-feat { margin-top: 24px; }
+
+@media (max-width: 1024px) { .pj-wrap { gap: 48px; } }
+@media (max-width: 900px), (hover: none) {
+  .pj-wrap { grid-template-columns: minmax(0, 1fr); }
+  .pj-aside { display: none; }
+  .pj-row { grid-template-columns: 88px minmax(0, 1fr); gap: 2px 20px; align-items: start; padding: 20px 0; }
+  .pj-th { display: block; grid-column: 1; grid-row: 1 / span 3; aspect-ratio: 4 / 5; overflow: hidden; background: var(--sv-paper-2); }
+  .pj-th img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pj-row h3 { grid-column: 2; grid-row: 1; font-size: clamp(24px, 6vw, 34px); align-self: end; }
+  .pj-pl { grid-column: 2; grid-row: 2; font-size: 16px; }
+  .pj-sv { grid-column: 2; grid-row: 3; text-align: left; font-size: 16px; }
+  .pj-row::after { display: none; }
+  .pj-row:active { background: var(--sv-paper-2); }
 }
 @media (max-width: 560px) {
-  .pj-a, .pj-b, .pj-c, .pj-d { margin-top: 40px; }
-  .pj-card h3 { font-size: 24px; margin-top: 14px; }
-  .pj-card p { font-size: 16px; }
-  .pj-c .c2 a, .pj-c .c3 a { grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: center; }
-  .pj-d a { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; padding: 20px 0; }
-  .pj-d h3 { font-size: 22px; }
-  .pj-hero .r-acts { margin-bottom: 48px; }
+  .pj-stage { padding-bottom: 72px; }
+  .pj-groups { margin-top: 56px; }
+  .pj-grp + .pj-grp { margin-top: 56px; }
+  .pj-hero .r-acts { margin-bottom: 40px; }
 }
-@media (prefers-reduced-motion: reduce) { .pj-card img, .pj-card h3, .pj-feat-l strong { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pj-panel img, .pj-row, .pj-row h3, .pj-row::after { transition: none; }
+  .pj-panel img { transition: opacity 160ms linear; }
+}
 </style></head><body>
 <script>document.documentElement.classList.add('pj-js');</script>
 <div class="r-progress" aria-hidden="true"></div>
@@ -1233,69 +1210,80 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 
 <main class="mid svc r" id="main">
 
-<section class="r-hero pj-hero" id="top" aria-labelledby="r-h1">
-  <div class="r-w">
-    <div class="r-hero-g">
-      <div>
-        <nav class="r-crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Projects</span></li></ol></nav>
-        <h1 id="r-h1"><span>Our</span><span>projects</span></h1>
-        <p class="r-lead">Eleven jobs across Australia, New Zealand, Hong Kong and the Gulf.</p>
-        <div class="r-acts"><a class="r-btn r-btn-inv" href="contact-us.html">Get a Free Consultation</a><a class="r-lnk" href="global-presence.html">See where we work</a></div>
-      </div>
-      <div class="pj-feat">
-        <figure class="r-fig"><a href="lachlan-bridge.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/lachlan-bridge.jpg" alt="Lachlan Bridge: blue steel loops arching over a shared path for walkers and cyclists" width="560" height="680"></a></figure>
-        <a class="pj-feat-l" href="lachlan-bridge.html"><strong>Lachlan Bridge</strong><span>New South Wales, Australia</span><span class="pj-sv">Steel fabrication drawings</span></a>
+<section class="r-hero pj-hero pj-stage" id="top" aria-labelledby="r-h1">
+  <div class="r-w pj-wrap">
+    <div class="pj-main">
+      <nav class="r-crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Projects</span></li></ol></nav>
+      <h1 id="r-h1"><span>Our</span><span>projects</span></h1>
+      <p class="r-lead">Eleven jobs across Australia, New Zealand, Hong Kong and the Gulf.</p>
+      <div class="r-acts"><a class="r-btn r-btn-inv" href="contact-us.html">Get a Free Consultation</a><a class="r-lnk" href="global-presence.html">See where we work</a></div>
+      <dl class="r-facts">
+        <div><dt>Projects</dt><dd>11</dd></div>
+        <div><dt>Places</dt><dd>Australia, New Zealand, Hong Kong, UAE</dd></div>
+        <div><dt>Work</dt><dd>Steel, BIM, shop drawings, facade</dd></div>
+      </dl>
+      <div class="pj-groups">
+<div class="pj-grp"><div class="r-head"><div><span class="r-lbl" aria-hidden="true"></span><h2 id="g1" data-rv>Steel</h2></div></div><ul class="pj-list" aria-labelledby="g1">
+<li><a class="pj-row on" href="lachlan-bridge.html" data-i="0"><span class="pj-th"><img src="images/home/projects/lachlan-bridge.jpg" alt="" width="560" height="680" loading="lazy"></span><h3>Lachlan Bridge</h3><span class="pj-sv">Steel fabrication drawings</span><span class="pj-pl">New South Wales, Australia</span></a></li>
+<li><a class="pj-row" href="airport-link-bridge.html" data-i="1"><span class="pj-th"><img src="images/home/projects/hk-airport-link-bridge.jpg" alt="" width="560" height="680" loading="lazy"></span><h3>Airport Link Bridge</h3><span class="pj-sv">Steel detailing</span><span class="pj-pl">Hong Kong</span></a></li>
+<li><a class="pj-row" href="yas-island-theme-park.html" data-i="2"><span class="pj-th"><img src="images/home/projects/yas-island-theme-park.jpg" alt="" width="560" height="680" loading="lazy"></span><h3>Yas Island Theme Park</h3><span class="pj-sv">Steel detailing</span><span class="pj-pl">Abu Dhabi, United Arab Emirates</span></a></li>
+<li><a class="pj-row" href="auckland-airport.html" data-i="3"><span class="pj-th"><img src="images/home/projects/auckland-airport.jpg" alt="" width="560" height="680" loading="lazy"></span><h3>Auckland International Airport</h3><span class="pj-sv">Steel fabrication drawings</span><span class="pj-pl">Auckland, New Zealand</span></a></li>
+</ul></div>
+<div class="pj-grp"><div class="r-head"><div><span class="r-lbl" aria-hidden="true"></span><h2 id="g2" data-rv>BIM</h2></div></div><ul class="pj-list" aria-labelledby="g2">
+<li><a class="pj-row" href="hong-kong-metro.html" data-i="4"><span class="pj-th"><img src="images/home/projects/hong-kong-metro.jpg" alt="" width="560" height="680" loading="lazy"></span><h3>Hong Kong Metro</h3><span class="pj-sv">BIM and MEP coordination</span><span class="pj-pl">Hong Kong</span></a></li>
+</ul></div>
+<div class="pj-grp"><div class="r-head"><div><span class="r-lbl" aria-hidden="true"></span><h2 id="g3" data-rv>Shop drawings</h2></div></div><ul class="pj-list" aria-labelledby="g3">
+<li><a class="pj-row" href="canberra-metro.html" data-i="5"><span class="pj-th"><img src="images/home/projects/canberra-metro.jpg" alt="" width="560" height="680" loading="lazy"></span><h3>Canberra Metro</h3><span class="pj-sv">Shop drawings</span><span class="pj-pl">Canberra, Australia</span></a></li>
+<li><a class="pj-row" href="university-of-waikato.html" data-i="6"><span class="pj-th"><img src="images/home/projects/university-of-waikato.jpg" alt="" width="560" height="680" loading="lazy"></span><h3>University of Waikato</h3><span class="pj-sv">Shop drawings</span><span class="pj-pl">Hamilton, New Zealand</span></a></li>
+<li><a class="pj-row" href="auckland-zoo.html" data-i="7"><span class="pj-th"><img src="images/home/projects/auckland-zoo.jpg" alt="" width="560" height="680" loading="lazy"></span><h3>Auckland Zoo</h3><span class="pj-sv">Shop drawings</span><span class="pj-pl">Auckland, New Zealand</span></a></li>
+</ul></div>
+<div class="pj-grp"><div class="r-head"><div><span class="r-lbl" aria-hidden="true"></span><h2 id="g4" data-rv>Facade and cladding</h2></div></div><ul class="pj-list" aria-labelledby="g4">
+<li><a class="pj-row" href="collins-street.html" data-i="8"><span class="pj-th"><img src="images/home/projects/collins-street.jpg" alt="" width="560" height="680" loading="lazy"></span><h3>Collins Street</h3><span class="pj-sv">Facade detailing</span><span class="pj-pl">Melbourne, Australia</span></a></li>
+<li><a class="pj-row" href="convention-center.html" data-i="9"><span class="pj-th"><img src="images/home/projects/nz-convention-centre.jpg" alt="" width="560" height="680" loading="lazy"></span><h3>Convention Center</h3><span class="pj-sv">Curtain wall detailing</span><span class="pj-pl">Auckland, New Zealand</span></a></li>
+<li><a class="pj-row" href="w-hotel.html" data-i="10"><span class="pj-th"><img src="images/home/projects/w-hotel-dubai.jpg" alt="" width="560" height="680" loading="lazy"></span><h3>W Hotel</h3><span class="pj-sv">Cladding detailing</span><span class="pj-pl">Dubai, United Arab Emirates</span></a></li>
+</ul></div>
       </div>
     </div>
-    <dl class="r-facts">
-      <div><dt>Projects</dt><dd>11</dd></div>
-      <div><dt>Places</dt><dd>Australia, New Zealand, Hong Kong, UAE</dd></div>
-      <div><dt>Work</dt><dd>Steel, BIM, shop drawings, facade</dd></div>
-    </dl>
+    <aside class="pj-aside" aria-hidden="true"><div class="pj-panel">
+<img class="f" src="images/home/projects/lachlan-bridge.jpg" alt="" width="560" height="680">
+<img src="images/home/projects/hk-airport-link-bridge.jpg" alt="" width="560" height="680" loading="lazy">
+<img src="images/home/projects/yas-island-theme-park.jpg" alt="" width="560" height="680" loading="lazy">
+<img src="images/home/projects/auckland-airport.jpg" alt="" width="560" height="680" loading="lazy">
+<img src="images/home/projects/hong-kong-metro.jpg" alt="" width="560" height="680" loading="lazy">
+<img src="images/home/projects/canberra-metro.jpg" alt="" width="560" height="680" loading="lazy">
+<img src="images/home/projects/university-of-waikato.jpg" alt="" width="560" height="680" loading="lazy">
+<img src="images/home/projects/auckland-zoo.jpg" alt="" width="560" height="680" loading="lazy">
+<img src="images/home/projects/collins-street.jpg" alt="" width="560" height="680" loading="lazy">
+<img src="images/home/projects/nz-convention-centre.jpg" alt="" width="560" height="680" loading="lazy">
+<img src="images/home/projects/w-hotel-dubai.jpg" alt="" width="560" height="680" loading="lazy">
+</div></aside>
   </div>
 </section>
 
-<section class="r-sec r-band" id="steel" aria-labelledby="steel-h">
-  <div class="r-w">
-    <div class="r-head"><div><span class="r-lbl" aria-hidden="true"></span><h2 id="steel-h" data-rv>Steel</h2></div></div>
-    <ul class="pj-a">
-<li class="pj-card a1"><a href="airport-link-bridge.html"><span class="im"><img src="images/home/projects/hk-airport-link-bridge.jpg" alt="Airport Link Bridge: a long steel link bridge on its supports at night" width="560" height="680" loading="lazy"></span><span class="tx"><h3>Airport Link Bridge</h3><p>Hong Kong</p><p class="pj-sv">Steel detailing</p></span></a></li>
-<li class="pj-card a2"><a href="yas-island-theme-park.html"><span class="im"><img src="images/home/projects/yas-island-theme-park.jpg" alt="Yas Island Theme Park: a curved entrance building framed by a large yellow arch" width="560" height="680" loading="lazy"></span><span class="tx"><h3>Yas Island Theme Park</h3><p>Abu Dhabi, United Arab Emirates</p><p class="pj-sv">Steel detailing</p></span></a></li>
-<li class="pj-card a3"><a href="auckland-airport.html"><span class="im"><img src="images/home/projects/auckland-airport.jpg" alt="Auckland International Airport: a glass terminal front under a steel-framed canopy" width="560" height="680" loading="lazy"></span><span class="tx"><h3>Auckland International Airport</h3><p>Auckland, New Zealand</p><p class="pj-sv">Steel fabrication drawings</p></span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="r-sec" id="bim" aria-labelledby="bim-h">
-  <div class="r-w">
-    <div class="r-head"><div><span class="r-lbl" aria-hidden="true"></span><h2 id="bim-h" data-rv>BIM</h2></div></div>
-    <ul class="pj-b">
-<li class="pj-card"><a href="hong-kong-metro.html"><span class="im"><img src="images/home/projects/hong-kong-metro.jpg" alt="Hong Kong Metro: steel ribs arching over a platform under construction" width="560" height="680" loading="lazy"></span><span class="tx"><h3>Hong Kong Metro</h3><p>Hong Kong</p><p class="pj-sv">BIM and MEP coordination</p><span class="pj-go">Read the project</span></span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="r-sec r-band" id="shop" aria-labelledby="shop-h">
-  <div class="r-w">
-    <div class="r-head"><div><span class="r-lbl" aria-hidden="true"></span><h2 id="shop-h" data-rv>Shop drawings</h2></div></div>
-    <ul class="pj-c">
-<li class="pj-card c1"><a href="canberra-metro.html"><span class="im"><img src="images/home/projects/canberra-metro.jpg" alt="Canberra Metro: a red light rail vehicle on the track" width="560" height="680" loading="lazy"></span><span class="tx"><h3>Canberra Metro</h3><p>Canberra, Australia</p><p class="pj-sv">Shop drawings</p></span></a></li>
-<li class="pj-card c2"><a href="university-of-waikato.html"><span class="im"><img src="images/home/projects/university-of-waikato.jpg" alt="University of Waikato: a glass ground floor under a screen of vertical fins" width="560" height="680" loading="lazy"></span><span class="tx"><h3>University of Waikato</h3><p>Hamilton, New Zealand</p><p class="pj-sv">Shop drawings</p></span></a></li>
-<li class="pj-card c3"><a href="auckland-zoo.html"><span class="im"><img src="images/home/projects/auckland-zoo.jpg" alt="Auckland Zoo: a net canopy hung from steel arches over a timber walkway" width="560" height="680" loading="lazy"></span><span class="tx"><h3>Auckland Zoo</h3><p>Auckland, New Zealand</p><p class="pj-sv">Shop drawings</p></span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="r-sec" id="envelope" aria-labelledby="env-h">
-  <div class="r-w">
-    <div class="r-head"><div><span class="r-lbl" aria-hidden="true"></span><h2 id="env-h" data-rv>Facade and cladding</h2></div></div>
-    <ul class="pj-d">
-<li class="pj-card "><a href="collins-street.html"><span class="im"><img src="images/home/projects/collins-street.jpg" alt="Collins Street: a tall tower with a wide opening near the top" width="560" height="680" loading="lazy"></span><span class="tx"><h3>Collins Street</h3><p>Melbourne, Australia</p><p class="pj-sv">Facade detailing</p></span></a></li>
-<li class="pj-card "><a href="convention-center.html"><span class="im"><img src="images/home/projects/nz-convention-centre.jpg" alt="New Zealand Convention Center: a glass frontage beside a tall block in warm brown panels" width="560" height="680" loading="lazy"></span><span class="tx"><h3>Convention Center</h3><p>Auckland, New Zealand</p><p class="pj-sv">Curtain wall detailing</p></span></a></li>
-<li class="pj-card "><a href="w-hotel.html"><span class="im"><img src="images/home/projects/w-hotel-dubai.jpg" alt="W Hotel Dubai: a tall tower with a domed crown and a lower block at its base" width="560" height="680" loading="lazy"></span><span class="tx"><h3>W Hotel</h3><p>Dubai, United Arab Emirates</p><p class="pj-sv">Cladding detailing</p></span></a></li>
-    </ul>
-  </div>
-</section>
+<script>
+(function () {
+  var rows = [].slice.call(document.querySelectorAll('.pj-row'));
+  var imgs = [].slice.call(document.querySelectorAll('.pj-panel img'));
+  if (!rows.length || imgs.length !== rows.length) return;
+  var cur = 0, z = 1, reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function show(i) {
+    if (i === cur) return;
+    var im = imgs[i], down = i > cur;
+    im.style.transition = 'none';
+    if (reduce.matches) { im.style.clipPath = 'inset(0)'; im.style.opacity = '0'; im.style.scale = '1'; }
+    else { im.style.clipPath = down ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)'; im.style.opacity = '1'; im.style.scale = '1.08'; }
+    im.style.zIndex = ++z;
+    void im.offsetWidth;
+    im.style.transition = '';
+    im.style.clipPath = 'inset(0)'; im.style.opacity = '1'; im.style.scale = '1';
+    rows[cur].classList.remove('on'); rows[i].classList.add('on'); cur = i;
+  }
+  rows.forEach(function (r, i) {
+    r.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') show(i); });
+    r.addEventListener('focus', function () { show(i); });
+  });
+})();
+</script>
 
 </main>
 
