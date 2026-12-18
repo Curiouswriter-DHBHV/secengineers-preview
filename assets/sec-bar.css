@@ -146,3 +146,14 @@ html body footer.site-footer.sf .sf-acc ul{display:none;grid-template-columns:mi
 html body footer.site-footer.sf .sf-acc.open ul{display:grid}
 html body footer.site-footer.sf .sf-col a{display:flex;align-items:center;min-height:44px;padding:4px 0;font-size:15px;line-height:1.3}
 }
+
+/* project inquiry: its own section above the footer */
+html body section.sv-contact{background:#F4F4F2;border-top:1px solid #DEDEDA;scroll-margin-top:80px}
+html body section.sv-contact .sv-foot-close{padding:88px 0}
+html body section.sv-contact h2,html body section.sv-contact .sv-close-txt p,html body section.sv-contact .sv-close-txt a{color:#16181D}
+html body section.sv-contact .sv-close-txt p{color:#5A5E66}
+html body section.sv-contact .sv-form{border:1px solid #DEDEDA}
+html body section.sv-contact a:focus-visible{outline-color:#14284B}
+@media (max-width:760px){html body section.sv-contact .sv-foot-close{padding:52px 0}}
+html body section.sv-contact .sv-btn-inv{background:#16181D;color:#fff;border-color:#16181D}
+html body section.sv-contact .sv-btn-inv:hover{background:#14284B;border-color:#14284B}
