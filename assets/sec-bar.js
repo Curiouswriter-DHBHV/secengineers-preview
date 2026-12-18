@@ -112,3 +112,24 @@
     });
   }
 })();
+
+/* footer on phones: the link groups fold away until tapped */
+(function () {
+  var phone = matchMedia('(max-width: 700px)');
+  var cols = [].slice.call(document.querySelectorAll('.sf-col'));
+  cols.forEach(function (col, i) {
+    var h = col.querySelector('.sf-h'), list = col.querySelector('ul');
+    if (!h || !list) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.innerHTML = h.innerHTML; h.innerHTML = ''; h.appendChild(b);
+    list.id = 'sf-list-' + i; b.setAttribute('aria-controls', list.id);
+    col.classList.add('sf-acc');
+    function sync() {
+      if (phone.matches) { b.removeAttribute('tabindex'); b.setAttribute('aria-expanded', col.classList.contains('open')); }
+      else { b.setAttribute('tabindex', '-1'); b.removeAttribute('aria-expanded'); }
+    }
+    b.addEventListener('click', function () { if (phone.matches) { col.classList.toggle('open'); sync(); } });
+    phone.addEventListener('change', sync);
+    sync();
+  });
+})();
