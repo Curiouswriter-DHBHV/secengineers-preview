@@ -1205,15 +1205,17 @@ html.pj-pin .pj-rail button:hover .pj-tip, html.pj-pin .pj-rail button:focus-vis
 .pj-cue-i svg { width: 20px; height: 20px; }
 @media (prefers-reduced-motion: no-preference) { .pj-cue-i svg, .pj-down svg { animation: pj-nudge 1.8s ease-in-out infinite; } }
 @keyframes pj-nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
-.pj-ap { background: var(--sv-paper-2); border-top: 1px solid var(--sv-rule); border-bottom: 1px solid var(--sv-rule); padding: 64px 24px; margin-top: 64px; }
+.pj-ap { background: var(--sv-ink); color: var(--sv-on-ink); padding: 72px 24px; margin-top: 64px; }
 .pj-ap::before { content: none !important; }
 .pj-ap-t h2 { margin: 0; font-family: var(--sv-display); font-weight: 400; font-size: clamp(34px, 9vw, 64px); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
-.pj-ap-t p { margin: 20px 0 0; max-width: 34ch; font-size: 19px; line-height: 1.45; color: var(--sv-muted); }
+.pj-ap-t p { margin: 20px 0 0; max-width: 34ch; font-size: 20px; line-height: 1.45; color: rgba(255,255,255,.74); }
 .pj-steps { margin: 40px 0 0; padding: 0; }
-.pj-steps div { padding: 22px 0; border-top: 1px solid var(--sv-rule); }
-.pj-steps div:last-child { border-bottom: 1px solid var(--sv-rule); }
-.pj-steps dt { font-family: var(--sv-display); font-size: clamp(24px, 6vw, 32px); line-height: 1.1; letter-spacing: -0.015em; }
-.pj-steps dd { margin: 8px 0 0; max-width: 52ch; font-size: 18px; line-height: 1.5; color: var(--sv-muted); }
+.pj-steps { counter-reset: pjs; }
+.pj-steps div { counter-increment: pjs; padding: 24px 0; border-top: 1px solid rgba(255,255,255,.22); }
+.pj-steps div:last-child { border-bottom: 1px solid rgba(255,255,255,.22); }
+.pj-steps dt { display: flex; align-items: baseline; gap: 18px; font-family: var(--sv-display); font-size: clamp(28px, 7vw, 38px); line-height: 1.05; letter-spacing: -0.02em; color: #fff; }
+.pj-steps dt::before { content: counter(pjs, decimal-leading-zero); flex: none; font-size: 18px; letter-spacing: 0; color: rgba(255,255,255,.55); font-variant-numeric: lining-nums tabular-nums; }
+.pj-steps dd { margin: 10px 0 0; max-width: 52ch; font-size: 19px; line-height: 1.5; color: rgba(255,255,255,.76); }
 @media (min-width: 640px) and (max-width: 899px) { .pj-ap:not(.pj-intro) { display: block; padding-left: var(--edge); padding-right: var(--edge); } }
 .pj-skip { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 48px 24px 24px; }
 .pj-skip-t { font-size: 16px; color: var(--sv-muted); }
@@ -1226,6 +1228,15 @@ html.pj-pin .pj-rail button:hover .pj-tip, html.pj-pin .pj-rail button:focus-vis
 html.pj-pin .pj-ap { position: absolute; inset: 0; margin: 0; padding: 0; border-bottom: 0; }
 html.pj-pin .pj-ap-in { position: absolute; left: var(--edge); right: var(--edge); top: 0; bottom: 0; margin: auto 0; height: max-content; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 96px; align-items: start; will-change: transform; }
 html.pj-pin .pj-steps { margin-top: 0; }
+html.pj-pin .pj-ap-t h2 { font-size: clamp(48px, min(5.6vw, 10.5svh), 100px); }
+html.pj-pin .pj-ap-t p { margin-top: min(3svh, 24px); }
+html.pj-pin .pj-steps dd { margin: 6px 0 0; }
+/* controls turn light while the graphite chapter is on screen */
+html.pj-pin .pj-stage.dk .pj-count, html.pj-pin .pj-stage.dk .pj-cg { color: rgba(255,255,255,.8); }
+html.pj-pin .pj-stage.dk .pj-rail button::after { background: #fff; }
+html.pj-pin .pj-stage.dk .pj-tip { background: var(--sv-ink); color: #fff; }
+html.pj-pin .pj-stage.dk .pj-skip-t { background: var(--sv-ink); color: #fff; }
+html.pj-pin .pj-stage.dk .pj-down { background: #fff; color: var(--sv-ink); box-shadow: none; }
 html.pj-pin .pj-steps div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; padding: min(3svh, 28px) 0; }
 html.pj-pin .pj-steps dd { margin: 4px 0 0; }
 html.pj-pin .pj-intro .pj-cue { position: absolute; left: var(--edge); bottom: 20px; margin: 0; z-index: 2; }
@@ -1239,7 +1250,6 @@ html.pj-pin .pj-skip:hover .pj-skip-t, html.pj-pin .pj-skip:focus-within .pj-ski
 }
 </style></head><body>
 <script>document.documentElement.classList.add('pj-js');</script>
-<div class="r-progress" aria-hidden="true"></div>
 <a class="sv-skip" href="#main">Skip to content</a>
 <!-- MAIN BAR (styles and script: assets/sec-bar) -->
 <nav class="sb" aria-label="Main">
@@ -1416,7 +1426,7 @@ html.pj-pin .pj-skip:hover .pj-skip-t, html.pj-pin .pj-skip:focus-within .pj-ski
     }
     var n = Math.round(pos);
     if (n !== cur) {
-      cur = n;
+      cur = n; stage.classList.toggle('dk', n === 1);
       chs.forEach(function (c, i) { c.classList.toggle('cur', i === n); });
       btns.forEach(function (b, i) { if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
       cg.textContent = n <= 1 ? '' : chs[n].getAttribute('data-group');
