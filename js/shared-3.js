@@ -1,1 +1,1 @@
-document.addEventListener('DOMContentLoaded', function () { var fl = document.querySelector('.film-foot .film-line'); if (fl) fl.remove(); document.querySelectorAll('.footer-grid > .footer-col:not(:last-child) a:nth-of-type(n+4)').forEach(function (a) { a.remove(); }); document.querySelectorAll('.footer-grid > .footer-col:last-child a').forEach(function (a) { if (!/^(About Us|Contact)$/.test(a.textContent.trim())) a.remove(); }); });
+document.addEventListener('DOMContentLoaded', function () { var fl = document.querySelector('.film-foot .film-line'); if (fl) fl.remove(); });
