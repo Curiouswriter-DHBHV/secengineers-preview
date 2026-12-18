@@ -146,3 +146,14 @@ html.pj-pin .pj-skip:hover .pj-skip-t,html.pj-pin .pj-skip:focus-within .pj-skip
 @media (prefers-reduced-motion: reduce){
 html.pj-io .pj-ch:not(.pj-intro) .pj-pic,html.pj-io .pj-ch:not(.pj-intro) .pj-pic img{transition: none;}
 }
+/* pinned view: keep the hero clear of the fixed main bar */
+html.pj-pin .pj-intro .pj-in{top: 112px; bottom: 20px;}
+html.pj-pin .pj-intro h1{font-size: clamp(64px, min(12.4vw, calc((100svh - 560px) / 2)), 200px); margin-top: 16px;}
+html.pj-pin .pj-tiles{top: 112px; height: calc(100% - 112px); overflow: clip;}
+html.pj-pin .pj-stage::before{content: ""; position: absolute; left: 0; right: 0; top: 0; height: 112px; z-index: 4; pointer-events: none; background: linear-gradient(var(--sv-paper) 75%, transparent);}
+html.pj-pin .pj-stage.dk::before{background: linear-gradient(var(--sv-ink) 75%, transparent);}
+@media (max-height: 900px){ html.pj-pin .pj-intro .pj-cue{display: none;} }
+@media (min-height: 901px){
+  html.pj-pin .pj-intro .pj-in{bottom: 80px;}
+  html.pj-pin .pj-intro h1{font-size: clamp(64px, min(12.4vw, calc((100svh - 620px) / 2)), 200px);}
+}
