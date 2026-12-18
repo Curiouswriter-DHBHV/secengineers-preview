@@ -1104,77 +1104,28 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
   .sv-foot-close { padding: 96px 0 72px; }
 }</style><style>
 [hidden] { display: none !important; }
-.pj-s { --edge: max(24px, calc((100vw - 1320px) / 2)); color: var(--sv-ink); }
+.pj-world { --edge: max(24px, calc((100vw - 1320px) / 2)); background: var(--sv-paper); color: var(--sv-ink); }
+.pj-stage { position: relative; background: var(--sv-paper); }
+.pj-rail, .pj-count { display: none; }
+.pj-ch { position: relative; padding: 0 24px; }
 .pj-crumb ol { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 16px; color: var(--sv-muted); }
 .pj-crumb li + li::before { content: "/"; margin-right: 10px; color: var(--sv-rule); }
 .pj-crumb a { color: inherit; text-decoration: none; }
 .pj-crumb [aria-current] { color: var(--sv-ink); }
-
-/* Hero */
-.pj-hero { position: relative; background: var(--sv-paper); padding: 120px 24px 72px; }
-.pj-hero h1 { margin: 28px 0 0; font-family: var(--sv-display); font-weight: 400; font-size: clamp(64px, 20vw, 120px); line-height: .92; letter-spacing: -0.035em; }
-.pj-hero h1 span { display: block; }
-.pj-hero h1 span:last-child { padding-bottom: .14em; }
-.pj-lead { margin: 20px 0 0; max-width: 26ch; font-size: clamp(20px, 5vw, 26px); line-height: 1.35; }
+.pj-intro { padding: 120px 24px 56px; }
+.pj-intro h1 { margin: 28px 0 0; font-family: var(--sv-display); font-weight: 400; font-size: clamp(64px, 20vw, 120px); line-height: .92; letter-spacing: -0.035em; }
+.pj-intro h1 span { display: block; }
+.pj-intro h1 span:last-child { padding-bottom: .14em; }
+.pj-lead { margin: 28px 0 0; max-width: 26ch; font-size: clamp(20px, 5vw, 26px); line-height: 1.35; }
 .pj-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 32px; }
-.pj-facts { margin: 44px 0 0; padding: 24px 0 0; display: grid; gap: 20px; border-top: 1px solid var(--sv-rule); }
+.pj-facts { margin: 48px 0 0; padding: 0; display: grid; gap: 20px; border-top: 1px solid var(--sv-rule); padding-top: 24px; }
 .pj-facts dt { font-size: 15px; color: var(--sv-muted); }
 .pj-facts dd { margin: 4px 0 0; font-size: 19px; font-variant-numeric: lining-nums tabular-nums; }
-.pj-tiles { display: flex; gap: 8px; margin-top: 44px; }
-.pj-col { flex: 1 1 0; min-width: 0; display: grid; gap: 8px; align-content: start; }
-.pj-col a { display: block; overflow: hidden; background: var(--sv-paper-2); }
-.pj-col img { display: block; width: 100%; aspect-ratio: 560 / 680; object-fit: cover; transition: scale 700ms var(--sv-ease); }
-.pj-tiles a:active img { scale: .98; transition-duration: 120ms; }
-.pj-cue { display: flex; align-items: center; gap: 14px; margin: 40px 0 0; font-size: 17px; color: var(--sv-muted); }
-.pj-cue-i { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--sv-rule); border-radius: 50%; color: var(--sv-ink); }
-.pj-cue-i svg { width: 20px; height: 20px; }
-@media (prefers-reduced-motion: no-preference) { .pj-cue-i svg { animation: pj-nudge 1.8s ease-in-out infinite; } }
-@keyframes pj-nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
-@media (hover: hover) and (pointer: fine) {
-  .pj-tiles:has(a:hover) a:not(:hover) { opacity: .5; }
-  .pj-col a { transition: opacity 260ms var(--sv-ease); }
-  .pj-col a:hover img { scale: 1.06; }
-}
-.pj-col a:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 2px; }
-@media (min-width: 900px) {
-  .pj-hero { padding: 128px var(--edge) 56px; min-height: min(100svh, 920px); display: flex; flex-direction: column; justify-content: center; }
-  .pj-hero-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: center; }
-  .pj-hero h1 { font-size: clamp(76px, min(11.4vw, 21svh), 190px); margin-top: min(3.6svh, 32px); }
-  .pj-facts { grid-template-columns: auto 1fr 1fr; gap: 28px; margin-top: min(4.6svh, 44px); }
-  .pj-tiles { margin-top: 0; gap: 12px; }
-  .pj-col { gap: 12px; }
-  .pj-col:nth-child(1) { margin-top: 56px; }
-  .pj-col:nth-child(2) { margin-top: 8px; }
-  .pj-col:nth-child(3) { margin-top: 88px; }
-  .pj-col:nth-child(4) { margin-top: 32px; }
-  .pj-cue { margin-top: 40px; }
-}
+.pj-tiles { display: none; }
 
-/* Approach */
-.pj-approach { background: var(--sv-paper-2); border-top: 1px solid var(--sv-rule); border-bottom: 1px solid var(--sv-rule); padding: 64px 24px; }
-.pj-ap-t h2 { margin: 0; font-family: var(--sv-display); font-weight: 400; font-size: clamp(34px, 9vw, 64px); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
-.pj-ap-t p { margin: 20px 0 0; max-width: 34ch; font-size: 19px; line-height: 1.45; color: var(--sv-muted); }
-.pj-steps { margin: 40px 0 0; padding: 0; }
-.pj-steps div { padding: 22px 0; border-top: 1px solid var(--sv-rule); }
-.pj-steps div:last-child { border-bottom: 1px solid var(--sv-rule); }
-.pj-steps dt { font-family: var(--sv-display); font-size: clamp(24px, 6vw, 32px); line-height: 1.1; letter-spacing: -0.015em; }
-.pj-steps dd { margin: 8px 0 0; max-width: 52ch; font-size: 18px; line-height: 1.5; color: var(--sv-muted); }
-@media (min-width: 900px) {
-  .pj-approach { padding: 104px var(--edge); }
-  .pj-ap-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 96px; align-items: start; }
-  .pj-steps { margin-top: 0; }
-  .pj-steps div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; padding: 28px 0; }
-  .pj-steps dd { margin: 4px 0 0; }
-}
-
-/* Projects: stacked by default */
-.pj-world { background: var(--sv-paper); }
-.pj-stage { position: relative; background: var(--sv-paper); padding: 24px 0 8px; }
-.pj-rail, .pj-count { display: none; }
-.pj-skip { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 48px 24px 24px; }
-.pj-skip-t { font-size: 16px; color: var(--sv-muted); }
-.pj-ch { position: relative; padding: 0 24px; margin-top: 56px; }
-.pj-ch::before { content: attr(data-group); display: block; grid-column: 1 / -1; margin-bottom: 14px; font-size: 16px; color: var(--sv-muted); }
+.pj-ch:not(.pj-intro) { padding: 0 24px 0; margin-top: 64px; }
+.pj-ch:not(.pj-intro)::before { content: attr(data-group); display: block; grid-column: 1 / -1; margin-bottom: 14px; font-size: 16px; color: var(--sv-muted); }
+html.pj-pin .pj-ch::before { content: none !important; }
 .pj-pic { display: block; aspect-ratio: 560 / 680; overflow: hidden; background: var(--sv-paper-2); }
 .pj-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pj-txt { padding-top: 20px; }
@@ -1185,52 +1136,103 @@ html body .sv-foot .site-footer .footer-col a:hover { color: var(--sv-on-ink); }
 .pj-pl { color: var(--sv-muted); }
 .pj-sv { color: var(--sv-focus); margin-top: 2px; }
 .pj-go { margin-top: 14px; width: max-content; border-bottom: 1px solid currentColor; }
-.pj-link:focus-visible, .pj-rail button:focus-visible, .pj-down:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 4px; }
-.pj-sep { height: 72px; background: var(--sv-paper-2); border-top: 1px solid var(--sv-rule); }
+.pj-link:focus-visible, .pj-rail button:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 4px; }
+.pj-link:active .pj-name { translate: 6px 0; transition: translate 120ms var(--sv-ease); }
 @media (min-width: 640px) and (max-width: 899px) {
-  .pj-ch { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 40px; align-items: end; padding: 0 var(--edge); }
+  .pj-ch:not(.pj-intro) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: end; padding: 0 var(--edge); }
   .pj-txt { padding-bottom: 8px; }
+  .pj-intro { padding-left: var(--edge); padding-right: var(--edge); }
 }
-html.pj-io .pj-pic { clip-path: inset(100% 0 0 0); transition: clip-path 900ms var(--sv-ease); }
-html.pj-io .pj-pic img { scale: 1.14; transition: scale 1400ms var(--sv-ease); }
+html.pj-io .pj-ch:not(.pj-intro) .pj-pic { clip-path: inset(100% 0 0 0); transition: clip-path 900ms var(--sv-ease); }
+html.pj-io .pj-ch:not(.pj-intro) .pj-pic img { scale: 1.14; transition: scale 1400ms var(--sv-ease); }
 html.pj-io .pj-ch.in .pj-pic { clip-path: inset(0); }
 html.pj-io .pj-ch.in .pj-pic img { scale: 1; }
 
-/* Pinned: one project per screen. Text and photo never share space. */
+/* Pinned: one project per screen */
+html.pj-pin .pj-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+html.pj-pin .pj-ch, html.pj-pin .pj-ch:not(.pj-intro) { position: absolute; inset: 0; margin: 0; padding: 0; display: block; }
+html.pj-pin .pj-intro { z-index: 0; }
+html.pj-pin .pj-in { position: absolute; left: var(--edge); top: 0; bottom: 0; margin: auto 0; height: max-content; width: min(54vw, 760px); will-change: transform, opacity; }
+html.pj-pin .pj-intro h1 { font-size: clamp(76px, min(12.4vw, 22svh), 200px); margin-top: min(4svh, 36px); }
+html.pj-pin .pj-lead { margin-top: min(3.6svh, 28px); }
+html.pj-pin .pj-facts { grid-template-columns: auto 1fr 1fr; gap: 28px; margin-top: min(5svh, 48px); }
+html.pj-pin .pj-tiles { position: absolute; right: var(--edge); top: 0; width: min(38vw, 560px); height: 100%; display: flex; gap: 12px; align-items: flex-start; }
+html.pj-pin .pj-col { flex: 1 1 0; min-width: 0; display: grid; gap: 12px; will-change: transform; }
+html.pj-pin .pj-col:nth-child(1) { margin-top: 14svh; }
+html.pj-pin .pj-col:nth-child(2) { margin-top: 3svh; }
+html.pj-pin .pj-col:nth-child(3) { margin-top: 20svh; }
+html.pj-pin .pj-col:nth-child(4) { margin-top: 8svh; }
+html.pj-pin .pj-col img { display: block; width: 100%; aspect-ratio: 560 / 680; object-fit: cover; }
+
+html.pj-pin .pj-pic { position: absolute; right: var(--edge); top: 0; bottom: 0; margin: auto 0; height: min(74svh, calc(100svh - 190px)); aspect-ratio: 560 / 680; width: auto; will-change: transform, clip-path; pointer-events: none; }
+html.pj-pin .pj-pic img { transform-origin: 50% 50%; will-change: transform; }
+html.pj-pin .pj-pic::before, html.pj-pin .pj-pic::after { content: none; }
 html.pj-pin .pj-world { --ph: min(74svh, calc(100svh - 190px)); --pw: calc(var(--ph) * 560 / 680); --tw: calc(100vw - 2 * var(--edge) - var(--pw) - 64px); }
-html.pj-pin .pj-stage { position: sticky; top: 0; height: 100svh; overflow: clip; padding: 0; }
-html.pj-pin .pj-ch { position: absolute; inset: 0; margin: 0; padding: 0; display: block; pointer-events: none; }
-html.pj-pin .pj-ch::before { content: none; }
-html.pj-pin .pj-pic { position: absolute; right: var(--edge); top: 0; bottom: 0; margin: auto 0; height: var(--ph); width: var(--pw); aspect-ratio: auto; will-change: transform, clip-path; }
-html.pj-pin .pj-pic img { will-change: transform; transition: scale 900ms var(--sv-ease); }
-html.pj-pin .pj-txt { position: absolute; left: var(--edge); top: 0; bottom: 0; margin: auto 0; height: max-content; width: var(--tw); padding: 0; }
-html.pj-pin .pj-name { font-size: min(11vw, 19svh, calc(var(--tw) / 4.3)); line-height: .92; letter-spacing: -0.035em; will-change: transform, opacity; }
+html.pj-pin .pj-txt { position: absolute; left: var(--edge); top: 0; bottom: 0; margin: auto 0; height: max-content; width: var(--tw); padding: 0; pointer-events: none; }
+html.pj-pin .pj-link { pointer-events: none; }
+html.pj-pin .pj-ch { pointer-events: none; }
+html.pj-pin .pj-ch.cur .pj-pic, html.pj-pin .pj-ch.cur .pj-link, html.pj-pin .pj-intro.cur .pj-in, html.pj-pin .pj-intro.cur .pj-tiles a { pointer-events: auto; }
+html.pj-pin .pj-name { color: #fff; mix-blend-mode: difference; font-size: min(11vw, 19svh, calc(var(--tw) / 4.3)); line-height: .92; letter-spacing: -0.035em; will-change: transform, opacity; }
 html.pj-pin .pj-meta { will-change: transform, opacity; margin-top: min(3.2svh, 26px); }
 html.pj-pin .pj-pl, html.pj-pin .pj-sv, html.pj-pin .pj-go { font-size: 18px; }
-html.pj-pin .pj-ch.cur .pj-pic, html.pj-pin .pj-ch.cur .pj-link { pointer-events: auto; }
-html.pj-pin .pj-ch.cur:has(.pj-link:hover) .pj-pic img, html.pj-pin .pj-ch.cur .pj-pic:hover img { scale: 1.035; }
-html.pj-pin .pj-link:active .pj-name { translate: 6px 0; transition: translate 120ms var(--sv-ease); }
+html.pj-pin .pj-link .pj-go { transition: letter-spacing 400ms var(--sv-ease); }
+html.pj-pin .pj-ch.cur:has(.pj-link:hover) .pj-pic img { scale: 1.035; }
+html.pj-pin .pj-pic img { transition: scale 900ms var(--sv-ease); }
 
 html.pj-pin .pj-count { display: block; position: absolute; left: var(--edge); bottom: 28px; margin: 0; font-size: 16px; color: var(--sv-muted); font-variant-numeric: lining-nums tabular-nums; }
 html.pj-pin .pj-count span { display: inline-block; }
 html.pj-pin .pj-cg { margin-right: 18px; color: var(--sv-ink); }
 html.pj-pin .pj-rail { display: block; position: absolute; right: 8px; top: 50%; translate: 0 -50%; }
 html.pj-pin .pj-rail ul { list-style: none; margin: 0; padding: 0; }
-html.pj-pin .pj-rail button { position: relative; display: flex; align-items: center; justify-content: flex-end; width: 44px; height: 32px; padding: 0 6px 0 0; background: none; border: 0; cursor: pointer; }
+html.pj-pin .pj-rail button { position: relative; display: flex; align-items: center; justify-content: flex-end; width: 44px; height: 30px; padding: 0 6px 0 0; background: none; border: 0; cursor: pointer; }
 html.pj-pin .pj-rail button::after { content: ""; width: 12px; height: 1px; background: var(--sv-ink); opacity: .45; transition: width 420ms var(--sv-ease), opacity 240ms linear; }
 html.pj-pin .pj-rail button:hover::after, html.pj-pin .pj-rail button[aria-current]::after { width: 28px; opacity: 1; }
 html.pj-pin .pj-tip { position: absolute; right: 52px; top: 50%; translate: 8px -50%; white-space: nowrap; font-size: 16px; color: var(--sv-ink); background: var(--sv-paper); padding: 2px 8px; opacity: 0; pointer-events: none; transition: opacity 180ms linear, translate 260ms var(--sv-ease); }
 html.pj-pin .pj-rail button:hover .pj-tip, html.pj-pin .pj-rail button:focus-visible .pj-tip { opacity: 1; translate: 0 -50%; }
-html.pj-pin .pj-skip { padding: 0; position: absolute; right: var(--edge); bottom: 24px; z-index: 5; }
-html.pj-pin .pj-skip-t { font-size: 16px; color: var(--sv-muted); }
+
+/* Added: clickable start photos, scroll cue, approach chapter, skip button */
+.pj-col a { display: block; overflow: hidden; background: var(--sv-paper-2); }
+.pj-col a img { transition: scale 700ms var(--sv-ease); }
+.pj-tiles a:active img { scale: .98; transition-duration: 120ms; }
+.pj-tiles a:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .pj-tiles:has(a:hover) a:not(:hover) { opacity: .5; }
+  .pj-col a { transition: opacity 260ms var(--sv-ease); }
+  .pj-col a:hover img { scale: 1.06; }
+}
+.pj-cue { display: flex; align-items: center; gap: 14px; margin: 36px 0 0; font-size: 17px; color: var(--sv-muted); }
+.pj-cue-i { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--sv-rule); border-radius: 50%; color: var(--sv-ink); }
+.pj-cue-i svg { width: 20px; height: 20px; }
+@media (prefers-reduced-motion: no-preference) { .pj-cue-i svg, .pj-down svg { animation: pj-nudge 1.8s ease-in-out infinite; } }
+@keyframes pj-nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+.pj-ap { background: var(--sv-paper-2); border-top: 1px solid var(--sv-rule); border-bottom: 1px solid var(--sv-rule); padding: 64px 24px; margin-top: 64px; }
+.pj-ap::before { content: none !important; }
+.pj-ap-t h2 { margin: 0; font-family: var(--sv-display); font-weight: 400; font-size: clamp(34px, 9vw, 64px); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+.pj-ap-t p { margin: 20px 0 0; max-width: 34ch; font-size: 19px; line-height: 1.45; color: var(--sv-muted); }
+.pj-steps { margin: 40px 0 0; padding: 0; }
+.pj-steps div { padding: 22px 0; border-top: 1px solid var(--sv-rule); }
+.pj-steps div:last-child { border-bottom: 1px solid var(--sv-rule); }
+.pj-steps dt { font-family: var(--sv-display); font-size: clamp(24px, 6vw, 32px); line-height: 1.1; letter-spacing: -0.015em; }
+.pj-steps dd { margin: 8px 0 0; max-width: 52ch; font-size: 18px; line-height: 1.5; color: var(--sv-muted); }
+@media (min-width: 640px) and (max-width: 899px) { .pj-ap:not(.pj-intro) { display: block; padding-left: var(--edge); padding-right: var(--edge); } }
+.pj-skip { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 48px 24px 24px; }
+.pj-skip-t { font-size: 16px; color: var(--sv-muted); }
 .pj-down { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: var(--sv-ink); color: var(--sv-on-ink); cursor: pointer; box-shadow: 0 10px 24px rgba(22,24,29,.22); transition: transform 160ms var(--sv-ease), background-color 150ms ease; }
 .pj-down svg { width: 24px; height: 24px; }
 .pj-down:active { transform: scale(.94); }
+.pj-down:focus-visible { outline: 2px solid var(--sv-focus); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) { .pj-down:hover { background: var(--sv-focus); } }
-@media (prefers-reduced-motion: no-preference) { .pj-down svg { animation: pj-nudge 1.8s ease-in-out infinite; } }
-
+.pj-sep { height: 72px; background: var(--sv-paper-2); border-top: 1px solid var(--sv-rule); }
+html.pj-pin .pj-ap { position: absolute; inset: 0; margin: 0; padding: 0; border-bottom: 0; }
+html.pj-pin .pj-ap-in { position: absolute; left: var(--edge); right: var(--edge); top: 0; bottom: 0; margin: auto 0; height: max-content; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 96px; align-items: start; will-change: transform; }
+html.pj-pin .pj-steps { margin-top: 0; }
+html.pj-pin .pj-steps div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; padding: min(3svh, 28px) 0; }
+html.pj-pin .pj-steps dd { margin: 4px 0 0; }
+html.pj-pin .pj-intro .pj-cue { position: absolute; left: var(--edge); bottom: 20px; margin: 0; z-index: 2; }
+@media (max-height: 760px) { html.pj-pin .pj-intro .pj-cue { display: none; } }
+html.pj-pin .pj-skip { padding: 0; position: absolute; right: var(--edge); bottom: 24px; z-index: 5; }
 @media (prefers-reduced-motion: reduce) {
-  html.pj-io .pj-pic, html.pj-io .pj-pic img, .pj-col img { transition: none; }
+  html.pj-io .pj-ch:not(.pj-intro) .pj-pic, html.pj-io .pj-ch:not(.pj-intro) .pj-pic img { transition: none; }
 }
 </style></head><body>
 <script>document.documentElement.classList.add('pj-js');</script>
@@ -1272,26 +1274,25 @@ html.pj-pin .pj-skip-t { font-size: 16px; color: var(--sv-muted); }
 <script src="assets/sec-bar.js?v=2" defer></script>
 
 <main class="mid svc r" id="main">
+<div class="pj-world" id="world">
+<div class="pj-stage">
 
-<section class="pj-s pj-hero" id="top" aria-labelledby="r-h1">
-  <div class="pj-hero-in">
-    <div class="pj-hero-t">
-      <nav class="pj-crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Projects</span></li></ol></nav>
-      <h1 id="r-h1"><span>Our</span><span>projects</span></h1>
-      <p class="pj-lead">Eleven jobs across Australia, New Zealand, Hong Kong and the Gulf.</p>
-      <div class="pj-acts"><a class="r-btn" href="contact-us.html">Get a Free Consultation</a><a class="r-lnk" href="global-presence.html">See where we work</a></div>
-      <dl class="pj-facts">
-        <div><dt>Projects</dt><dd>11</dd></div>
-        <div><dt>Places</dt><dd>Australia, New Zealand, Hong Kong, UAE</dd></div>
-        <div><dt>Work</dt><dd>Steel, BIM, shop drawings, facade</dd></div>
-      </dl>
-    </div>
-    <div class="pj-tiles"><div class="pj-col"><a href="lachlan-bridge.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/lachlan-bridge.jpg" alt="" width="560" height="680"></a><a href="airport-link-bridge.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/hk-airport-link-bridge.jpg" alt="" width="560" height="680"></a><a href="yas-island-theme-park.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/yas-island-theme-park.jpg" alt="" width="560" height="680"></a></div><div class="pj-col"><a href="auckland-airport.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/auckland-airport.jpg" alt="" width="560" height="680"></a><a href="hong-kong-metro.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/hong-kong-metro.jpg" alt="" width="560" height="680"></a><a href="canberra-metro.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/canberra-metro.jpg" alt="" width="560" height="680"></a></div><div class="pj-col"><a href="university-of-waikato.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/university-of-waikato.jpg" alt="" width="560" height="680"></a><a href="auckland-zoo.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/auckland-zoo.jpg" alt="" width="560" height="680"></a><a href="collins-street.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/collins-street.jpg" alt="" width="560" height="680"></a></div><div class="pj-col"><a href="convention-center.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/nz-convention-centre.jpg" alt="" width="560" height="680"></a><a href="w-hotel.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/w-hotel-dubai.jpg" alt="" width="560" height="680"></a></div></div>
+<section class="pj-ch pj-intro" data-i="0" data-group="" aria-labelledby="r-h1">
+  <div class="pj-in">
+    <nav class="pj-crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Projects</span></li></ol></nav>
+    <h1 id="r-h1"><span>Our</span><span>projects</span></h1>
+    <p class="pj-lead">Eleven jobs across Australia, New Zealand, Hong Kong and the Gulf.</p>
+    <div class="pj-acts"><a class="r-btn" href="contact-us.html">Get a Free Consultation</a><a class="r-lnk" href="global-presence.html">See where we work</a></div>
+    <dl class="pj-facts">
+      <div><dt>Projects</dt><dd>11</dd></div>
+      <div><dt>Places</dt><dd>Australia, New Zealand, Hong Kong, UAE</dd></div>
+      <div><dt>Work</dt><dd>Steel, BIM, shop drawings, facade</dd></div>
+    </dl>
   </div>
   <p class="pj-cue"><span class="pj-cue-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></span>Scroll on. Each project fills the screen and moves as you scroll.</p>
+  <div class="pj-tiles"><div class="pj-col"><a href="lachlan-bridge.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/lachlan-bridge.jpg" alt="" width="560" height="680"></a><a href="airport-link-bridge.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/hk-airport-link-bridge.jpg" alt="" width="560" height="680"></a><a href="yas-island-theme-park.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/yas-island-theme-park.jpg" alt="" width="560" height="680"></a></div><div class="pj-col"><a href="auckland-airport.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/auckland-airport.jpg" alt="" width="560" height="680"></a><a href="hong-kong-metro.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/hong-kong-metro.jpg" alt="" width="560" height="680"></a><a href="canberra-metro.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/canberra-metro.jpg" alt="" width="560" height="680"></a></div><div class="pj-col"><a href="university-of-waikato.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/university-of-waikato.jpg" alt="" width="560" height="680"></a><a href="auckland-zoo.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/auckland-zoo.jpg" alt="" width="560" height="680"></a><a href="collins-street.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/collins-street.jpg" alt="" width="560" height="680"></a></div><div class="pj-col"><a href="convention-center.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/nz-convention-centre.jpg" alt="" width="560" height="680"></a><a href="w-hotel.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/w-hotel-dubai.jpg" alt="" width="560" height="680"></a></div></div>
 </section>
-
-<section class="pj-s pj-approach" id="approach" aria-labelledby="ap-h">
+<section class="pj-ch pj-ap" data-i="1" data-group="" aria-labelledby="ap-h">
   <div class="pj-ap-in">
     <div class="pj-ap-t">
       <h2 id="ap-h">The same method on every job</h2>
@@ -1305,22 +1306,20 @@ html.pj-pin .pj-skip-t { font-size: 16px; color: var(--sv-muted); }
     </dl>
   </div>
 </section>
+<section class="pj-ch" data-i="2" data-group="Steel" aria-label="Lachlan Bridge"><a class="pj-pic" href="lachlan-bridge.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/lachlan-bridge.jpg" alt="" width="560" height="680"></a><div class="pj-txt"><a class="pj-link" href="lachlan-bridge.html"><h2 class="pj-name">Lachlan Bridge</h2><span class="pj-meta"><span class="pj-pl">New South Wales, Australia</span><span class="pj-sv">Steel fabrication drawings</span><span class="pj-go">Read the project</span></span></a></div></section>
+<section class="pj-ch" data-i="3" data-group="Steel" aria-label="Airport Link Bridge"><a class="pj-pic" href="airport-link-bridge.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/hk-airport-link-bridge.jpg" alt="" width="560" height="680"></a><div class="pj-txt"><a class="pj-link" href="airport-link-bridge.html"><h2 class="pj-name">Airport Link Bridge</h2><span class="pj-meta"><span class="pj-pl">Hong Kong</span><span class="pj-sv">Steel detailing</span><span class="pj-go">Read the project</span></span></a></div></section>
+<section class="pj-ch" data-i="4" data-group="Steel" aria-label="Yas Island Theme Park"><a class="pj-pic" href="yas-island-theme-park.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/yas-island-theme-park.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="yas-island-theme-park.html"><h2 class="pj-name">Yas Island Theme Park</h2><span class="pj-meta"><span class="pj-pl">Abu Dhabi, United Arab Emirates</span><span class="pj-sv">Steel detailing</span><span class="pj-go">Read the project</span></span></a></div></section>
+<section class="pj-ch" data-i="5" data-group="Steel" aria-label="Auckland International Airport"><a class="pj-pic" href="auckland-airport.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/auckland-airport.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="auckland-airport.html"><h2 class="pj-name">Auckland International Airport</h2><span class="pj-meta"><span class="pj-pl">Auckland, New Zealand</span><span class="pj-sv">Steel fabrication drawings</span><span class="pj-go">Read the project</span></span></a></div></section>
+<section class="pj-ch" data-i="6" data-group="BIM" aria-label="Hong Kong Metro"><a class="pj-pic" href="hong-kong-metro.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/hong-kong-metro.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="hong-kong-metro.html"><h2 class="pj-name">Hong Kong Metro</h2><span class="pj-meta"><span class="pj-pl">Hong Kong</span><span class="pj-sv">BIM and MEP coordination</span><span class="pj-go">Read the project</span></span></a></div></section>
+<section class="pj-ch" data-i="7" data-group="Shop drawings" aria-label="Canberra Metro"><a class="pj-pic" href="canberra-metro.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/canberra-metro.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="canberra-metro.html"><h2 class="pj-name">Canberra Metro</h2><span class="pj-meta"><span class="pj-pl">Canberra, Australia</span><span class="pj-sv">Shop drawings</span><span class="pj-go">Read the project</span></span></a></div></section>
+<section class="pj-ch" data-i="8" data-group="Shop drawings" aria-label="University of Waikato"><a class="pj-pic" href="university-of-waikato.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/university-of-waikato.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="university-of-waikato.html"><h2 class="pj-name">University of Waikato</h2><span class="pj-meta"><span class="pj-pl">Hamilton, New Zealand</span><span class="pj-sv">Shop drawings</span><span class="pj-go">Read the project</span></span></a></div></section>
+<section class="pj-ch" data-i="9" data-group="Shop drawings" aria-label="Auckland Zoo"><a class="pj-pic" href="auckland-zoo.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/auckland-zoo.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="auckland-zoo.html"><h2 class="pj-name">Auckland Zoo</h2><span class="pj-meta"><span class="pj-pl">Auckland, New Zealand</span><span class="pj-sv">Shop drawings</span><span class="pj-go">Read the project</span></span></a></div></section>
+<section class="pj-ch" data-i="10" data-group="Facade and cladding" aria-label="Collins Street"><a class="pj-pic" href="collins-street.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/collins-street.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="collins-street.html"><h2 class="pj-name">Collins Street</h2><span class="pj-meta"><span class="pj-pl">Melbourne, Australia</span><span class="pj-sv">Facade detailing</span><span class="pj-go">Read the project</span></span></a></div></section>
+<section class="pj-ch" data-i="11" data-group="Facade and cladding" aria-label="Convention Center"><a class="pj-pic" href="convention-center.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/nz-convention-centre.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="convention-center.html"><h2 class="pj-name">Convention Center</h2><span class="pj-meta"><span class="pj-pl">Auckland, New Zealand</span><span class="pj-sv">Curtain wall detailing</span><span class="pj-go">Read the project</span></span></a></div></section>
+<section class="pj-ch" data-i="12" data-group="Facade and cladding" aria-label="W Hotel"><a class="pj-pic" href="w-hotel.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/w-hotel-dubai.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="w-hotel.html"><h2 class="pj-name">W Hotel</h2><span class="pj-meta"><span class="pj-pl">Dubai, United Arab Emirates</span><span class="pj-sv">Cladding detailing</span><span class="pj-go">Read the project</span></span></a></div></section>
 
-<div class="pj-world pj-s" id="world">
-<div class="pj-stage">
-<section class="pj-ch" data-i="0" data-group="Steel" aria-label="Lachlan Bridge"><a class="pj-pic" href="lachlan-bridge.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/lachlan-bridge.jpg" alt="" width="560" height="680"></a><div class="pj-txt"><a class="pj-link" href="lachlan-bridge.html"><h2 class="pj-name">Lachlan Bridge</h2><span class="pj-meta"><span class="pj-pl">New South Wales, Australia</span><span class="pj-sv">Steel fabrication drawings</span><span class="pj-go">Read the project</span></span></a></div></section>
-<section class="pj-ch" data-i="1" data-group="Steel" aria-label="Airport Link Bridge"><a class="pj-pic" href="airport-link-bridge.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/hk-airport-link-bridge.jpg" alt="" width="560" height="680"></a><div class="pj-txt"><a class="pj-link" href="airport-link-bridge.html"><h2 class="pj-name">Airport Link Bridge</h2><span class="pj-meta"><span class="pj-pl">Hong Kong</span><span class="pj-sv">Steel detailing</span><span class="pj-go">Read the project</span></span></a></div></section>
-<section class="pj-ch" data-i="2" data-group="Steel" aria-label="Yas Island Theme Park"><a class="pj-pic" href="yas-island-theme-park.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/yas-island-theme-park.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="yas-island-theme-park.html"><h2 class="pj-name">Yas Island Theme Park</h2><span class="pj-meta"><span class="pj-pl">Abu Dhabi, United Arab Emirates</span><span class="pj-sv">Steel detailing</span><span class="pj-go">Read the project</span></span></a></div></section>
-<section class="pj-ch" data-i="3" data-group="Steel" aria-label="Auckland International Airport"><a class="pj-pic" href="auckland-airport.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/auckland-airport.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="auckland-airport.html"><h2 class="pj-name">Auckland International Airport</h2><span class="pj-meta"><span class="pj-pl">Auckland, New Zealand</span><span class="pj-sv">Steel fabrication drawings</span><span class="pj-go">Read the project</span></span></a></div></section>
-<section class="pj-ch" data-i="4" data-group="BIM" aria-label="Hong Kong Metro"><a class="pj-pic" href="hong-kong-metro.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/hong-kong-metro.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="hong-kong-metro.html"><h2 class="pj-name">Hong Kong Metro</h2><span class="pj-meta"><span class="pj-pl">Hong Kong</span><span class="pj-sv">BIM and MEP coordination</span><span class="pj-go">Read the project</span></span></a></div></section>
-<section class="pj-ch" data-i="5" data-group="Shop drawings" aria-label="Canberra Metro"><a class="pj-pic" href="canberra-metro.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/canberra-metro.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="canberra-metro.html"><h2 class="pj-name">Canberra Metro</h2><span class="pj-meta"><span class="pj-pl">Canberra, Australia</span><span class="pj-sv">Shop drawings</span><span class="pj-go">Read the project</span></span></a></div></section>
-<section class="pj-ch" data-i="6" data-group="Shop drawings" aria-label="University of Waikato"><a class="pj-pic" href="university-of-waikato.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/university-of-waikato.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="university-of-waikato.html"><h2 class="pj-name">University of Waikato</h2><span class="pj-meta"><span class="pj-pl">Hamilton, New Zealand</span><span class="pj-sv">Shop drawings</span><span class="pj-go">Read the project</span></span></a></div></section>
-<section class="pj-ch" data-i="7" data-group="Shop drawings" aria-label="Auckland Zoo"><a class="pj-pic" href="auckland-zoo.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/auckland-zoo.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="auckland-zoo.html"><h2 class="pj-name">Auckland Zoo</h2><span class="pj-meta"><span class="pj-pl">Auckland, New Zealand</span><span class="pj-sv">Shop drawings</span><span class="pj-go">Read the project</span></span></a></div></section>
-<section class="pj-ch" data-i="8" data-group="Facade and cladding" aria-label="Collins Street"><a class="pj-pic" href="collins-street.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/collins-street.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="collins-street.html"><h2 class="pj-name">Collins Street</h2><span class="pj-meta"><span class="pj-pl">Melbourne, Australia</span><span class="pj-sv">Facade detailing</span><span class="pj-go">Read the project</span></span></a></div></section>
-<section class="pj-ch" data-i="9" data-group="Facade and cladding" aria-label="Convention Center"><a class="pj-pic" href="convention-center.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/nz-convention-centre.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="convention-center.html"><h2 class="pj-name">Convention Center</h2><span class="pj-meta"><span class="pj-pl">Auckland, New Zealand</span><span class="pj-sv">Curtain wall detailing</span><span class="pj-go">Read the project</span></span></a></div></section>
-<section class="pj-ch" data-i="10" data-group="Facade and cladding" aria-label="W Hotel"><a class="pj-pic" href="w-hotel.html" tabindex="-1" aria-hidden="true"><img src="images/home/projects/w-hotel-dubai.jpg" alt="" width="560" height="680" loading="lazy"></a><div class="pj-txt"><a class="pj-link" href="w-hotel.html"><h2 class="pj-name">W Hotel</h2><span class="pj-meta"><span class="pj-pl">Dubai, United Arab Emirates</span><span class="pj-sv">Cladding detailing</span><span class="pj-go">Read the project</span></span></a></div></section>
 <p class="pj-count" aria-hidden="true"><span class="pj-cg"></span><span class="pj-cn"></span></p>
-<nav class="pj-rail" aria-label="Jump to a project"><ul><li><button type="button" data-i="0" aria-label="Lachlan Bridge"><span class="pj-tip">Lachlan Bridge</span></button></li><li><button type="button" data-i="1" aria-label="Airport Link Bridge"><span class="pj-tip">Airport Link Bridge</span></button></li><li><button type="button" data-i="2" aria-label="Yas Island Theme Park"><span class="pj-tip">Yas Island Theme Park</span></button></li><li><button type="button" data-i="3" aria-label="Auckland International Airport"><span class="pj-tip">Auckland International Airport</span></button></li><li><button type="button" data-i="4" aria-label="Hong Kong Metro"><span class="pj-tip">Hong Kong Metro</span></button></li><li><button type="button" data-i="5" aria-label="Canberra Metro"><span class="pj-tip">Canberra Metro</span></button></li><li><button type="button" data-i="6" aria-label="University of Waikato"><span class="pj-tip">University of Waikato</span></button></li><li><button type="button" data-i="7" aria-label="Auckland Zoo"><span class="pj-tip">Auckland Zoo</span></button></li><li><button type="button" data-i="8" aria-label="Collins Street"><span class="pj-tip">Collins Street</span></button></li><li><button type="button" data-i="9" aria-label="Convention Center"><span class="pj-tip">Convention Center</span></button></li><li><button type="button" data-i="10" aria-label="W Hotel"><span class="pj-tip">W Hotel</span></button></li></ul></nav>
+<nav class="pj-rail" aria-label="Jump to a project"><ul><li><button type="button" data-i="0" aria-label="Introduction"></button></li><li><button type="button" data-i="1" aria-label="Our approach"><span class="pj-tip">Our approach</span></button></li><li><button type="button" data-i="2" aria-label="Lachlan Bridge"><span class="pj-tip">Lachlan Bridge</span></button></li><li><button type="button" data-i="3" aria-label="Airport Link Bridge"><span class="pj-tip">Airport Link Bridge</span></button></li><li><button type="button" data-i="4" aria-label="Yas Island Theme Park"><span class="pj-tip">Yas Island Theme Park</span></button></li><li><button type="button" data-i="5" aria-label="Auckland International Airport"><span class="pj-tip">Auckland International Airport</span></button></li><li><button type="button" data-i="6" aria-label="Hong Kong Metro"><span class="pj-tip">Hong Kong Metro</span></button></li><li><button type="button" data-i="7" aria-label="Canberra Metro"><span class="pj-tip">Canberra Metro</span></button></li><li><button type="button" data-i="8" aria-label="University of Waikato"><span class="pj-tip">University of Waikato</span></button></li><li><button type="button" data-i="9" aria-label="Auckland Zoo"><span class="pj-tip">Auckland Zoo</span></button></li><li><button type="button" data-i="10" aria-label="Collins Street"><span class="pj-tip">Collins Street</span></button></li><li><button type="button" data-i="11" aria-label="Convention Center"><span class="pj-tip">Convention Center</span></button></li><li><button type="button" data-i="12" aria-label="W Hotel"><span class="pj-tip">W Hotel</span></button></li></ul></nav>
 <div class="pj-skip"><span class="pj-skip-t">Skip to the contact form</span><button type="button" class="pj-down" aria-label="Skip to send us your project details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button></div>
 </div>
 </div>
@@ -1334,12 +1333,16 @@ html.pj-pin .pj-skip-t { font-size: 16px; color: var(--sv-muted); }
   var stage = world.querySelector('.pj-stage');
   var chs = [].slice.call(stage.querySelectorAll('.pj-ch'));
   var C = chs.length;
-  var rows = chs.map(function (c) {
-    return { pic: c.querySelector('.pj-pic'), img: c.querySelector('img'), name: c.querySelector('.pj-name'), meta: c.querySelector('.pj-meta'), link: c.querySelector('.pj-link') };
+  var intro = chs[0];
+  var inMain = intro.querySelector('.pj-in');
+  var cols = [].slice.call(intro.querySelectorAll('.pj-col'));
+  var apEl = stage.querySelector('.pj-ap'), apIn = apEl.querySelector('.pj-ap-in');
+  var down = stage.querySelector('.pj-down');
+  var rows = chs.map(function (c, i) {
+    return i <= 1 ? null : { pic: c.querySelector('.pj-pic'), img: c.querySelector('img'), name: c.querySelector('.pj-name'), meta: c.querySelector('.pj-meta'), link: c.querySelector('.pj-link') };
   });
   var btns = [].slice.call(stage.querySelectorAll('.pj-rail button'));
   var cg = stage.querySelector('.pj-cg'), cn = stage.querySelector('.pj-cn');
-  var down = stage.querySelector('.pj-down');
   var mq = window.matchMedia('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
   var on = false, vh = 0, dwell = 0, target = 0, pos = 0, vel = 0, raf = 0, last = 0, cur = -1;
   var K = Math.pow(2 * Math.PI / 0.5, 2), D = 2 * Math.sqrt(K);
@@ -1352,12 +1355,14 @@ html.pj-pin .pj-skip-t { font-size: 16px; color: var(--sv-muted); }
   }
   function read() {
     var r = world.getBoundingClientRect();
-    target = clamp(-r.top / Math.max(1, r.height - vh), 0, 1) * (C - 1);
+    var p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+    target = p * (C - 1);
   }
   function kick() { read(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
   function tick(now) {
     var dt = Math.min(0.033, (now - last) / 1000); last = now;
-    vel += (K * (target - pos) - D * vel) * dt; pos += vel * dt;
+    var a = K * (target - pos) - D * vel;
+    vel += a * dt; pos += vel * dt;
     render();
     if (Math.abs(target - pos) < 0.0004 && Math.abs(vel) < 0.0008) { pos = target; vel = 0; render(); raf = 0; return; }
     raf = requestAnimationFrame(tick);
@@ -1365,12 +1370,27 @@ html.pj-pin .pj-skip-t { font-size: 16px; color: var(--sv-muted); }
   function render() {
     var H = vh;
     for (var i = 0; i < C; i++) {
-      var t = i - pos, el = chs[i], R = rows[i];
+      var t = i - pos, el = chs[i];
       var gone = Math.abs(t) >= 1.02;
       el.style.visibility = gone && !el.contains(document.activeElement) ? 'hidden' : '';
       if (gone) continue;
-      var a = Math.abs(t);
-      if (t > 0) {
+      if (i === 0) {
+        var o0 = clamp(1 + t * 1.9, 0, 1);
+        inMain.style.transform = 'translate3d(0,' + (t * H * 0.34).toFixed(1) + 'px,0)';
+        inMain.style.opacity = o0.toFixed(3);
+        for (var c = 0; c < cols.length; c++) {
+          cols[c].style.transform = 'translate3d(0,' + (t * H * (0.5 + c * 0.22)).toFixed(1) + 'px,0)';
+        }
+        intro.style.opacity = clamp(1 + t * 1.5, 0, 1).toFixed(3);
+        continue;
+      }
+      if (i === 1) {
+        apEl.style.opacity = (t > 0 ? clamp(1 - t * 1.6, 0, 1) : clamp(1 + t * 1.9, 0, 1)).toFixed(3);
+        apIn.style.transform = 'translate3d(0,' + (t * H * (t > 0 ? 0.3 : 0.34)).toFixed(1) + 'px,0)';
+        continue;
+      }
+      var R = rows[i], up = t > 0, a = Math.abs(t);
+      if (up) {
         R.pic.style.transform = 'translate3d(0,' + (t * H * 0.16).toFixed(1) + 'px,0)';
         R.pic.style.clipPath = 'inset(' + (clamp(t, 0, 1) * 100).toFixed(2) + '% 0 0 0)';
         R.pic.style.opacity = '1';
@@ -1395,8 +1415,8 @@ html.pj-pin .pj-skip-t { font-size: 16px; color: var(--sv-muted); }
       cur = n;
       chs.forEach(function (c, i) { c.classList.toggle('cur', i === n); });
       btns.forEach(function (b, i) { if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-      cg.textContent = chs[n].getAttribute('data-group');
-      cn.textContent = (n + 1 < 10 ? '0' + (n + 1) : n + 1) + ' / ' + C;
+      cg.textContent = n <= 1 ? '' : chs[n].getAttribute('data-group');
+      cn.textContent = n <= 1 ? '' : (n - 1 < 10 ? '0' + (n - 1) : n - 1) + ' / 11';
     }
   }
   function toI(i, smooth) {
@@ -1409,9 +1429,10 @@ html.pj-pin .pj-skip-t { font-size: 16px; color: var(--sv-muted); }
     root.classList.toggle('pj-pin', on);
     if (on) { measure(); }
     else {
-      world.style.height = '';
+      world.style.height = ''; intro.style.opacity = ''; apEl.style.opacity = ''; apIn.style.cssText = '';
       chs.forEach(function (c) { c.style.visibility = ''; c.classList.remove('cur'); });
-      rows.forEach(function (R) { R.pic.style.cssText = ''; R.img.style.cssText = ''; R.name.style.cssText = ''; R.meta.style.cssText = ''; });
+      inMain.style.cssText = ''; cols.forEach(function (c) { c.style.cssText = ''; });
+      rows.forEach(function (R) { if (R) { R.pic.style.cssText = ''; R.img.style.cssText = ''; R.name.style.cssText = ''; R.meta.style.cssText = ''; } });
       cur = -1; reveal();
     }
   }
@@ -1422,14 +1443,15 @@ html.pj-pin .pj-skip-t { font-size: 16px; color: var(--sv-muted); }
     io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -10% 0px' });
-    chs.forEach(function (c) { io.observe(c); });
+    chs.forEach(function (c, i) { if (i) io.observe(c); });
   }
   window.addEventListener('scroll', function () { if (on) kick(); }, { passive: true });
   window.addEventListener('resize', setMode);
   if (mq.addEventListener) mq.addEventListener('change', setMode);
   btns.forEach(function (b) { b.addEventListener('click', function () { toI(+b.getAttribute('data-i'), true); }); });
   chs.forEach(function (c, i) {
-    c.querySelector('.pj-link').addEventListener('focus', function () { if (on) { c.style.visibility = ''; toI(i, false); } });
+    var lk = c.querySelector('.pj-link'); if (i <= 1 || !lk) return;
+    lk.addEventListener('focus', function () { if (on) { c.style.visibility = ''; toI(i, false); } });
   });
   if (down) down.addEventListener('click', function () {
     var f = document.querySelector('.pj-sep') || document.getElementById('contact'); if (!f) return;
