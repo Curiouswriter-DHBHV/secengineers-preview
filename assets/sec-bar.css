@@ -7,11 +7,11 @@
 }
 .sb,.sb *,.sb-menu,.sb-menu *{box-sizing:border-box;margin:0;padding:0}
 .sb,.sb-menu{font-family:var(--sb-text);font-weight:400;letter-spacing:normal;text-transform:none;text-align:left;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-.sb{position:fixed;z-index:1001;top:max(12px,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(1000px,100% - 24px);display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;color:var(--sb-paper);background:var(--sb-glass);border:1px solid var(--sb-edge);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);box-shadow:0 12px 36px var(--sb-shade);line-height:1}
+.sb{position:fixed;z-index:1001;top:max(12px,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(1180px,100% - 24px);display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;color:var(--sb-paper);background:var(--sb-glass);border:1px solid var(--sb-edge);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);box-shadow:0 12px 36px var(--sb-shade);line-height:1}
 .sb a,.sb-menu a{text-decoration:none}
 .sb .sb-brand{display:flex;align-items:center;flex:0 0 auto;height:48px;padding:0 8px 0 14px;border-radius:999px;background:transparent;margin-right:auto}
 .sb .sb-brand img{display:block;height:44px;width:auto;max-width:none}
-.sb .sb-item{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--sb-paper);font:400 17px/1 var(--sb-display);cursor:pointer;touch-action:manipulation;transition:background-color 150ms ease,transform 120ms var(--sb-out)}
+.sb .sb-item{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--sb-paper);font:400 17px/1 var(--sb-display);cursor:pointer;touch-action:manipulation;transition:background-color 150ms ease,transform 120ms var(--sb-out)}
 .sb .sb-item:active{transform:scale(0.96)}
 .sb .sb-item[aria-expanded="true"]{background:var(--sb-wash)}
 .sb .sb-burger{display:none}
@@ -33,8 +33,7 @@
 .sb-menu .sb-feat{display:flex;flex-wrap:wrap;gap:4px 32px;margin:0 0 20px;padding:0 0 8px;border-bottom:1px solid var(--sb-edge)}
 .sb-menu .sb-feat li a{font:400 22px/1.2 var(--sb-display);color:var(--sb-paper);min-height:44px}
 .sb .sb-item{white-space:nowrap}
-@media (min-width:761px) and (max-width:1040px){.sb{gap:2px}.sb .sb-item{padding:0 9px;font-size:15px}.sb .sb-brand{padding:0 4px 0 10px}.sb .sb-brand img{height:32px}}
-@media (min-width:761px) and (max-width:860px){.sb{gap:0}.sb .sb-item{padding:0 6px;font-size:14px}.sb .sb-brand{padding:0 2px 0 8px}.sb .sb-brand img{height:26px}}
+@media (min-width:961px) and (max-width:1180px){.sb{gap:2px;padding:8px}.sb .sb-item{padding:0 11px;font-size:16px}.sb .sb-brand{padding:0 4px 0 10px}.sb .sb-brand img{height:34px}}
 
 /* solid pill buttons */
 .sb-acts{display:flex;flex-wrap:wrap;gap:12px}
@@ -60,7 +59,7 @@
 @keyframes sb-appear{from{opacity:0;filter:blur(8px)}}
 
 /* phone: the menu is a bottom sheet you can drag away */
-@media (max-width:760px){
+@media (max-width:960px){
   .sb .sb-item{display:none}
   .sb .sb-burger{display:inline-flex;background:var(--sb-wash)}
   .sb-menu{top:auto;bottom:0;left:0;translate:none;width:100%;max-height:84vh;max-height:84dvh;border-radius:24px 24px 0 0;padding:0 20px max(24px,env(safe-area-inset-bottom));transform:translateY(100%);opacity:1;transition:transform 380ms var(--sb-drawer),visibility 0s linear 380ms}
@@ -86,5 +85,4 @@
 
 /* the logo is drawn for dark backgrounds, so the footers drop their white box */
 html body .footer-brand img,html body .sv-foot .site-footer .footer-brand img,html body .site-footer .footer-brand img{display:block;width:320px;max-width:100%;height:auto;padding:0;background:transparent;border-radius:0;filter:none}
-@media (max-width:760px){.sb .sb-brand{padding-left:12px}.sb .sb-brand img{height:auto;width:min(206px,100vw - 140px)}}
-@media (min-width:861px) and (max-width:980px){.sb .sb-brand img{height:40px}}
+@media (max-width:960px){.sb .sb-brand{padding-left:12px}.sb .sb-brand img{height:auto;width:min(206px,100vw - 140px)}}

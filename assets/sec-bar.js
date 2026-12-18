@@ -5,7 +5,7 @@
   var bar = document.querySelector('.sb');
   if (!bar) return;
   var prog = bar.querySelector('.sb-prog');
-  var phone = matchMedia('(max-width: 760px)');
+  var phone = matchMedia('(max-width: 960px)');
   var motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* a damped spring sampled into a CSS easing */
@@ -51,7 +51,7 @@
       if (same) return;
       var m = document.getElementById(b.dataset.sb), r = b.getBoundingClientRect();
       if (!phone.matches) {
-        var width = Math.min(940, root.clientWidth - 24);
+        var width = Math.min(1000, root.clientWidth - 24);
         m.style.setProperty('--ox', (r.left + r.width / 2 - (root.clientWidth - width) / 2) + 'px');
       } else {
         root.style.overflow = 'hidden';
