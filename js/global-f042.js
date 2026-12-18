@@ -1,0 +1,1 @@
+setTimeout(function () { if (!customElements.get("sec-project-globe")) { var g = document.querySelector("sec-project-globe"); g.hidden = true; document.querySelector(".gp-fb").hidden = false; } }, 8000);
