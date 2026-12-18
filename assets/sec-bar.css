@@ -1,7 +1,7 @@
 /* SEC main bar, menus, page progress line and solid pill buttons. Shared by every page. */
 :root{
   --sb-ink:#16181D; --sb-paper:#fff; --sb-soft:#D9DADD; --sb-mist:#F4F4F2; --sb-navy:#14284B; --sb-mute:#5A5E66;
-  --sb-glass:rgba(22,24,29,0.78); --sb-glass-2:rgba(22,24,29,0.9); --sb-edge:rgba(255,255,255,0.2); --sb-wash:rgba(255,255,255,0.12); --sb-shade:rgba(0,0,0,0.18);
+  --sb-glass:rgba(22,24,29,0.78); --sb-glass-2:rgba(22,24,29,0.9); --sb-edge:rgba(255,255,255,0.2); --sb-wash:rgba(255,255,255,0.12); --sb-lens:rgba(255,255,255,0.17); --sb-shine:rgba(255,255,255,0.55); --sb-shade:rgba(0,0,0,0.18);
   --sb-display:"Libre Caslon Display","Libre Caslon Text",Georgia,serif; --sb-text:"Libre Caslon Text",Georgia,serif;
   --sb-out:cubic-bezier(0.23,1,0.32,1); --sb-drawer:cubic-bezier(0.32,0.72,0,1); --sb-spring:var(--sb-drawer);
 }
@@ -11,7 +11,7 @@
 .sb a,.sb-menu a{text-decoration:none}
 .sb .sb-brand{display:flex;align-items:center;flex:0 0 auto;height:48px;padding:0 8px 0 14px;border-radius:999px;background:transparent;margin-right:auto}
 .sb .sb-brand img{display:block;height:44px;width:auto;max-width:none}
-.sb .sb-item{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--sb-paper);font:400 17px/1 var(--sb-display);cursor:pointer;touch-action:manipulation;transition:background-color 150ms ease,transform 120ms var(--sb-out)}
+.sb .sb-item{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--sb-paper);font:400 17px/1 var(--sb-display);cursor:pointer;touch-action:manipulation;transition:background-color 180ms ease,box-shadow 180ms ease,transform 120ms var(--sb-out)}
 .sb .sb-item:active{transform:scale(0.96)}
 .sb .sb-item[aria-expanded="true"]{background:var(--sb-wash)}
 .sb .sb-burger{display:none}
@@ -43,8 +43,8 @@
 .sb-acts .sb-pill-dark{background:var(--sb-glass);color:var(--sb-paper);border-color:var(--sb-edge);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .sb-acts .sb-pill:focus-visible{outline:2px solid var(--sb-paper);outline-offset:3px}
 
-@media (hover:hover) and (pointer:fine){
-  .sb .sb-item:hover{background:var(--sb-wash);color:var(--sb-paper)}
+@media all{
+  .sb .sb-item:hover,.sb .sb-item[aria-expanded="true"]{background:var(--sb-lens);color:var(--sb-paper);box-shadow:inset 0 1px 0 var(--sb-shine),inset 0 0 0 1px var(--sb-edge),0 6px 16px var(--sb-shade)}
   .sb-menu li a:hover{color:var(--sb-paper);text-decoration:underline;text-underline-offset:4px}
   .sb-acts .sb-pill-light:hover{background:var(--sb-mist);color:var(--sb-ink)}
   .sb-acts .sb-pill-dark:hover{background:var(--sb-ink);color:var(--sb-paper)}
