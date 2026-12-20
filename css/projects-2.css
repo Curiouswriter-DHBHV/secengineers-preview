@@ -32,10 +32,12 @@ html.pj-pin .pj-ch::before{content: none !important;}
 .pj-go{margin-top: 14px; width: max-content; border-bottom: 1px solid currentColor;}
 .pj-link:focus-visible,.pj-rail button:focus-visible{outline: 2px solid var(--sv-focus); outline-offset: 4px;}
 .pj-link:active .pj-name{translate: 6px 0; transition: translate 120ms var(--sv-ease);}
-@media (min-width: 640px) and (max-width: 899px){
+/* Wider screens that do not run the pinned story (short windows, reduced motion): name beside the photo, photo at its own size */
+@media (min-width: 640px){
 .pj-ch:not(.pj-intro){display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: end; padding: 0 var(--edge);}
 .pj-txt{padding-bottom: 8px;}
 .pj-intro{padding-left: var(--edge); padding-right: var(--edge);}
+html:not(.pj-pin) .pj-ch:not(.pj-intro) .pj-pic{width: 100%; max-width: 520px; justify-self: end;}
 }
 html.pj-io .pj-ch:not(.pj-intro) .pj-pic{clip-path: inset(100% 0 0 0); transition: clip-path 900ms var(--sv-ease);}
 html.pj-io .pj-ch:not(.pj-intro) .pj-pic img{scale: 1.14; transition: scale 1400ms var(--sv-ease);}
@@ -109,7 +111,7 @@ html.pj-pin .pj-rail button:hover .pj-tip,html.pj-pin .pj-rail button:focus-visi
 .pj-steps dt{display: flex; align-items: baseline; gap: 18px; font-family: var(--sv-display); font-size: clamp(28px, 7vw, 38px); line-height: 1.05; letter-spacing: -0.02em; color: var(--sv-on-ink);}
 .pj-steps dt::before{content: counter(pjs, decimal-leading-zero); flex: none; font-size: 18px; letter-spacing: 0; color: var(--pj-faint); font-variant-numeric: lining-nums tabular-nums;}
 .pj-steps dd{margin: 10px 0 0; max-width: 52ch; font-size: 19px; line-height: 1.5; color: var(--pj-soft);}
-@media (min-width: 640px) and (max-width: 899px){
+@media (min-width: 640px){
 .pj-ap:not(.pj-intro){display: block; padding-left: var(--edge); padding-right: var(--edge);}
 }
 .pj-skip{display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 48px 24px 24px;}
