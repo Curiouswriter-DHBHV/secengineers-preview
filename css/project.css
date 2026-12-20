@@ -168,7 +168,7 @@ html body .sv-foot .site-footer .footer-brand{grid-column: auto;}
 .sv-tab > button{font-size: 16px; padding: 16px 8px; gap: 8px;}
 .sv-tab > button::after{left: 8px; right: 8px; bottom: 10px;}
 }
-@media (prefers-reduced-motion: reduce){
+@media not all{
 .sv-tab > button,.sv-tab > button::before,.sv-tab > button::after{transition: none;}
 .sv-tab > button:active{transform: none;}
 }

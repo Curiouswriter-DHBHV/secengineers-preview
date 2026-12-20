@@ -15,7 +15,7 @@
   });
   var btns = [].slice.call(stage.querySelectorAll('.pj-rail button'));
   var cg = stage.querySelector('.pj-cg'), cn = stage.querySelector('.pj-cn');
-  var mq = window.matchMedia('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
+  var mq = window.matchMedia('(min-width: 900px) and (min-height: 480px)');
   var on = false, vh = 0, dwell = 0, target = 0, pos = 0, vel = 0, raf = 0, last = 0, cur = -1;
   var K = Math.pow(2 * Math.PI / 0.5, 2), D = 2 * Math.sqrt(K);
 
@@ -110,7 +110,7 @@
   }
   var io;
   function reveal() {
-    if (io || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (io || !('IntersectionObserver' in window) || window.matchMedia('not all').matches) return;
     root.classList.add('pj-io');
     io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });

@@ -163,7 +163,7 @@ svg.over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;ov
   .stage.picked .head{opacity:0;pointer-events:none}
   .media{aspect-ratio:2/1}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
 `;
 
 const HTML = `
@@ -256,7 +256,7 @@ class SecProjectGlobe extends HTMLElement {
     const host=this, root=this._root, P=this._data, N=P.length, $=s=>root.querySelector(s);
     const stage=$('.stage'), cv=$('canvas'), card=$('.card'), tip=$('.tip'), hint=$('.hint');
     const rim=$('.rim'), lp=$('.lp'), lu=$('.lu'), la=$('.la'), lb=$('.lb');
-    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const RM = matchMedia('not all').matches;
     const autorotate = !this.hasAttribute('no-autorotate') && !RM;
 
     // ---- register and filters

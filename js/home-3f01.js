@@ -1,6 +1,6 @@
 (function () {
   var s = document.getElementById('welcome');
-  if (!s || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!s || !('IntersectionObserver' in window) || matchMedia('not all').matches) return;
   var p = s.querySelector('.ab-lead'), view = s.querySelector('.ab-view'), photo = s.querySelector('.ab-photo'), line = s.querySelector('.ab-scan'), h = s.querySelector('h2');
   var words = p.textContent.trim().split(/\s+/), ready = 0, timer = 0, runs = [];
   p.textContent = '';
@@ -21,7 +21,7 @@
   }
   function watch(el, opts, fn) { new IntersectionObserver(function (l) { fn(l[l.length - 1].isIntersecting); }, opts).observe(el); }
   watch(s, { rootMargin: '0px 0px -15% 0px' }, function (on) { if (on) { s.classList.remove('ab-text'); h.classList.add('in'); } });
-  watch(view, { threshold: 0.6 }, function (on) { if (on && s.classList.contains('ab-draw')) { s.classList.remove('ab-draw'); ready = Date.now() + 2600; stop(); timer = setTimeout(function () { pass(3); }, 4000); } });
+  watch(view, { threshold: 0.35 }, function (on) { if (on && s.classList.contains('ab-draw')) { s.classList.remove('ab-draw'); ready = Date.now() + 2600; stop(); timer = setTimeout(function () { pass(3); }, 4000); } });
   watch(s, { threshold: 0 }, function (on) { if (!on) { stop(); rest(); s.classList.add('ab-text', 'ab-draw'); h.classList.remove('in'); } });
   function rest() { s.classList.remove('ab-peek'); photo.style.clipPath = ''; line.style.transform = ''; }
   function peek(e) {

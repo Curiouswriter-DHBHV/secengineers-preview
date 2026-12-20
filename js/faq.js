@@ -64,7 +64,7 @@
     c.querySelectorAll('img').forEach(function (i) { i.alt = ''; });
     list.appendChild(c);
   });
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still = window.matchMedia('not all').matches;
   var paused = false, resumeAt = 0, pos = 0, last = 0;
   function setW() { return list.scrollWidth / 3; }
   function wrapPos() { var w = setW(); if (!w) return; if (pos < w * 0.5) pos += w; else if (pos > w * 1.5) pos -= w; else return; wrap.scrollLeft = pos; }

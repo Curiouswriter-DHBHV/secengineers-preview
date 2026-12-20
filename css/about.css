@@ -193,7 +193,7 @@ from{transform: scale(1.04);}
 .sv-acts{animation-delay: 200ms;}
 .sv-facts{animation: sv-fade 500ms var(--sv-ease) 320ms both;}
 .sv-rows details > p{transition: opacity 220ms var(--sv-ease), translate 220ms var(--sv-ease);}
-@media (prefers-reduced-motion: reduce){
+@media not all{
 .sv-hero-bg{animation: none;}
 .sv-crumb,.sv-hero h1,.sv-lead,.sv-acts{animation-name: sv-fade;}
 .sv-rows details > p{translate: none;}
@@ -303,7 +303,7 @@ html body .sv-foot .site-footer .footer-brand{grid-column: auto;}
 .sv-tab > button{font-size: 16px; padding: 16px 8px; gap: 8px;}
 .sv-tab > button::after{left: 8px; right: 8px; bottom: 10px;}
 }
-@media (prefers-reduced-motion: reduce){
+@media not all{
 .sv-tab > button,.sv-tab > button::before,.sv-tab > button::after{transition: none;}
 .sv-tab > button:active{transform: none;}
 }

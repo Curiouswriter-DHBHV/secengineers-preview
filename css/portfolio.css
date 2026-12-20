@@ -148,7 +148,7 @@ from{transform: scale(1.04);}
 .sv-crumb,.sv-hero h1,.sv-lead{animation: sv-rise 600ms var(--sv-ease) both;}
 .sv-hero h1{animation-delay: 60ms;}
 .sv-lead{animation-delay: 140ms;}
-@media (prefers-reduced-motion: reduce){
+@media not all{
 .sv-hero-bg{animation: none;}
 .sv-crumb,.sv-hero h1,.sv-lead{animation-name: sv-fade;}
 .sv-btn{transition: none;}
@@ -215,7 +215,7 @@ html body .site-footer .footer-col a{min-height: 44px; padding: 10px 0; display:
 .sm-main{padding-block: 48px 72px;}
 .sm-lb-in{padding: 64px 8px;}
 }
-@media (prefers-reduced-motion: reduce){
+@media not all{
 .sm-grid img{transition: none;}
 .sm-grid button:hover img{transform: none;}
 }

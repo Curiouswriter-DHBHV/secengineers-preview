@@ -64,7 +64,7 @@
     c.querySelectorAll('img').forEach(function (i) { i.alt = ''; });
     list.appendChild(c);
   });
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still = window.matchMedia('not all').matches;
   var paused = false, resumeAt = 0, pos = 0, last = 0;
   function setW() { return list.scrollWidth / 3; }
   function wrapPos() { var w = setW(); if (!w) return; if (pos < w * 0.5) pos += w; else if (pos > w * 1.5) pos -= w; else return; wrap.scrollLeft = pos; }
@@ -100,4 +100,4 @@
 })();
 
 // Hero video: hold on the poster frame when the visitor asks for reduced motion
-(function(){var v=document.querySelector('video.sv-hero-bg');if(!v)return;var m=matchMedia('(prefers-reduced-motion: reduce)');function s(){if(m.matches){v.pause();v.removeAttribute('autoplay');}else{v.play().catch(function(){});}}s();m.addEventListener('change',s);})();
+(function(){var v=document.querySelector('video.sv-hero-bg');if(!v)return;var m=matchMedia('not all');function s(){if(m.matches){v.pause();v.removeAttribute('autoplay');}else{v.play().catch(function(){});}}s();m.addEventListener('change',s);})();

@@ -1,7 +1,7 @@
 (function () {
   // one entrance per container: columns rise in turn the first time the wall or register is seen
   (function () {
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(min-width: 900px)').matches) return;
+    if (!('IntersectionObserver' in window) || matchMedia('not all').matches || !matchMedia('(min-width: 900px)').matches) return;
     [['.wl', '.wl > li'], ['.rg', '.rg > *']].forEach(function (g) {
       var box = document.querySelector(g[0]); if (!box || box.getBoundingClientRect().top < innerHeight * 0.9) return;
       [].slice.call(box.querySelectorAll(g[1])).forEach(function (k, i) { k.style.setProperty('--c', [0, 1, 2.2, 3.6][i % 4]); });
@@ -15,7 +15,7 @@
 
   // text and page motion: words rise out of a mask, lines draw, lists follow in turn, a hairline tracks the scroll
   (function () {
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window) || matchMedia('not all').matches) return;
     var root = document.documentElement, low = innerHeight * 0.92, watch = [];
     root.classList.add('rv-on');
     function seen(el) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { el.classList.add('in'); io.disconnect(); } }, { threshold: 0.2 }); io.observe(el); setTimeout(function () { el.classList.add('in'); }, 7000); }
@@ -51,7 +51,7 @@
 
   // whole page: the headline rises word by word on load, the hero drifts as you leave it, the footer comes up in turn, buttons lean toward the pointer
   (function () {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (matchMedia('not all').matches) return;
     var fl = document.querySelector('.film-line'); if (fl && fl.textContent.indexOf('infrastructure') > -1) fl.innerHTML = fl.innerHTML.replace('infrastructure', '<em>infrastructure</em>');
     var h1 = document.querySelector('.hero h1, .gp-hero h1');
     if (h1) {
@@ -92,7 +92,7 @@
       rows.forEach(function (r) { r.style.animationPlayState = 'running'; });
       (function loop() { var v = Math.abs(scrollY - last); last = scrollY; rate = 1; rows.forEach(function (r) { r.getAnimations().forEach(function (a) { if (a.playState !== 'running') a.play(); if (Math.abs(a.playbackRate - rate) > 0.01) a.playbackRate = rate; }); }); requestAnimationFrame(loop); })();
     }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (matchMedia('not all').matches) return;
   })();
 
   // process: each step raises the datum and turns one more level from linework to steel

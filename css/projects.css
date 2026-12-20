@@ -52,13 +52,13 @@ to{opacity: 1;}
 0%, 100%{opacity: .28;}
 50%{opacity: 1;}
 }
-@media (prefers-reduced-motion: no-preference){
+@media all{
 @supports (animation-timeline: view()){
 .r-sticky img{animation: r-lit 1ms;}
 .r-note{animation: r-focus linear both; animation-timeline: view(); animation-range: cover 0% cover 100%;}
 }
 }
-@media (prefers-reduced-motion: reduce){
+@media not all{
 .pj-js [data-rv],.pj-js [data-rv].in{translate: none; transition-duration: 1ms; transition-delay: 0ms;}
 }
 @media (max-width: 1080px){

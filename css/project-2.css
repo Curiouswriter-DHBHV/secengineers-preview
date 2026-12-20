@@ -125,7 +125,7 @@ to{opacity: 1;}
 0%, 100%{opacity: .28;}
 50%{opacity: 1;}
 }
-@media (prefers-reduced-motion: no-preference){
+@media all{
 .r-hero h1 span{animation: r-rise 800ms var(--sv-ease) both;}
 .r-hero h1 span + span{animation-delay: 90ms;}
 .r-crumb,.r-lead,.r-acts{animation: r-rise 700ms var(--sv-ease) 200ms both;}
@@ -143,7 +143,7 @@ to{opacity: 1;}
 .r-steps .r-no{animation: r-lit linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--i, 0) * 10%) cover calc(28% + var(--i, 0) * 8%);}
 }
 }
-@media (prefers-reduced-motion: reduce){
+@media not all{
 .r-drift ul + ul{display: none;}
 .r-drift{overflow-x: auto;}
 .pj-js [data-rv],.pj-js [data-rv].in{translate: none; transition-duration: 1ms; transition-delay: 0ms;}

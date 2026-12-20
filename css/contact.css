@@ -178,7 +178,7 @@ from{transform: scale(1.04);}
 .sv-acts{animation-delay: 200ms;}
 .sv-facts{animation: sv-fade 500ms var(--sv-ease) 320ms both;}
 .sv-rows details > p{transition: opacity 220ms var(--sv-ease), translate 220ms var(--sv-ease);}
-@media (prefers-reduced-motion: reduce){
+@media not all{
 .sv-hero-bg{animation: none;}
 .sv-crumb,.sv-hero h1,.sv-lead,.sv-acts{animation-name: sv-fade;}
 .sv-rows details > p{translate: none;}

@@ -93,7 +93,7 @@ html.pj-pin .pj-rail button:hover .pj-tip,html.pj-pin .pj-rail button:focus-visi
 .pj-cue{display: flex; align-items: center; gap: 14px; margin: 36px 0 0; font-size: 17px; color: var(--sv-muted);}
 .pj-cue-i{display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--sv-rule); border-radius: 50%; color: var(--sv-ink);}
 .pj-cue-i svg{width: 20px; height: 20px;}
-@media (prefers-reduced-motion: no-preference){
+@media all{
 .pj-cue-i svg,.pj-down svg{animation: pj-nudge 1.8s ease-in-out infinite;}
 }
 @keyframes pj-nudge{
@@ -145,7 +145,7 @@ html.pj-pin .pj-skip{padding: 0; position: absolute; right: max(16px, calc(var(-
 html.pj-pin .pj-down{width: 52px; height: 52px;}
 html.pj-pin .pj-skip-t{position: absolute; right: 64px; top: 50%; translate: 8px -50%; white-space: nowrap; background: var(--sv-paper); padding: 4px 10px; opacity: 0; pointer-events: none; transition: opacity 180ms linear, translate 260ms var(--sv-ease);}
 html.pj-pin .pj-skip:hover .pj-skip-t,html.pj-pin .pj-skip:focus-within .pj-skip-t{opacity: 1; translate: 0 -50%;}
-@media (prefers-reduced-motion: reduce){
+@media not all{
 html.pj-io .pj-ch:not(.pj-intro) .pj-pic,html.pj-io .pj-ch:not(.pj-intro) .pj-pic img{transition: none;}
 }
 /* pinned view: keep the hero clear of the fixed main bar */
