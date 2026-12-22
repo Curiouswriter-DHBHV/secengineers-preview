@@ -127,17 +127,16 @@
   })();
   var grid = document.querySelector('.v4-grid'), cards = [].slice.call(grid.children);
   var btns = [].slice.call(document.querySelectorAll('.v4-filter button'));
-  var rows = [[5, 4, 3], [3, 5, 4], [4, 3, 5]];
-  // give each row of three its widths; a short last row still fills to the right edge
+  // place in the row, so each row uncovers left to right
   function lay() {
-    var v = cards.filter(function (c) { return !c.hidden; }), r = 0;
-    for (var i = 0; i < v.length; i += 3, r++) {
-      var left = v.length - i, w = left >= 3 ? rows[r % 3] : left === 2 ? [7, 5] : [6];
-      for (var k = 0; k < w.length; k++) { v[i + k].style.setProperty('--s', w[k]); v[i + k].style.setProperty('--c', k); }
-    }
+    var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    // the question tile fills a gap in the last row; when a filter already gives full rows it stays out
+    var ask = grid.querySelector('.v4-askc'), n = cards.filter(function (c) { return c !== ask && !c.hidden; }).length;
+    ask.hidden = n < cards.length - 1 && n % cols === 0;
+    cards.filter(function (c) { return !c.hidden; }).forEach(function (c, i) { c.style.setProperty('--c', i % cols); });
   }
   function show(f) {
-    cards.forEach(function (c) { c.hidden = !!f && c.getAttribute('data-g') !== f; if (f) c.classList.add('in', 'done'); });
+    cards.forEach(function (c) { c.hidden = !!f && c.getAttribute('data-g') !== f && !c.classList.contains('v4-askc'); if (f) c.classList.add('in', 'done'); });
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-f') === f)); });
     lay();
   }
@@ -148,10 +147,7 @@
     });
   });
   cards.forEach(function (c, i) { c.style.viewTransitionName = 'v4c' + i; });
-  lay();
-  // photos uncover from a different side each, as the service tiles do on the home page
-  var from = ['inset(0 100% 0 0)', 'inset(0 0 100% 0)', 'inset(0 0 0 100%)', 'inset(100% 0 0 0)', 'inset(50% 50% 50% 50%)'];
-  cards.forEach(function (c, i) { c.style.setProperty('--ci', from[i % 5]); });
+  lay(); window.addEventListener('resize', lay);
   if (!('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('v4-io');
   var io = new IntersectionObserver(function (es) {

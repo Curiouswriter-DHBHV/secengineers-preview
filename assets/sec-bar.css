@@ -157,3 +157,10 @@ html body section.sv-contact a:focus-visible{outline-color:#14284B}
 @media (max-width:760px){html body section.sv-contact .sv-foot-close{padding:52px 0}}
 html body section.sv-contact .sv-btn-inv{background:#16181D;color:#fff;border-color:#16181D}
 html body section.sv-contact .sv-btn-inv:hover{background:#14284B;border-color:#14284B}
+
+/* footer legibility: one even shade over the photo or video, brighter text */
+html body .film-foot::after,html body .film-foot.sv-foot::after{background:rgba(10,12,16,0.78)}
+html body footer.site-footer.sf .sf-brand p,html body footer.site-footer.sf .sf-contact,html body footer.site-footer.sf .sf-contact a,html body footer.site-footer.sf .sf-col a,html body footer.site-footer.sf .footer-bottom,html body footer.site-footer.sf .footer-bottom span,html body footer.site-footer.sf .footer-bottom a{color:#F4F4F2}
+html body footer.site-footer.sf .sf-social a{border-color:rgba(255,255,255,0.6)}
+html body footer.site-footer.sf .sf-top,html body footer.site-footer.sf .sf-col,html body footer.site-footer.sf .footer-bottom{border-color:rgba(255,255,255,0.32)}
+@media (min-width:701px){html body footer.site-footer.sf .sf-col a{font-size:17px}}

@@ -43,12 +43,12 @@ html,body{overflow-x: clip;}
 .v4-filter button:first-child{border-left: 1px solid var(--sv-rule);}
 .v4-filter button[aria-pressed="true"]{background: var(--sv-ink); color: var(--sv-on-ink);}
 .v4-filter button:focus-visible,.v4-card a:focus-visible{outline: 2px solid var(--sv-focus); outline-offset: 3px;}
-/* rows of one height, three widths: both outer edges always line up */
-.v4-grid{list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px var(--gap);}
-.v4-card{grid-column: span var(--s, 4); min-width: 0;}
+/* one photo size everywhere, three straight columns; photos show whole at their own 560 x 680 shape */
+.v4-grid{list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px var(--gap);}
+.v4-card{min-width: 0;}
 .v4-card[hidden]{display: none;}
 .v4-card a{display: block; text-decoration: none;}
-.v4-ph{display: block; overflow: hidden; height: clamp(320px, 36vw, 520px); background: var(--sv-paper-2);}
+.v4-ph{display: block; overflow: hidden; aspect-ratio: 560 / 680; background: var(--sv-paper-2);}
 .v4-ph img{display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--sv-ease);}
 .v4-cap{display: block; padding-top: 16px; font-size: 17px; line-height: 1.45; color: var(--sv-muted);}
 .v4-cap strong{display: block; margin-bottom: 6px; font: 400 clamp(26px, 2.3vw, 34px)/1.08 var(--sv-display); letter-spacing: -.015em; color: var(--sv-ink); text-wrap: balance;}
@@ -56,12 +56,20 @@ html,body{overflow-x: clip;}
 @media (hover: hover){.v4-card a:hover img{transform: scale(1.03);}}
 .v4-card a:active img{transform: scale(1.01);}
 /* photos uncover once, left to right along the row */
-.v4-io .v4-ph{clip-path: var(--ci, inset(100% 0 0 0));}
+.v4-io .v4-ph{clip-path: inset(100% 0 0 0);}
 .v4-io .v4-ph img{transform: scale(1.14);}
 .v4-io .in .v4-ph{clip-path: inset(0); transition: clip-path 1000ms cubic-bezier(.77,0,.175,1) calc(var(--c, 0) * 90ms);}
 .v4-io .in .v4-ph img{transform: none; transition: transform 1000ms cubic-bezier(.77,0,.175,1) calc(var(--c, 0) * 90ms);}
 .v4-io .done .v4-ph img{transition: transform 900ms var(--sv-ease);}
 @media (hover: hover){.v4-io .done a:hover img{transform: scale(1.03);}}
+/* twelfth place: the question tile from the home page's photo wall */
+.v4-ask{position: relative; display: flex !important; flex-direction: column; justify-content: space-between; gap: 24px; aspect-ratio: 560 / 680; padding: clamp(24px, 2.4vw, 36px); overflow: hidden; isolation: isolate; background: var(--sv-ink); color: var(--sv-on-ink) !important;}
+.v4-ask::before{content: ""; position: absolute; inset: 0; z-index: -1; background: var(--warm); transform: translateY(101%); transition: transform 240ms var(--hp);}
+.v4-ask strong{max-width: 12ch; font: 400 clamp(32px, 3vw, 44px)/1.1 var(--sv-display); letter-spacing: -.015em;}
+.v4-ask span{display: inline-flex; align-items: center; gap: 12px; font-size: 18px;}
+.v4-ask svg{width: 16px; height: 16px; transition: transform 150ms var(--hp);}
+@media (hover: hover){.v4-ask:hover::before{transform: none;} .v4-ask:hover svg{transform: translateX(3px);}}
+.v4-card a.v4-ask strong,.v4-card a.v4-ask:hover strong{color: inherit;}
 /* method */
 .v4-how{background: var(--sv-ink); color: var(--sv-on-ink); padding: 112px var(--edge);}
 .r .v4-how h2{font-size: clamp(38px, 5vw, 76px); max-width: 15ch;}
@@ -86,7 +94,7 @@ html,body{overflow-x: clip;}
 .r .v4-hero a.r-btn:hover{background: none; border-color: var(--warm); color: #fff;}
 .v4 .r-lnk:hover{background-size: 100% 2px, 100% 1px;}
 .v4-card a:hover strong{color: var(--warm);}
-.v4-card a:hover strong::after{opacity: 1; transform: none;}
+.v4-card a:not(.v4-ask):hover strong::after{opacity: 1; transform: none;}
 }
 .sv-form .sv-btn{position: relative; overflow: hidden; isolation: isolate;}
 .sv-form .sv-btn::before{content: ""; position: absolute; inset: 0; z-index: -1; background: #BF4E17; transform: translateY(101%); transition: transform 240ms cubic-bezier(.2,.8,.2,1);}
@@ -103,8 +111,7 @@ html,body{overflow-x: clip;}
 ::view-transition-group(*){animation-duration: 520ms; animation-timing-function: cubic-bezier(.32,.72,0,1);}
 ::view-transition-old(*),::view-transition-new(*){animation-duration: 260ms;}
 @media (max-width: 899px){
-.v4-grid{gap: 40px 16px;}
-.v4-card{grid-column: span 6;}
+.v4-grid{grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px;}
 .v4-how{padding: 80px var(--edge);}
 .v4-how ol{grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 48px;}
 }
@@ -112,8 +119,7 @@ html,body{overflow-x: clip;}
 .v4-filter{display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--sv-rule); gap: 1px; background: var(--sv-rule);}
 .v4-filter button,.v4-filter button:first-child{border: 0; padding: 0 12px; font-size: 17px;}
 .v4-filter button:first-child{grid-column: 1 / -1;}
-.v4-card{grid-column: 1 / -1;}
-.v4-ph{height: auto; aspect-ratio: 560 / 640;}
+.v4-grid{grid-template-columns: minmax(0, 1fr);}
 .v4-how ol{grid-template-columns: minmax(0, 1fr);}
 .v4-work{padding-bottom: 88px;}
 }
