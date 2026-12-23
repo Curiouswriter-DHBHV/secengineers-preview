@@ -55,7 +55,7 @@
       if (!busy) rest();
     }
     function wake() { flat.classList.remove('on'); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-    function name(j) { links.forEach(function (a, i) { a.classList.toggle('on', i === j); }); face.href = links[j].href; }
+    function name(j) { links.forEach(function (a, i) { a.classList.toggle('on', i === j); a.parentNode.classList.toggle('on', i === j); }); face.href = links[j].href; }
     // a new project every three seconds; the open row's line fills up as the clock. Pointing at the photo or a name holds it.
     var list = document.querySelector('.v4-ix');
     function clock() {
