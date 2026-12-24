@@ -168,8 +168,6 @@ html body{background: var(--sv-paper); color: var(--sv-ink);}
 .sv-steps li::before{content: counter(st, decimal-leading-zero); display: block; margin-bottom: 20px; font-family: var(--sv-display); font-size: 40px; line-height: 1; font-variant-numeric: lining-nums tabular-nums;}
 .sv-steps h3{margin: 0; font-size: 23px; line-height: 1.2;}
 .sv-steps p{margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--sv-muted);}
-.sv-wide{margin: 72px 0 0; aspect-ratio: 1920 / 640; overflow: hidden;}
-.sv-wide img{height: 100% !important; object-fit: cover;}
 .sv-who{padding-top: 0;}
 .sv-aud{list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;}
 .sv-aud img{aspect-ratio: 4 / 3; object-fit: contain; padding: 16px; border: 1px solid var(--sv-rule); background: var(--sv-paper);}
@@ -243,7 +241,6 @@ from{transform: scale(1.04);}
 .sv-steps li,.sv-steps li + li{padding: 20px 0; border-left: 0; border-top: 1px solid var(--sv-rule); margin: 0 !important; display: grid; grid-template-columns: 56px minmax(0, 1fr);}
 .sv-steps li::before{grid-row: 1 / span 2; font-size: 28px; margin: 0;}
 .sv-steps h3,.sv-steps p{grid-column: 2;}
-.sv-wide{margin-top: 40px; aspect-ratio: 4 / 3;}
 .sv-aud{grid-template-columns: minmax(0, 1fr);}
 .sv-tbl th,.sv-tbl td{display: block; width: auto; padding: 0; border: 0;}
 .sv-tbl tr{display: block; padding: 20px 0; border-bottom: 1px solid var(--sv-on-ink-rule);}

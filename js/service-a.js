@@ -1,7 +1,7 @@
-/* Service page, Apple design pass: scroll-tied hero, photograph and step line (always at the reader's position, both ways), and one settle per group */
+/* Service page, Apple design pass: scroll-tied hero and step line (always at the reader's position, both ways), and one settle per group */
 (function () {
   var r = document.querySelector('.sa'); if (!r) return;
-  var hero = r.querySelector('.sv-hero'), wide = r.querySelector('.sv-wide'), steps = r.querySelector('.sv-steps');
+  var hero = r.querySelector('.sv-hero'), steps = r.querySelector('.sv-steps');
   if (window.CSS && CSS.supports('transition-timing-function', 'linear(0, 1)')) {
     var p = [], k = 9.5; for (var i = 0; i <= 32; i++) { var t = i / 32; p.push(i === 32 ? 1 : +(1 - (1 + k * t) * Math.exp(-k * t)).toFixed(4)); }
     r.style.setProperty('--spring', 'linear(' + p.join(',') + ')');
@@ -11,7 +11,6 @@
   function run() {
     q = false; var H = innerHeight;
     var y = lim(scrollY / hero.offsetHeight); if (scrollY < hero.offsetHeight + 100) hero.style.setProperty('--h', y.toFixed(4));
-    if (wide) { var a = wide.getBoundingClientRect(); if (a.top < H + 200 && a.bottom > -200) wide.style.setProperty('--w', lim((H - a.top) / (H * 0.72)).toFixed(4)); }
     if (steps) { var b = steps.getBoundingClientRect(); steps.style.setProperty('--s', lim((H * 0.92 - b.top) / (H * 0.5)).toFixed(4)); }
   }
   addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(run); } }, { passive: true });
