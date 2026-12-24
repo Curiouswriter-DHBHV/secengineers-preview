@@ -7,7 +7,7 @@ html,body{overflow-x: clip;}
 .sa .sv-hd h2,.sa .sv-art h2{font-size: clamp(1.875rem, 2.8vw, 2.5rem); line-height: 1.1; letter-spacing: -.018em;}
 .sa .sv-art h3{font-size: clamp(1.375rem, 1.7vw, 1.625rem); line-height: 1.2; letter-spacing: -.01em;}
 .sa .sv-art p,.sa .sv-art li{font-size: 1.0625rem; line-height: 1.65;}
-.sa .sv-hd-split{margin-bottom: 2.75rem;} .sa .sv-hd-split > p{font-size: 1.0625rem; color: var(--sv-muted);}
+.sa .sv-hd-split{margin-bottom: 2.75rem;} .sa .sv-hd-lnk{justify-self: end;}
 .sa .sv-cards h3{font-size: 1.3125rem; letter-spacing: -.005em;} .sa .sv-cards p{font-size: .96875rem;}
 .sa .sv-tbl th{font-size: 1.25rem;} .sa .sv-tbl td{font-size: 1.0625rem;} .sa .sv-tbl th,.sa .sv-tbl td{padding: 1.25rem 0;}
 .sa .sv-steps h3{font-size: 1.25rem;} .sa .sv-steps p{font-size: .96875rem;} .sa .sv-steps li::before{font-size: 2rem;}
@@ -24,7 +24,8 @@ body:has(.sa) .sv-close-h{font-size: clamp(1.875rem, 2.8vw, 2.5rem); letter-spac
 .sa .sv-acts{margin-top: 1.75rem;} .sa .sv-facts{margin-top: 2.5rem;}
 /* pictures get their space */
 .sa .sv-pj img{height: auto; aspect-ratio: 1 / 1.08; object-fit: cover;} .sa .sv-pj li:last-child img{height: auto;}
-.sa .sv-hd p .sv-lnk{min-height: 0; padding-bottom: 2px; margin-right: .875rem; font-size: 1rem; color: var(--sv-ink); text-decoration: none; background-position: 0 100%;}
+.sa .sv-hd-lnk .sv-lnk + .sv-lnk{margin-left: 1.5rem;}
+.sa .sv-hd p .sv-lnk{min-height: 0; padding-bottom: 2px; margin-right: 0; font-size: 1rem; color: var(--sv-ink); text-decoration: none; background-position: 0 100%;}
 /* rhythm: one more ground change so white never runs three sections long */
 /* the process section closes on a full-width line; white to pale grey alone is too faint to read as a break */
 .sa .sv-who{padding-block: var(--sv-gap); background: var(--sv-paper-2); border-top: 1px solid var(--sv-ink);} .sa .sv-faq{padding-top: var(--sv-gap);}
@@ -51,7 +52,7 @@ body:has(.sa) .sv-close-h{font-size: clamp(1.875rem, 2.8vw, 2.5rem); letter-spac
 @media (max-width: 767px){
 .sa .sv-tbl th{padding: 1rem 0 0;} .sa .sv-tbl td{padding: .25rem 0 1rem;}
 .sa .sv-hero::after{background: linear-gradient(to top, rgba(8,9,12,.9), rgba(8,9,12,.74) 420px, rgba(8,9,12,.66) 680px, rgba(8,9,12,.1) 860px), linear-gradient(to bottom, rgba(8,9,12,.3), rgba(8,9,12,0) 20%);}
-.sa .sv-hero-bg{object-position: 62% 50%;} .sa .sv-facts{margin-top: 1.75rem;}
+.sa .sv-hero-bg{object-position: 62% 50%;} .sa .sv-facts{margin-top: 1.75rem;} .sa .sv-hd-lnk{justify-self: start;}
 }
 @media (max-width: 359px){.sv-form .sv-btn{padding: 0 12px; white-space: normal;} .sf-social{flex-wrap: wrap;}}
 /* drafting pages open on a drawing: keep its lines bright, and shade only behind the words */
