@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/home/projects/nz-convention-centre.webp">
+<link rel="preload" as="image" href="images/projects/convention-center-wide.webp" media="(min-width: 1024px)"><link rel="preload" as="image" href="images/projects/convention-center-tall.webp" media="(max-width: 1023px)">
 
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K6K6W37Q');</script>
@@ -40,7 +40,7 @@
 
 <link rel="stylesheet" href="css/project.css">
 <link rel="stylesheet" href="assets/sec-bar.css?v=18">
-<link rel="stylesheet" href="css/project-2.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
+<link rel="stylesheet" href="css/project-2.css"><link rel="stylesheet" href="css/project-a.css?v=16"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
 </head><body>
 <script src="js/shared-2.js"></script>
 <a class="sv-skip" href="#main">Skip to content</a>
@@ -81,25 +81,23 @@
 </div>
 <script src="assets/sec-bar.js?v=4" defer></script>
 
-<main class="mid svc r" id="main">
+<main class="mid svc r pa" id="main">
 
-<section class="r-hero" id="top" aria-labelledby="r-h1">
-  <div class="r-w">
-    <div class="r-hero-g">
-      <div>
-        <nav class="r-crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><span aria-current="page">Convention Center</span></li></ol></nav>
-        <h1 id="r-h1" style="font-size:clamp(44px,13vw,118px)"><span>Convention</span><span>Center</span></h1>
-        <p class="r-lead">A glazed convention center in New Zealand, with the curtain wall detailed for fabrication.</p>
-        <div class="r-acts"><a class="r-btn r-btn-inv" href="contact-us.html">Get a Free Consultation</a><a class="r-lnk" href="curtain-wall-detailing-services.html">About curtain wall detailing</a></div>
-      </div>
-      <figure class="r-fig"><img src="images/home/projects/nz-convention-centre.webp" alt="New Zealand Convention Center: a glass frontage beside a tall block in warm brown panels" width="560" height="680" fetchpriority="high"></figure>
+<section class="r-hero lb" id="top" aria-labelledby="r-h1" style="--py:35%;--pm:42%">
+  <div class="lb-ph"><picture><source media="(max-width: 1023px)" srcset="images/projects/convention-center-tall.webp"><img src="images/projects/convention-center-wide.webp" alt="New Zealand Convention Center: a glass frontage beside a tall block in warm brown panels" width="2240" height="1800" fetchpriority="high"></picture></div>
+  <div class="r-w lb-g">
+    <div class="lb-t">
+      <nav class="r-crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><span aria-current="page">Convention Center</span></li></ol></nav>
+      <h1 id="r-h1"><span class="lb-w"><span>Convention</span></span> <span class="lb-w"><span>Center</span></span></h1>
+      <p class="r-lead">A glazed convention center in New Zealand, with the curtain wall detailed for fabrication.</p>
+      <div class="r-acts"><a class="r-btn" href="contact-us.html">Get a Free Consultation</a><a class="r-lnk" href="curtain-wall-detailing-services.html">About curtain wall detailing</a></div>
     </div>
-    <dl class="r-facts">
-      <div><dt>Project</dt><dd>Convention Center</dd></div>
-      <div><dt>Our scope</dt><dd>Curtain wall detailing</dd></div>
-      <div><dt>Structure</dt><dd>Convention center, New Zealand</dd></div>
-    </dl>
   </div>
+  <div class="lb-f"><dl class="r-facts r-w">
+    <div><dt>Project</dt><dd>Convention Center</dd></div>
+    <div><dt>Our scope</dt><dd>Curtain wall detailing</dd></div>
+    <div><dt>Structure</dt><dd>Convention center, New Zealand</dd></div>
+  </dl></div>
 </section>
 
 <section class="r-sec" id="project" aria-labelledby="pj-h">
@@ -114,7 +112,7 @@
     </div>
     <div class="r-chap">
       <div class="r-sticky" data-on="1">
-        <figure><img src="images/convention-center-detail.webp" alt="Detail of the glass frontage of the New Zealand Convention Center" width="440" height="488" loading="lazy"></figure>
+        <figure><img src="images/projects/convention-center-detail.webp" alt="Detail of the glass frontage of the New Zealand Convention Center" width="440" height="488" loading="lazy"></figure>
         <div class="r-bars" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
       <div class="r-notes">
@@ -154,7 +152,19 @@
   </div>
 </section>
 
-<section class="r-sec r-band" aria-labelledby="more-h">
+<section class="r-sec r-sample" id="sample" aria-labelledby="sm-h">
+  <div class="r-w">
+    <div data-rv>
+      <h2 id="sm-h">Glazing seen in the whole building</h2>
+      <p>This 3D view is from another job. It shows where the glass meets panels and frames before the elevations are drawn.</p>
+      <ul><li>Glazed bays and their frames</li><li>Panels on each side of the glass</li><li>Corners and the roof line</li></ul>
+      <a class="r-lnk" href="portfolio/exterior-3d-rendering-samples.html">See 3D rendering samples</a>
+    </div>
+    <figure data-rv style="--i:1"><img src="images/exterior-3d-rendering/08.webp" alt="3D view of a building with glazed bays between panels" width="1600" height="1222" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="r-sec r-band r-more" aria-labelledby="more-h">
   <div class="r-w">
     <div class="r-head"><div><span class="r-lbl" aria-hidden="true"></span><h2 id="more-h" data-rv>More of our projects</h2></div><a class="r-btn" href="projects.html">See all projects</a></div>
   </div>
@@ -302,4 +312,4 @@
 <script src="js/faq.js"></script>
 <script src="js/project-entrances.js"></script>
 
-<script src="js/project-reveal.js"></script></body></html>
+<script src="js/project-reveal.js"></script><script src="js/project-a.js?v=4"></script></body></html>
